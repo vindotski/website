@@ -1,3 +1,8 @@
+---
+title: Suggestions for Spotcraft
+description: What integrating vin.ski with Spotcraft turned up that Spotcraft could support better.
+---
+
 # Suggestions for Spotcraft
 
 What integrating vin.ski with Spotcraft (its `main` at `a814a62`, and https://api.vin.ski) turns up that Spotcraft could support better. This repository doesn't change Spotcraft. Each entry says what happened here and what could change there. Sokobanko keeps the same list for its integration; where an entry is the same, it says so.

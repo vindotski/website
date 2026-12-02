@@ -4,7 +4,8 @@ number: 15
 status: accepted
 implementation: built
 date: 2026-11-03
-notes: Four more are planned for later roadmap moments (docs/roadmap.md, Later). The vinski-content skill, written in the demo's step 1, is in .claude/skills/vinski-content.
+superseded_by: [17]
+notes: Four more are planned for later roadmap moments (docs/roadmap.md, Later). The vinski-content skill, written in the demo's step 1, is in .claude/skills/vinski-content. Since 17 there is no workspace for the pnpm skill, which stays for pnpm's settings and scripts.
 ---
 
 ## Context

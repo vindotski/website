@@ -1,9 +1,10 @@
 ---
 title: The repository is a pnpm workspace, with apps in apps/ and packages in packages/
 number: 8
-status: accepted
+status: superseded
 implementation: built
 date: 2026-11-01
+superseded_by: [17]
 ---
 
 ## Context

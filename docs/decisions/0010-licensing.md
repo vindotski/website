@@ -4,6 +4,8 @@ number: 10
 status: accepted
 implementation: built
 date: 2026-11-02
+superseded_by: [17]
+notes: Record 17 folds the site's license file into the root LICENSE. The terms stand.
 ---
 
 ## Context

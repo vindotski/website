@@ -164,9 +164,7 @@ settings:
 
 importers:
 
-  .: {}
-
-  apps/website:
+  .:
     dependencies:
       '@base-ui/react':
         specifier: ^1.9.0

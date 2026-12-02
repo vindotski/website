@@ -8,12 +8,12 @@ vin.ski is Ivan Vinski's personal site. Its source is public so people can read 
 
 ## What to contribute, and where
 
-- **Welcome in `apps/website`:** bug fixes, accessibility, performance, typos and broken links. Send a pull request.
+- **Welcome in the site's code:** bug fixes, accessibility, performance, typos and broken links. Send a pull request.
 - **Open an issue first** for anything about design, copy, structure or content. Those are decisions about Ivan's site, and he makes them; an issue saves you work on something that won't be merged.
 
 ## Setup
 
-See [Getting started](README.md#getting-started): Node 26 and pnpm 12, then `pnpm dev`. Nothing else needs to run. How the site is organized is in [`apps/website/README.md`](apps/website/README.md).
+See [Development](docs/development.md): Node 26 and pnpm 12, then `pnpm dev`. Nothing else needs to run. The same page says where things are.
 
 ## Before opening a pull request
 
@@ -40,6 +40,6 @@ By submitting a contribution (code, text, images or anything else) through a pul
 
 1. **You grant Ivan Vinski a license to it:** perpetual, worldwide, non-exclusive, royalty-free and irrevocable, to use, copy, modify, publish, distribute, sublicense and relicense it, as part of vin.ski or otherwise, with no obligation to you.
 2. **You confirm** that it's your own work, or that you have the right to grant that license, and that it brings in no third-party code or assets under terms that conflict with it.
-3. **You get no other rights** to the site or its content beyond what its [`LICENSE`](apps/website/LICENSE) allows everyone.
+3. **You get no other rights** to the site or its content beyond what the [`LICENSE`](LICENSE) allows everyone.
 
 Whether and how a contribution is merged is up to Ivan.

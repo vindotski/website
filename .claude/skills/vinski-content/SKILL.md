@@ -36,7 +36,7 @@ The body is Markdown, and its `##` headings become the page's sections and table
 
 ## Images
 
-Images live in the site, not in Spotcraft: `apps/website/public/images/projects/`, referred to by their site path. Examples: `image.src: /images/projects/huddleos.svg`, and `![Sokobanko architecture](/images/projects/sokobanko-diagram.svg)` in a body. A project's cover is `<slug>.svg`, and its diagram is `<slug>-diagram.svg`.
+Images live in the site, not in Spotcraft: `public/images/projects/`, referred to by their site path. Examples: `image.src: /images/projects/huddleos.svg`, and `![Sokobanko architecture](/images/projects/sokobanko-diagram.svg)` in a body. A project's cover is `<slug>.svg`, and its diagram is `<slug>-diagram.svg`.
 
 ## Spotcraft's rules
 
@@ -50,7 +50,7 @@ These come from Spotcraft's decision 8 and are enforced by `content:check`:
 
 ## Scripts
 
-They run Spotcraft's CLI from a `../spotcraft-main` worktree on Spotcraft's `main` (the README's "Content" section). Never use the `../spotcraft` checkout itself, which is on `dev`.
+They run Spotcraft's CLI from a `../spotcraft-main` worktree on Spotcraft's `main` (`docs/content.md`). Never use the `../spotcraft` checkout itself, which is on `dev`.
 
 - `pnpm content:check`: run after every content or schema change. It names each problem's file, line and field.
 - `pnpm content:export`: writes the project's `main` into `content/`, deleting files that aren't on it.

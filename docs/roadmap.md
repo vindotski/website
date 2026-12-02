@@ -7,7 +7,7 @@ description: The demo (vin.ski's content from Spotcraft on api.vin.ski), then th
 
 **Numbering:** a bare number in parentheses, like "(12)", is one of this repository's [decision records](decisions/README.md). Spotcraft's are written out as "Spotcraft's decision N", since the two sets of numbers overlap.
 
-**References:** Spotcraft's plan for vin.ski is its roadmap, stage 2, step 14 (`docs/roadmap.md` on Spotcraft's `main`). Sokobanko made the same move first; its roadmap and `SPOTCRAFT_SUGGESTIONS.md` are the pattern followed here. What integrating turns up that Spotcraft could support better goes in [`SPOTCRAFT_SUGGESTIONS.md`](../SPOTCRAFT_SUGGESTIONS.md). The Spotcraft repository isn't changed from here.
+**References:** Spotcraft's plan for vin.ski is its roadmap, stage 2, step 14 (`docs/roadmap.md` on Spotcraft's `main`). Sokobanko made the same move first; its roadmap and `SPOTCRAFT_SUGGESTIONS.md` are the pattern followed here. What integrating turns up that Spotcraft could support better goes in [`spotcraft-suggestions.md`](spotcraft-suggestions.md). The Spotcraft repository isn't changed from here.
 
 ## Demo: vin.ski on Spotcraft
 
@@ -100,9 +100,11 @@ The demo's full site is in git history, up to the `demo` tag.
 - [x] Removed: the portfolio's pages and features, the Spotcraft client and the site's schemas, analytics, the section redirects, and the dependencies only they used.
 - [x] Kept: `content/`, the `content:*` scripts and CI checks, and the project images.
 
-### Step 2: One package at the root
-- [ ] `apps/website` moved to the repository root, with one `package.json` and one `LICENSE`.
+### Step 2: One package at the root (17)
+- [x] `apps/website` moved to the repository root, with one `package.json` and one `LICENSE`.
+- [x] The working docs moved into `docs/` (development, deploying, content, its TODOs, the suggestions for Spotcraft), with an index; `AGENTS.md` at the root.
 - [ ] Vercel's Root Directory set to the repository root.
+- [ ] The README rewritten for readers, recruiters first, once the site is in Astro.
 
 ### Step 3: Astro
 - [ ] The flat, teaser-only repository reviewed, before anything is ported.

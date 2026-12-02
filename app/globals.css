@@ -2,6 +2,14 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Tailwind looks for class names in every file from the repository root
+   down. These hold none of the site's markup: agent skills (and Claude's
+   worktrees, which are whole copies of the repository), the content and
+   the docs */
+@source not "../.claude";
+@source not "../content";
+@source not "../docs";
+
 @custom-variant dark (&:is(.dark *));
 
 /* The teaser splits into text and portrait from tablets, or earlier on a

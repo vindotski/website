@@ -1,8 +1,11 @@
-# Shared by every app and package. Each app's own build output is in its
-# own .gitignore
-
 # dependencies
 node_modules/
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
 
 # testing
 coverage/
@@ -22,3 +25,6 @@ npm-debug.log*
 
 # vercel
 .vercel
+
+# Claude Code's worktrees: whole copies of the repository
+.claude/worktrees/

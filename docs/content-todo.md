@@ -1,3 +1,8 @@
+---
+title: Content TODOs
+description: Placeholders left in the projects' content.
+---
+
 # Content TODOs
 
 Placeholders left in the projects, in `content/projects/`. Fill each in the

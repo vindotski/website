@@ -1,7 +1,7 @@
 name: CI
 
 # On dev and main, and pull requests. Vercel holds main's production
-# deployments until this job passes (Deployment Checks, see DEPLOY.md), so keep
+# deployments until this job passes (Deployment Checks, see docs/deploy.md), so keep
 # the job name stable.
 on:
   pull_request:
@@ -19,7 +19,7 @@ permissions:
 jobs:
   # The content and docs checks, lint, and the site's production build. The
   # checks run Spotcraft's CLI from its main branch, checked out next to this
-  # repository as locally (../spotcraft-main, see README: Content). Spotcraft's
+  # repository as locally (../spotcraft-main, see docs/content.md). Spotcraft's
   # repository is private: SPOTCRAFT_READ_TOKEN is a fine-grained token with
   # read-only Contents access to it. Pull requests from forks don't get
   # secrets, so they skip the two checks; lint and the build still run, since

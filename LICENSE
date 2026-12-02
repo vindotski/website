@@ -1,14 +1,20 @@
 Copyright (c) 2026-present Ivan Vinski. All rights reserved.
 
 This repository holds vin.ski, Ivan Vinski's personal site, and its content.
-Unless a part below says otherwise, everything in it (the site, its content,
-the documentation and the configuration) is covered by this notice. The site and its content are also covered, in more detail, by
-apps/website/LICENSE.
+Unless a part below says otherwise, everything in it is covered by this
+notice:
+
+- the site's source code, the documentation and the configuration, and
+- the content of vin.ski, wherever it is stored or shown: the text, blog
+  posts, project write-ups, images, illustrations and portraits on
+  www.vin.ski, including the content kept in the "vindotski" project in
+  Spotcraft.
 
 The source code is public so that it can be read. That grants no license.
-You may not copy, modify, distribute, publish or otherwise reuse it, in whole
-or in part, without written permission from Ivan Vinski, except where the law
-allows it.
+You may not copy, modify, distribute, publish or otherwise reuse the code or
+the content, in whole or in part, without written permission from Ivan
+Vinski, except where the law allows it (for example, quoting with
+attribution, or linking to the site).
 
 As GitHub's Terms of Service provide, GitHub users may view and fork this
 repository on GitHub; that grants no other rights.
