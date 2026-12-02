@@ -5,14 +5,14 @@ description: The Vercel project's settings, the domains, and how CI holds a rele
 
 # Deploying to Vercel
 
-One Vercel project, `portfolio`, builds the site from the repository root and serves it at `www.vin.ski`. The site is one static page for now (decision 16): it reads nothing while building or running, so it needs no secrets and no environment variables.
+One Vercel project, `portfolio`, builds the site from the repository root and serves it at `www.vin.ski`. The site is Astro, built into static files in `dist/` (decision 19). It reads nothing while building, so it needs no secrets and no environment variables.
 
 ## The project
 
 In the project's settings:
 
 - **Build and Deployment → Root Directory:** empty, which is the repository root (decision 17). It was `apps/website` until the repository became one package.
-- **Build and Deployment → Framework Preset:** Next.js, with no **Build Command**, **Output Directory** or **Install Command** overrides. Vercel installs with the pnpm version in the root `packageManager`.
+- **Build and Deployment → Framework Preset:** Astro, set by [`vercel.json`](../vercel.json), which wins over the dashboard. No **Build Command**, **Output Directory** or **Install Command** overrides: Vercel runs `pnpm build` and serves `dist/`. It installs with the pnpm version in the root `packageManager`.
 - **Build and Deployment → Ignored Build Step:** "Only build production", so pushes to `dev` and pull requests don't deploy. To get a preview, turn this off for a while.
 - **Node.js Version:** 26.x (also pinned in `package.json`).
 - **Environment variables:** none.
@@ -26,7 +26,7 @@ Deploy with a push to `main`, or **Deployments → Create Deployment** from `mai
 
 | Domain | What it is |
 | --- | --- |
-| `www.vin.ski` | The site, on Vercel. The canonical address (`siteUrl` in [`config/site.ts`](../config/site.ts)) |
+| `www.vin.ski` | The site, on Vercel. The canonical address (`site` in [`astro.config.ts`](../astro.config.ts)) |
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
 
 ## Hold releases until CI passes
@@ -41,5 +41,7 @@ Production's automatic domain assignment must stay on (**Settings → Environmen
 
 | Symptom | Cause |
 | --- | --- |
-| Build: `NEXT_NO_VERSION`, "No Next.js version detected" | The Root Directory is still `apps/website`, or another folder. It must be empty |
+| Build: no `package.json` found | The Root Directory is still `apps/website`, or another folder. It must be empty |
+| Build: "No Next.js version detected", or an empty site | The Framework Preset is overridden somewhere. `vercel.json` sets it to Astro; remove any override of the build command or output directory |
+| Production says `noindex` | Indexing follows `VERCEL_ENV`, which Vercel sets while it builds. A build made anywhere else, or promoted from a preview, isn't indexable |
 | A production deployment is Ready but not live | The Deployment Check failed or is still running. See the run in GitHub's Actions tab; fix it, or Force Promote |

@@ -1,0 +1,53 @@
+---
+import { Font } from "astro:assets";
+import { isProduction } from "@/config/site";
+import "@/styles/global.css";
+
+type Props = {
+  // A page's own name; the site's name is added after it
+  title?: string;
+  description?: string;
+  // Off for pages that should never be in search results, like the 404
+  indexable?: boolean;
+};
+
+const {
+  title,
+  description = "Frontend by trade, full-stack by habit, product by focus.",
+  indexable = true,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} · Ivan Vinski`
+  : "Ivan Vinski · Product Engineer";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={isProduction && indexable ? "index, follow" : "noindex, nofollow"}
+    />
+    {/* No canonical or og:url here: every page would inherit them and point at / */}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Ivan Vinski" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" type="image/x-icon" />
+    <link rel="icon" href="/icon.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    {/* Geist carries nearly all the text, so it's preloaded; the mono face
+        is two short lines */}
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -2,7 +2,7 @@
 
 Portfolio site of Ivan Vinski, product engineer: frontend by trade, full-stack by habit, product by focus. Live at [www.vin.ski](https://www.vin.ski).
 
-The site is Next.js, styled with Tailwind CSS and shadcn/ui. For now it's one page: a teaser at `/`, the same everywhere it runs, with every other path a 404 (decision 16). The projects and posts it showed are in git history, up to the `demo` tag.
+The site is Astro, built as static files and styled with Tailwind CSS and shadcn/ui (decision 19). For now it's one page: a teaser at `/`, the same everywhere it runs, with every other path a 404 (decision 16). The projects and posts it showed are in git history, up to the `demo` tag.
 
 ## Docs
 

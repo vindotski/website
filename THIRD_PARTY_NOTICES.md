@@ -6,8 +6,8 @@ Packages installed as dependencies aren't listed here: each one carries its own 
 
 ## shadcn/ui
 
-- **Where:** [`components/ui/`](components/ui)
-- **License:** MIT, Copyright (c) 2023 shadcn ([`LICENSE`](components/ui/LICENSE))
+- **Where:** [`src/components/ui/`](src/components/ui)
+- **License:** MIT, Copyright (c) 2023 shadcn ([`LICENSE`](src/components/ui/LICENSE))
 
 ```text
 MIT License
@@ -35,8 +35,8 @@ SOFTWARE.
 
 ## Lucide
 
-- **Where:** the icon shapes in [`components/social-icon.tsx`](components/social-icon.tsx)
-- **License:** ISC, Copyright (c) Lucide Icons and Contributors; icons derived from Feather are MIT, Copyright (c) Cole Bemis ([`LICENSE-lucide`](components/LICENSE-lucide))
+- **Where:** the icon shapes in [`src/components/social-icon.astro`](src/components/social-icon.astro)
+- **License:** ISC, Copyright (c) Lucide Icons and Contributors; icons derived from Feather are MIT, Copyright (c) Cole Bemis ([`LICENSE-lucide`](src/components/LICENSE-lucide))
 
 ```text
 ISC License

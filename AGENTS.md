@@ -16,25 +16,20 @@
 
 | Path | What it holds |
 | --- | --- |
-| `app` | The root layout, the teaser (`page.tsx`), `globals.css`, robots and the sitemap. |
-| `components` | Shared components. `components/ui` is shadcn/ui's, added with its CLI. |
-| `config` | The site's URL and the production check. |
-| `lib` | Helpers. |
-| `public` | Files served as they are. |
+| `src/pages` | One file per address: the teaser (`index.astro`), the 404 page, `robots.txt` and the sitemap. |
+| `src/layouts` | `base.astro`: html, head, fonts and metadata. |
+| `src/components` | Shared components, as `.astro` files. `src/components/ui` is shadcn/ui's, added with its CLI. |
+| `src/styles` | `global.css`: Tailwind, shadcn's tokens, and the teaser's variants and animation. |
+| `src/assets` | Images Astro resizes and converts. |
+| `src/config`, `src/lib` | The production check, and helpers. |
+| `public` | Files served as they are: the icons. |
+| `astro.config.ts` | The site's address, the fonts, and the React and Tailwind plugins. |
 | `docs` | Docs for people who work on the project. The README is for readers. |
 | `.claude/skills` | Agent skills, installed as copies and listed in `skills-lock.json` (decision 15). |
 
 ## The site
 
+- Astro, built as static files (decision 19). Astro changes between major versions: check the installed version's docs at [docs.astro.build](https://docs.astro.build) before using an API from memory.
 - One page for now, the teaser (decision 16). Don't add a page, a gate, analytics or content reading without a decision record.
-- Styling is Tailwind CSS v4 and shadcn/ui with its semantic tokens (decision 3, skill `shadcn`). No CSS Modules.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Pages and components are `.astro` files, and send no JavaScript to the browser. A React component (`.tsx`) with a `client:` directive is for something that has to react to the visitor, such as a shadcn component that opens or closes.
+- Styling is Tailwind CSS v4 and shadcn/ui with its semantic tokens (decision 3, skill `shadcn`). No CSS Modules, and no `<style>` blocks where a utility class does the job.

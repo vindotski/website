@@ -1,3 +1,8 @@
 allowBuilds:
   lightningcss: true
-  unrs-resolver: true
+
+# eslint-plugin-astro brings eslint-plugin-jsx-a11y for its accessibility
+# rules. That plugin works with ESLint 10 but doesn't say so yet
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-jsx-a11y>eslint": "10"

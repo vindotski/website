@@ -1,0 +1,43 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+
+// shadcn's Button look on a real link. The Button component itself always
+// says role="button", which hides that it's a link, so shadcn recommends
+// its classes on an <a> instead. The icon goes in the "icon" slot, shown
+// before the text, or alone when there is no text
+type Props = {
+  href: string;
+  // Primary is filled; secondary is outlined, for a second action
+  variant?: "primary" | "secondary";
+  // Accessible name for an icon-only button
+  label?: string;
+  newTab?: boolean;
+};
+
+const variants = {
+  primary: "default",
+  secondary: "outline",
+} as const;
+
+const { href, variant = "primary", label, newTab = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class={buttonVariants({
+    variant: variants[variant],
+    size: Astro.slots.has("default") ? "lg" : "icon-lg",
+  })}
+  aria-label={label}
+  {...newTab && { target: "_blank", rel: "noopener noreferrer" }}
+>
+  {/* data-icon gives the icon side its tighter padding */}
+  {
+    Astro.slots.has("icon") && (
+      <span data-icon="inline-start" class="contents">
+        <slot name="icon" />
+      </span>
+    )
+  }
+  <slot />
+</a>

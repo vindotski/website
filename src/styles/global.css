@@ -5,8 +5,8 @@
 /* Tailwind looks for class names in every file from the repository root
    down. These hold none of the site's markup: agent skills (and Claude's
    worktrees, which are whole copies of the repository) and the docs */
-@source not "../.claude";
-@source not "../docs";
+@source not "../../.claude";
+@source not "../../docs";
 
 @custom-variant dark (&:is(.dark *));
 

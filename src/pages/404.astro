@@ -1,0 +1,23 @@
+---
+import Base from "@/layouts/base.astro";
+import ButtonLink from "@/components/button-link.astro";
+---
+
+<Base title="Page not found" indexable={false}>
+  {/* The same dark screen as the teaser */}
+  <main
+    class="dark flex flex-1 flex-col items-start justify-center gap-4 bg-background px-gutter py-12 text-foreground"
+  >
+    <div class="mx-auto flex w-full max-w-content flex-col items-start gap-4">
+      <p
+        class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground"
+      >
+        404
+      </p>
+      <h1 class="text-4xl leading-[1.1] font-semibold tracking-tight">
+        This page doesn't exist.
+      </h1>
+      <ButtonLink href="/">Back to the start</ButtonLink>
+    </div>
+  </main>
+</Base>

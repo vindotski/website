@@ -5,7 +5,7 @@ description: Requirements, setup, scripts, where things are, and how the site wo
 
 # Development
 
-The site at [www.vin.ski](https://www.vin.ski): Next.js 16 (App Router), React 19 and TypeScript, styled with Tailwind CSS v4 and shadcn/ui (Base UI primitives). For now it's one page, the teaser (decision 16). The repository is one package, with the site at its root (decision 17).
+The site at [www.vin.ski](https://www.vin.ski): Astro 7 and TypeScript, built into static files, styled with Tailwind CSS v4 and shadcn/ui (decision 19). React 19 is there for shadcn's components. For now it's one page, the teaser (decision 16). The repository is one package, with the site at its root (decision 17).
 
 ## Requirements
 
@@ -25,54 +25,72 @@ There's nothing to configure: the site reads no content and needs no environment
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Start the site's development server, on port 3001 |
-| `pnpm build` | Create a production build of the site |
-| `pnpm start` | Serve the production build, on port 3001 |
+| `pnpm dev` | Start the development server, on port 3001 |
+| `pnpm build` | Check types (`astro check`), then build the site into `dist/` |
+| `pnpm start` | Serve the built `dist/`, on port 3001 |
 | `pnpm lint` | Run ESLint on the site |
 
 ## Where things are
 
 ```text
-app/
-  layout.tsx          Root layout: html, body, fonts, metadata
-  page.tsx            The teaser (/)
-  globals.css         Tailwind, shadcn's tokens, the teaser's variants and animation
-  robots.ts sitemap.ts
-components/
-  ui/                 shadcn/ui components
-  button-link.tsx     shadcn's button look on a link
-  contact-icons.tsx social-icon.tsx
-config/
-  site.ts             Site URL and production check
-lib/
-  utils.ts            cn
-public/images/        The teaser's portrait
+src/
+  pages/
+    index.astro       The teaser (/)
+    404.astro         Every other path
+    robots.txt.ts sitemap.xml.ts
+  layouts/
+    base.astro        html, head, fonts, metadata
+  components/
+    ui/               shadcn/ui components (React)
+    button-link.astro shadcn's button look on a link
+    mail-icon.astro social-icon.astro
+  styles/
+    global.css        Tailwind, shadcn's tokens, the teaser's variants and animation
+  assets/             The teaser's portrait, resized by Astro
+  config/site.ts      The production check
+  lib/utils.ts        cn
+public/               The icons, served as they are
+astro.config.ts       Site address, fonts, the React and Tailwind plugins
+vercel.json           Tells Vercel the framework
 docs/                 These docs, the roadmap and the decision records
 .github/              CI, issue and pull request templates
 .claude/skills/       Agent skills (decision 15)
 ```
 
-The root holds more than the site, so three tools are told where the site is: `tsconfig.json` includes only the site's folders, ESLint ignores `.claude/` and `docs/`, and `globals.css` keeps Tailwind from reading class names out of them (`@source not`).
+The root holds more than the site, so three tools are told where the site is: `tsconfig.json` includes only `src/` and the root's config files, ESLint ignores `.claude/` and `docs/`, and `global.css` keeps Tailwind from reading class names out of them (`@source not`).
+
+## Astro
+
+- **Static.** `pnpm build` writes every page to `dist/` as HTML. There's no server, and nothing is decided per request.
+- **`.astro` files** make the pages and components. They run while the site is built and send no JavaScript to the browser; the teaser has none.
+- **React** ([`@astrojs/react`](https://docs.astro.build/en/guides/integrations-guide/react/)) is for shadcn's components. One runs in the browser only where a page gives it a `client:` directive, such as `client:load`. Until then, React adds nothing to a page.
+- **Fonts.** Geist and Geist Mono are set up in [`astro.config.ts`](../astro.config.ts) (`fonts`). Astro downloads them when it builds and serves them from the site, as the CSS variables `--font-geist` and `--font-geist-mono`.
+- **Images** in `src/assets/` go through Astro's `<Image>`, which converts them to WebP at the widths asked for. The portrait is 500px wide, so that's the largest it's offered at.
+- **The `@/` alias** is `src/`.
 
 ## The teaser
 
-[`app/page.tsx`](../app/page.tsx) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Coming soon" strip. It's the same in production, previews and local development, and every other path is Next's 404.
+[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Coming soon" strip. It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 There's no gate, no content and no analytics (decision 16). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
 ## Styling
 
-Tailwind CSS v4 and shadcn/ui, set up in [`app/globals.css`](../app/globals.css). There are no CSS Modules.
+Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles/global.css). Tailwind runs as a Vite plugin (`@tailwindcss/vite`). There are no CSS Modules.
 
 - **Look.** shadcn's semantic tokens (`bg-background`, `text-muted-foreground`, …) from the `base-nova` preset: neutral, Geist, square corners. The teaser has the `dark` class, so the tokens turn light-on-dark inside it. Without the class the theme is light; there's no dark mode switch.
-- **Components.** shadcn's `button` is in [`components/ui/`](../components/ui). Add more with `pnpm dlx shadcn@latest add`, run at the repository root.
+- **Components.** shadcn's `button` is in [`src/components/ui/`](../src/components/ui). Add more with `pnpm dlx shadcn@latest add`, run at the repository root; [`components.json`](../components.json) tells it where things are.
 - **Layout tokens.** `--content-width` and `--gutter` live on `:root`, and are exposed as `max-w-content` and `px-gutter`.
 - **Breakpoints.** Tailwind's `sm` (640) and `md` (768), plus `wide` (900, written as `56.25rem`: a px breakpoint can't be sorted against Tailwind's rem ones). Two custom variants for the teaser: `split` (tablets, or a phone held sideways) and `short-landscape` (a sideways phone). Custom variants are emitted after breakpoints, so a value that both a breakpoint and a custom variant set has to use variants that never overlap.
-- **Buttons as links** use `buttonVariants()` on the link ([`button-link.tsx`](../components/button-link.tsx)): shadcn's `Button` always sets `role="button"`.
-- **The `animate-ticker` animation** and the `portrait-mask` utility are defined in `globals.css`. The ticker runs under `motion-safe:`.
+- **Buttons as links** use `buttonVariants()` on the link ([`button-link.astro`](../src/components/button-link.astro)): shadcn's `Button` always sets `role="button"`. The icon goes in the `icon` slot.
+- **The `animate-ticker` animation** and the `portrait-mask` utility are defined in `global.css`. The ticker runs under `motion-safe:`.
 
 ## Search engines
 
-- **Only production is indexable.** `isProduction` in [`config/site.ts`](../config/site.ts) drives the robots meta tag in the root layout and the rules in [`app/robots.ts`](../app/robots.ts). Vercel previews and local builds return `noindex` and `Disallow: /`.
-- **The teaser is indexable,** and [`app/sitemap.ts`](../app/sitemap.ts) lists `/` alone.
+- **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when Vercel builds for production (`VERCEL_ENV`). It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Vercel previews and local builds say `noindex` and `Disallow: /`.
+- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page never is.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
+
+## Linting
+
+ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`, including its accessibility rules. File and folder names are kebab-case; `404.astro` is the one exception, since Astro needs that name.

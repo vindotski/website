@@ -1,11 +1,9 @@
 # dependencies
 node_modules/
 
-# next.js
-.next/
-out/
-build/
-next-env.d.ts
+# astro
+.astro/
+dist/
 
 # testing
 coverage/
