@@ -28,8 +28,8 @@ If you have five minutes, these show how the work is done:
 - **No JavaScript on the page.** The introduction is HTML and CSS. React is there for components that need to respond to the visitor, and loads only where one is used.
 - **Nothing fetched from other sites.** The fonts, the portrait and the icons are served from the site itself.
 - **Accessible by default.** Real links and headings, a visible focus outline, text for screen readers where a button shows only an icon, and animation that respects the reduced-motion setting. Accessibility rules run with the linter.
-- **Only the live site is in search results.** Previews and local builds mark themselves as not for indexing.
-- **Releases wait for checks.** Lint, type checks and the production build run on every push, and the live site only updates once they pass.
+- **Only the live site is in search results.** Every other build marks itself as not for indexing.
+- **Checked on every push.** Lint, type checks and the production build run in CI before anything is released.
 
 ## Stack
 
@@ -40,7 +40,6 @@ If you have five minutes, these show how the work is done:
 | Styling | [Tailwind CSS](https://tailwindcss.com) v4 and [shadcn/ui](https://ui.shadcn.com) (Base UI) |
 | Components | Astro, with React 19 for interactive ones |
 | Checks | ESLint, `astro check`, GitHub Actions |
-| Hosting | Vercel |
 | Tooling | pnpm, Node.js 26 |
 
 ## Status

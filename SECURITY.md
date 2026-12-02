@@ -19,4 +19,4 @@ Especially relevant, given what the site does:
 - anything www.vin.ski serves besides the teaser page and its files: the site is that one page for now
 - secrets reaching the browser or the repository
 
-Issues in Astro, Vercel or other dependencies themselves should be reported to those projects.
+Issues in Astro or other dependencies themselves should be reported to those projects.

@@ -1,8 +1,7 @@
 name: CI
 
-# On dev and main, and pull requests. Vercel holds main's production
-# deployments until this job passes (Deployment Checks, see docs/deploy.md),
-# so keep the job name stable.
+# On dev and main, and pull requests. A release should wait for this job
+# (see docs/deploy.md), so keep the job name stable.
 on:
   pull_request:
   push:

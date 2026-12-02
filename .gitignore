@@ -21,8 +21,5 @@ npm-debug.log*
 .env*
 !.env.example
 
-# vercel
-.vercel
-
 # Claude Code's worktrees: whole copies of the repository
 .claude/worktrees/

@@ -51,7 +51,6 @@ src/
   lib/utils.ts        cn
 public/               The icons, served as they are
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
-vercel.json           Tells Vercel the framework
 docs/                 These docs, the roadmap and the decision records
 .github/              CI, issue and pull request templates
 .claude/skills/       Agent skills (decision 15)
@@ -87,7 +86,7 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 
 ## Search engines
 
-- **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when Vercel builds for production (`VERCEL_ENV`). It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Vercel previews and local builds say `noindex` and `Disallow: /`.
+- **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when the build runs with `SITE_ENV=production`, which only the build that goes live should set. It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Every other build says `noindex` and `Disallow: /`.
 - **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page never is.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
 

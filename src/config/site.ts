@@ -1,3 +1,3 @@
-// Only the live site gets indexed. Vercel previews and local builds stay out
-// of search results. Read once, while the site is built
-export const isProduction = process.env.VERCEL_ENV === "production";
+// Only the live site gets indexed. The build that goes live sets
+// SITE_ENV=production; every other build stays out of search results
+export const isProduction = process.env.SITE_ENV === "production";
