@@ -1,9 +1,10 @@
 ---
 title: The site is Next.js 16 with the App Router and Cache Components, prerendered
 number: 2
-status: accepted
+status: superseded
 implementation: built
 date: 2026-10-27
+superseded_by: [19]
 ---
 
 ## Context

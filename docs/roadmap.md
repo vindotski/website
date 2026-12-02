@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: The teaser as the base for a site in Astro, and what comes back onto it.
+description: The teaser in Astro as the base, and what comes back onto it.
 ---
 
 # Roadmap
@@ -26,9 +26,11 @@ The full site that came before, and its content, are in git history, up to the `
 ### Step 3: Only what the site uses (18)
 - [x] The content, its images, and the scripts, CI checks and docs that tied the repository to another project removed. CI is lint and the build.
 
-### Step 4: Astro
-- [ ] The flat, teaser-only repository reviewed, before anything is ported.
-- [ ] The teaser rebuilt in Astro, static, with Tailwind and shadcn.
+### Step 4: Astro (19)
+- [x] The flat, teaser-only repository reviewed, before anything is ported.
+- [x] The teaser rebuilt in Astro, static, with Tailwind and shadcn. Its markup is the same as before, and the page sends no JavaScript.
+- [x] Next.js and the two agent skills for it removed. Fonts, the portrait and the icons are served from the site itself.
+- [ ] Vercel's Framework Preset checked after the first deploy (`vercel.json` sets it to Astro).
 
 ### Later, on the new base
 - Content: the projects and posts, written for the new site.
