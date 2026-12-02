@@ -21,7 +21,7 @@ The full site that came before, and its content, are in git history, up to the `
 - [x] `apps/website` moved to the repository root, with one `package.json` and one `LICENSE`.
 - [x] The working docs moved into `docs/` (development and deploying), with an index; `AGENTS.md` at the root.
 - [ ] Vercel's Root Directory set to the repository root.
-- [ ] The README rewritten for readers, recruiters first, once the site is in Astro.
+- [x] The README rewritten for readers, recruiters first, once the site is in Astro.
 
 ### Step 3: Only what the site uses (18)
 - [x] The content, its images, and the scripts, CI checks and docs that tied the repository to another project removed. CI is lint and the build.
