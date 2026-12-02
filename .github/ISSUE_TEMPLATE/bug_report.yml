@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for reporting! **Security issues:** please don't file them here. Use
-        [private vulnerability reporting](https://github.com/vindotski/portfolio/security/advisories/new).
+        [private vulnerability reporting](https://github.com/vindotski/website/security/advisories/new).
   - type: input
     id: url
     attributes:

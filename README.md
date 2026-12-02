@@ -20,6 +20,6 @@ Fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for what to send where
 
 The repository and **all of vin.ski's content** (its text, posts, project write-ups, images and portraits) are Copyright (c) 2026-present Ivan Vinski. **All rights reserved** ([`LICENSE`](LICENSE)). The source is public so it can be read, not reused.
 
-**Third-party code** copied into the repo (shadcn/ui components, Lucide's icon shapes, agent skills) keeps its own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Spotcraft, which keeps the content on api.vin.ski, is a separate program; none of it is in this repository.
+**Third-party code** copied into the repo (shadcn/ui components, Lucide's icon shapes, agent skills) keeps its own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-The vin.ski and Spotcraft names and logos are trademarks of Ivan Vinski.
+The vin.ski name and logo are trademarks of Ivan Vinski.

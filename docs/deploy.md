@@ -5,7 +5,7 @@ description: The Vercel project's settings, the domains, and how CI holds a rele
 
 # Deploying to Vercel
 
-One Vercel project, `portfolio`, builds the site from the repository root and serves it at `www.vin.ski`. The site is one static page for now (decision 16): it reads nothing while building or running, so it needs no secrets and no environment variables. Spotcraft's API at api.vin.ski is deployed from Spotcraft's own repository, not this one.
+One Vercel project, `portfolio`, builds the site from the repository root and serves it at `www.vin.ski`. The site is one static page for now (decision 16): it reads nothing while building or running, so it needs no secrets and no environment variables.
 
 ## The project
 
@@ -28,7 +28,6 @@ Deploy with a push to `main`, or **Deployments → Create Deployment** from `mai
 | --- | --- |
 | `www.vin.ski` | The site, on Vercel. The canonical address (`siteUrl` in [`config/site.ts`](../config/site.ts)) |
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
-| `api.vin.ski` | Spotcraft's API, where the content is kept. The site doesn't read it for now. Not part of this repository |
 
 ## Hold releases until CI passes
 

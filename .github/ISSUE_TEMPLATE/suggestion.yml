@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         vin.ski is Ivan Vinski's personal site, so design, copy and content are his call.
-        Suggestions are welcome all the same. See [CONTRIBUTING.md](https://github.com/vindotski/portfolio/blob/main/CONTRIBUTING.md).
+        Suggestions are welcome all the same. See [CONTRIBUTING.md](https://github.com/vindotski/website/blob/main/CONTRIBUTING.md).
   - type: input
     id: url
     attributes:
