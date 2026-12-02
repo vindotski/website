@@ -2,9 +2,7 @@
 
 Portfolio site of Ivan Vinski, product engineer: frontend by trade, full-stack by habit, product by focus. Live at [www.vin.ski](https://www.vin.ski).
 
-The site is Next.js, in `apps/website`. Its projects and posts are Markdown in `content/`, served by Spotcraft from the `vindotski` project on api.vin.ski. How the site works inside is in [`apps/website/README.md`](apps/website/README.md), and deploying it is in [`DEPLOY.md`](DEPLOY.md).
-
-Until launch, production shows a teaser at `/`, and every other page answers 404. Local development and Vercel previews show the full site; previews sit behind Vercel's Deployment Protection.
+The site is Next.js, in `apps/website`. For now it's one page: a teaser at `/`, the same everywhere it runs, with every other path a 404 (decision 16). Its projects and posts are Markdown in `content/`, kept in Spotcraft's `vindotski` project on api.vin.ski for when the site shows them again. How the site works inside is in [`apps/website/README.md`](apps/website/README.md), and deploying it is in [`DEPLOY.md`](DEPLOY.md).
 
 ## Domains
 
@@ -12,7 +10,7 @@ Until launch, production shows a teaser at `/`, and every other page answers 404
 | --- | --- |
 | `www.vin.ski` | The site, on Vercel. The canonical address (`siteUrl` in [`config/site.ts`](apps/website/config/site.ts)) |
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
-| `api.vin.ski` | Spotcraft's API, where the site reads its content. Not part of this repository |
+| `api.vin.ski` | Spotcraft's API, where the content is kept. The site doesn't read it for now. Not part of this repository |
 
 ## Requirements
 
@@ -24,11 +22,10 @@ Until launch, production shows a teaser at `/`, and every other page answers 404
 
 ```bash
 pnpm install
-cp apps/website/.env.example apps/website/.env.local
 pnpm dev                                # http://localhost:3001
 ```
 
-The site reads its content from api.vin.ski, whose reads are open, so `.env.local` needs nothing and `pnpm dev` shows the full site, drafts and scheduled posts included.
+There's nothing to configure: the site reads no content and needs no environment variables.
 
 ## Scripts
 
@@ -57,7 +54,7 @@ pnpm --dir ../spotcraft-main install
 git -C ../spotcraft-main pull                  # to update it later; it stays on main
 ```
 
-`content:import` and `content:export` need `SPOTCRAFT_API_URL` (`https://api.vin.ski`) and `SPOTCRAFT_ADMIN_SECRET` in the environment. An import makes the project's `main` match `content/`, so an edit made in the dashboard since the last import would be lost. **Export and commit first:** `pnpm content:export`, commit, then `pnpm content:import`. A published edit shows on the site within 5 minutes, with no deploy.
+`content:import` and `content:export` need `SPOTCRAFT_API_URL` (`https://api.vin.ski`) and `SPOTCRAFT_ADMIN_SECRET` in the environment. An import makes the project's `main` match `content/`, so an edit made in the dashboard since the last import would be lost. **Export and commit first:** `pnpm content:export`, commit, then `pnpm content:import`. The site doesn't show the content for now (decision 16), so an import changes api.vin.ski and nothing on www.vin.ski.
 
 ## Workspace
 

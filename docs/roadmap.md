@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: The demo (vin.ski's content from Spotcraft on api.vin.ski), then what comes after it.
+description: The demo (vin.ski's content from Spotcraft on api.vin.ski), then the teaser as the base for a site in Astro.
 ---
 
 # Roadmap
@@ -87,3 +87,29 @@ Done before the site reads from api.vin.ski, so that step can be checked in the 
 - In the same pass, `next-cache-components-optimizer` (installed) adds `@next/playwright` `instant()` tests for home and the project and post pages, bringing Playwright into the repository and CI.
 - `vercel-optimize` (vercel-labs/agent-skills), once there's traffic to measure.
 - `webapp-testing` (anthropics/skills), when the site gets tests.
+
+## The teaser as the base, then Astro
+
+**The goal:** a small site to build on. The teaser alone at `/`, in one package at the repository root, rebuilt in Astro with Tailwind and shadcn kept (3). Content, analytics and search then come back onto that base, one at a time.
+
+The demo's full site is in git history, up to the `demo` tag.
+
+### Step 1: The teaser alone (16)
+- [x] The old Spotcraft's export (`spotcraft-content/`) removed. `content/` and the site's `public/images/projects/` hold everything it did.
+- [x] The teaser is the home page (`app/page.tsx`), the same in every environment. `proxy.ts` and its gate are gone, and every other path is a 404.
+- [x] Removed: the portfolio's pages and features, the Spotcraft client and the site's schemas, analytics, the section redirects, and the dependencies only they used.
+- [x] Kept: `content/`, the `content:*` scripts and CI checks, and the project images.
+
+### Step 2: One package at the root
+- [ ] `apps/website` moved to the repository root, with one `package.json` and one `LICENSE`.
+- [ ] Vercel's Root Directory set to the repository root.
+
+### Step 3: Astro
+- [ ] The flat, teaser-only repository reviewed, before anything is ported.
+- [ ] The teaser rebuilt in Astro, static, with Tailwind and shadcn.
+
+### Later, on the new base
+- Content from Spotcraft again (12), with its types and publishing rule (5).
+- Analytics (7).
+- The site's layers (4), once there's more than one page to organize.
+- Search, on Spotcraft's search (14).

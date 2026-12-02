@@ -4,20 +4,13 @@ import ButtonLink from "@/components/button-link";
 import { MailIcon } from "@/components/contact-icons";
 import SocialIcon from "@/components/social-icon";
 
-// Shown by proxy.ts at / in production until launch. A copy of the site's
-// hero, made to stand alone: no header to carry the name, no footer to scroll
-// to, and nothing below it to see. Indexable, so it has real text for search
-// engines. The text, links and portrait are hardcoded on purpose, so the
-// public page stays fixed while the site's data and images change. The layout
-// follows the Hero's: see its comments for the variants
+// The whole site until launch: one screen that stands alone, with no header
+// to carry the name, no footer to scroll to, and nothing below it to see.
+// Indexable, so it has real text for search engines
 export default function TeaserPage() {
   return (
     // The dark theme, filling the screen
-    <main
-      className="dark relative flex-1 bg-background text-foreground"
-      // Shares "/" with the home page; events say which one
-      data-track-page="teaser"
-    >
+    <main className="dark relative flex-1 bg-background text-foreground">
       <section
         // svh is the height with the phone toolbars showing, so the hero
         // never hides under them or jumps on scroll
@@ -43,14 +36,12 @@ export default function TeaserPage() {
             <ButtonLink
               href="mailto:ivan@vin.ski"
               icon={<MailIcon />}
-              track={{ event: "contact_click", method: "contact_email", location: "teaser" }}
             >
               ivan@vin.ski
             </ButtonLink>
             <ButtonLink
               href="https://www.linkedin.com/in/vindotski"
               variant="secondary"
-              track={{ event: "outbound_click", kind: "linkedin", location: "teaser" }}
               icon={<SocialIcon name="LinkedIn" />}
               newTab
             >
@@ -60,7 +51,6 @@ export default function TeaserPage() {
             <ButtonLink
               href="https://github.com/vindotski"
               variant="secondary"
-              track={{ event: "outbound_click", kind: "github", location: "teaser" }}
               icon={<SocialIcon name="GitHub" />}
               label="GitHub"
               newTab

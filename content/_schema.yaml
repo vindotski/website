@@ -1,6 +1,6 @@
 # Every document on vin.ski: posts and projects, imported into the `vindotski` project on
 # api.vin.ski (docs/roadmap.md, the demo's step 1). One Markdown file per document, named by its
-# slug. The site's Zod schemas (apps/website/lib/content/schemas.ts) describe the same fields.
+# slug. The site doesn't read them for now (decision 16).
 type: object
 required: [title, tags, tldr]
 properties:

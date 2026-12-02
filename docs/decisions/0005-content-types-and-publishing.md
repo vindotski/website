@@ -4,6 +4,8 @@ number: 5
 status: accepted
 implementation: built
 date: 2026-10-30
+superseded_by: [16]
+notes: Paused by 16. The content types, Zod schemas and publishing rule went with the full site, and return with content.
 ---
 
 ## Context

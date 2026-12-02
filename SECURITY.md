@@ -16,8 +16,7 @@ Only what runs at [www.vin.ski](https://www.vin.ski), built from the `main` bran
 
 Especially relevant, given what the site does:
 
-- the teaser gate in `apps/website/proxy.ts`: reaching any page but the teaser on www.vin.ski before launch
-- drafts or scheduled content shown on www.vin.ski
+- anything www.vin.ski serves besides the teaser page and its files: the site is that one page for now
 - secrets reaching the browser or the repository
 
 **Spotcraft** (the API at api.vin.ski) is reported the same way, by email to ivan@vin.ski. Issues in Next.js, Vercel or other dependencies themselves should be reported to those projects.

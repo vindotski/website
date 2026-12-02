@@ -13,7 +13,7 @@ vin.ski is Ivan Vinski's personal site. Its source is public so people can read 
 
 ## Setup
 
-See [Getting started](README.md#getting-started): Node 26 and pnpm 12, then `pnpm dev`. The site reads its content from api.vin.ski, so nothing else needs to run. How the site is organized is in [`apps/website/README.md`](apps/website/README.md).
+See [Getting started](README.md#getting-started): Node 26 and pnpm 12, then `pnpm dev`. Nothing else needs to run. How the site is organized is in [`apps/website/README.md`](apps/website/README.md).
 
 ## Before opening a pull request
 
@@ -30,8 +30,6 @@ CI runs the same checks on every pull request (the `website` job), and they must
 
 - **Small, focused pull requests.** One fix or change each.
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `fix(search): …`, `feat(blog): …`, `docs: …`, `chore: …`.
-- **Architecture.** Code flows one way, shared → features → app, and a feature never imports another feature. ESLint enforces it; see [Architecture](apps/website/README.md#architecture).
-- **No personal data in analytics.** Events never carry names, email addresses or anything a visitor typed. See [Analytics](apps/website/README.md#analytics).
 - **Ask before adding a dependency.**
 
 ## Your contribution and ownership

@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-One Vercel project, `portfolio`, builds the site from `apps/website` and serves it at `www.vin.ski`. The content comes from Spotcraft's API at api.vin.ski, which is deployed from Spotcraft's own repository, not this one. Its reads are open, so the site needs no secrets.
+One Vercel project, `portfolio`, builds the site from `apps/website` and serves it at `www.vin.ski`. The site is one static page for now (decision 16): it reads nothing while building or running, so it needs no secrets and no environment variables. Spotcraft's API at api.vin.ski is deployed from Spotcraft's own repository, not this one.
 
 ## The project
 
@@ -10,18 +10,16 @@ In the project's settings:
 - **Build and Deployment → Framework Preset:** Next.js, with no **Build Command**, **Output Directory** or **Install Command** overrides. Vercel installs with the pnpm version in the root `packageManager`.
 - **Build and Deployment → Ignored Build Step:** "Only build production", so pushes to `dev` and pull requests don't deploy. To get a preview, turn this off for a while.
 - **Node.js Version:** 26.x (also pinned in `apps/website/package.json`).
-- **Environment variables:** none are needed. `SPOTCRAFT_API_URL` defaults to `https://api.vin.ski`; set it only to read from another Spotcraft.
+- **Environment variables:** none.
 - **Domains:** `www.vin.ski` as the main domain, and `vin.ski` redirecting to it (Vercel answers with a permanent 308).
-- **Deployment Protection → Vercel Authentication,** on preview deployments. Previews show the full site, and until launch only the teaser is public.
-- **Analytics** and **Speed Insights:** turned on, so the site's reports have somewhere to go.
+- **Deployment Protection → Vercel Authentication,** on preview deployments. Previews show the same teaser as production for now; the protection is for when they show work that isn't public yet.
+- **Analytics** and **Speed Insights:** the site sends neither for now (decision 16), so their pages in the project stay empty.
 
 Deploy with a push to `main`, or **Deployments → Create Deployment** from `main`. Redeploying an old deployment can reuse its old settings.
 
 ## Content
 
-Content changes need no deploy. Pages are prerendered from api.vin.ski at build time, then read again at most every 5 minutes (the `content` cache profile, decision 12), so a published edit shows within 5 minutes. Importing is in the [README](README.md#content).
-
-The build reads every page from api.vin.ski, so it fails while the API is down. A deployment that's already live keeps serving its cached pages for up to a week without the API.
+The site doesn't show the content for now (decision 16). Importing it, as the [README](README.md#content) describes, changes api.vin.ski and nothing on www.vin.ski, and the build doesn't touch the API.
 
 ## Hold releases until CI passes
 
@@ -40,7 +38,5 @@ Production's automatic domain assignment must stay on (**Settings → Environmen
 | Symptom | Cause |
 | --- | --- |
 | Build: `NEXT_NO_VERSION`, "No Next.js version detected" | The Root Directory isn't `apps/website` |
-| Build fails fetching from Spotcraft, or "Invalid fields in Spotcraft document" | api.vin.ski is down, or a document doesn't match the site's schemas. The error names the document; fix it in `content/`, then check and import |
-| An edit doesn't show after 5 minutes | It isn't imported, or isn't published: no `date`, or a date after today (UTC) |
 | A production deployment is Ready but not live | The Deployment Check failed or is still running. See the run in GitHub's Actions tab; fix it, or Force Promote |
 | CI fails at "Checkout vindotski/spotcraft" | `SPOTCRAFT_READ_TOKEN` is missing, expired, or can't read `vindotski/spotcraft` |

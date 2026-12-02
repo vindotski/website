@@ -23,7 +23,7 @@ jobs:
   # repository is private: SPOTCRAFT_READ_TOKEN is a fine-grained token with
   # read-only Contents access to it. Pull requests from forks don't get
   # secrets, so they skip the two checks; lint and the build still run, since
-  # the build reads api.vin.ski, whose reads are open
+  # neither needs one
   website:
     name: website
     runs-on: ubuntu-latest

@@ -4,7 +4,8 @@ number: 4
 status: accepted
 implementation: partly-built
 date: 2026-10-31
-notes: The layers and ESLint are built. TanStack Query was removed with search (14), its only user, and comes back with the next browser request.
+superseded_by: [16]
+notes: The layers and ESLint are built. TanStack Query was removed with search (14), its only user, and comes back with the next browser request. Paused by 16, where the feature layers and their ESLint rule went with the full site, to return when there's more than one page.
 ---
 
 ## Context

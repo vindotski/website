@@ -7,7 +7,7 @@ metadata:
 
 # vin.ski content
 
-The posts and projects on vin.ski are Markdown files in `content/`, one per document, named by its slug. Each folder's `_schema.yaml` types the front matter. Git is the source: `content/` is imported into the `vindotski` project on https://api.vin.ski, and the site reads it from there (decision 12, `docs/decisions/0012-content-from-spotcraft.md`).
+The posts and projects on vin.ski are Markdown files in `content/`, one per document, named by its slug. Each folder's `_schema.yaml` types the front matter. Git is the source: `content/` is imported into the `vindotski` project on https://api.vin.ski, (decision 12, `docs/decisions/0012-content-from-spotcraft.md`). The site doesn't show it for now: it's the teaser alone until content returns (decision 16, `docs/decisions/0016-teaser-alone.md`).
 
 ## Folders and fields
 
@@ -21,8 +21,8 @@ A document's fields are every `_schema.yaml` from `content/` down to its folder.
 | `projects/work/` | `company`, `role`, `years` (`start`, `end`), `impact`, `productUrl`, `team`, `reach`, `results` (`label`, `value`, `measured`) | `company`, `role`, `years`, `impact` |
 | `projects/play/` | `year`, `status` (`Live`, `In progress`, `Archived`) | `year`, `status`, `demoUrl` |
 
-- **Keys are camelCase,** the same as the site's Zod schemas in `apps/website/lib/content/schemas.ts`. A field added to a `_schema.yaml` goes there too, and the other way round.
-- **`date`** is `YYYY-MM-DD`, unquoted. No date means a draft; a future date means scheduled. Production shows neither, and `next dev` shows both. The repository is public, so a draft or scheduled post can still be read on GitHub.
+- **Keys are camelCase.** The site's own schemas for these fields went with the full site (decision 16). When the site reads content again, its schemas use the same keys, and a field added to a `_schema.yaml` goes there too.
+- **`date`** is `YYYY-MM-DD`, unquoted. No date means a draft; a future date means scheduled. The site applies that rule when it shows content, and it shows none for now. The repository is public, so a draft or scheduled post can still be read on GitHub.
 - **`order`** sorts projects, lowest first. Posts sort by date, newest first.
 - **`results`:** set `measured: false` for a projected or estimated result. `impact` stays the one-line result on the card.
 

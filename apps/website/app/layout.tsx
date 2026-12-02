@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { isProduction, siteUrl } from "@/config/site";
-import AnalyticsEvents from "./_components/analytics-events";
-import VercelInsights from "./_components/vercel-insights";
 import "./globals.css";
 
 // Self-hosted at build time; exposed as CSS variables used in globals.css
@@ -33,21 +30,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // globals.css scrolls smoothly for in-page links; the attribute has Next
-    // jump instantly on page changes instead of animating to the top
-    <html
-      lang="en"
-      className={`${geist.variable} ${geistMono.variable}`}
-      data-scroll-behavior="smooth"
-    >
-      <body>
-        {children}
-        <VercelInsights />
-        {/* Reads the URL, which waits on pages with dynamic params */}
-        <Suspense fallback={null}>
-          <AnalyticsEvents />
-        </Suspense>
-      </body>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

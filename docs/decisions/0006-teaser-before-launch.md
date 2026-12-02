@@ -4,8 +4,8 @@ number: 6
 status: accepted
 implementation: built
 date: 2026-10-30
-superseded_by: [13]
-notes: Record 13 replaces how the gate decides who sees the full site (it was signing in); the teaser, the 404s and the indexing rules stand.
+superseded_by: [13, 16]
+notes: Record 13 replaces how the gate decides who sees the full site (it was signing in); the teaser, the 404s and the indexing rules stand. Record 16 removes the gate, since the site is the teaser alone.
 ---
 
 ## Context

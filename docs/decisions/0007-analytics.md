@@ -4,6 +4,8 @@ number: 7
 status: accepted
 implementation: built
 date: 2026-10-31
+superseded_by: [16]
+notes: Paused by 16. Analytics and Speed Insights went with the full site, and return on the new base.
 ---
 
 ## Context

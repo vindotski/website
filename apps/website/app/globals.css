@@ -1,35 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
-/* The Hero and teaser split into text and portrait from tablets, or earlier
-   on a phone held sideways. Block form: the one-line form splits its
-   argument on commas */
+/* The teaser splits into text and portrait from tablets, or earlier on a
+   phone held sideways. Block form: the one-line form splits its argument on
+   commas */
 @custom-variant split {
   @media (min-width: 768px), (orientation: landscape) and (min-width: 560px) {
     @slot;
   }
 }
-/* A phone held sideways: short, so the Hero shrinks to fit */
+/* A phone held sideways: short, so the teaser shrinks to fit */
 @custom-variant short-landscape (@media (orientation: landscape) and (min-width: 560px) and (max-width: 767px));
 
 @theme {
-  /* 900px, where project cards go to three columns. In rem like Tailwind's
-     own breakpoints: mixed units can't be sorted, and a px value ends up
-     before sm, so md and below override it */
+  /* 900px, where the teaser's portrait gets its full width. In rem like
+     Tailwind's own breakpoints: mixed units can't be sorted, and a px value
+     ends up before sm, so md and below override it */
   --breakpoint-wide: 56.25rem;
-
-  /* The Hero's scroll cue arrow */
-  --animate-nudge: nudge 2s ease-in-out infinite;
-
-  @keyframes nudge {
-    50% {
-      transform: translateY(6px);
-    }
-  }
 
   /* The teaser's "Coming soon" strip: two identical halves, so moving half
      the width lands on an identical frame and the loop has no seam */
@@ -43,7 +33,7 @@
 }
 
 /* The portrait's shoulders run into the image's bottom and side edges; this
-   fades them into the page, so it has no hard edges. Hero and teaser */
+   fades them into the page, so it has no hard edges */
 @utility portrait-mask {
   mask-image:
     linear-gradient(to bottom, #000 60%, transparent),
@@ -52,14 +42,9 @@
 }
 
 :root {
-  /* Layout. --header-height is the sticky header's height, including its
-     border. --top-chrome is the part of the screen fixed at the top: the
-     hero fills the screen below it, and jumped-to headings stop just under
-     it */
+  /* Layout: the widest the content gets, and the space kept at its sides */
   --content-width: 1080px;
   --gutter: 16px;
-  --header-height: 52px;
-  --top-chrome: var(--header-height);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -78,34 +63,11 @@
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
   --radius: 0;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  /* A column that fills the screen, so the footer stays at the bottom */
+  /* A column that fills the screen, which the page's main stretches to */
   body {
     display: flex;
     flex-direction: column;
@@ -114,7 +76,7 @@
   }
 
   /* One clear focus outline everywhere. The foreground colour, so it turns
-     light by itself inside the dark bands */
+     light by itself on the dark teaser */
   :focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 2px;
@@ -125,25 +87,9 @@
   --font-heading: var(--font-sans);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  /* The layout tokens as utilities: h-header, top-header,
-     scroll-mt-chrome, px-gutter, max-w-content */
-  --spacing-header: var(--header-height);
-  --spacing-chrome: var(--top-chrome);
+  /* The layout tokens as utilities: px-gutter, max-w-content */
   --spacing-gutter: var(--gutter);
   --container-content: var(--content-width);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -190,19 +136,6 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
