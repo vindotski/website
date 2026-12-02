@@ -6,8 +6,7 @@ description: Placeholders left in the projects' content.
 # Content TODOs
 
 Placeholders left in the projects, in `content/projects/`. Fill each in the
-document's Markdown file, then `pnpm content:check` and `pnpm content:import`
-(the vinski-content skill has the order). Tick one off when it's done, and
+document's Markdown file. Tick one off when it's done, and
 delete this file when the list is empty.
 
 ## Every project

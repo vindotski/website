@@ -24,7 +24,7 @@ pnpm build
 
 For visual changes, add before and after screenshots, on a phone and a wide screen.
 
-CI runs the same checks on every pull request (the `website` job), and they must pass. On pull requests from forks it skips `content:check` and `docs:check`, which need access to Spotcraft's private repository; they run once the change is merged.
+CI runs the same checks on every pull request (the `website` job), and they must pass.
 
 ## Guidelines
 

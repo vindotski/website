@@ -9,7 +9,7 @@ For people who work on the site at [www.vin.ski](https://www.vin.ski). The repos
 
 - [Development](development.md): requirements, setup, scripts, where things are, the teaser, styling and search engines.
 - [Deploying](deploy.md): the Vercel project, the domains, and CI holding releases.
-- [Content](content.md): the posts and projects in `content/`, and how they're checked and imported.
+- [Content](content.md): the posts and projects in `content/`.
 - [Content TODOs](content-todo.md): placeholders left in the content.
 - [Roadmap](roadmap.md): what's done and what's next.
 - [Decisions](decisions/README.md): the decision records.

@@ -31,9 +31,7 @@ Architecture Decision Records for vin.ski, numbered in order, in [Spotcraft's fo
 | [16](0016-teaser-alone.md) | The site is the teaser alone, with no gate, until content returns | Built |
 | [17](0017-one-package.md) | The repository is one package at its root, with docs for the people who work on it in `docs/` | Built |
 
-Each record is laid out the same way, with its fields typed by [`_schema.yaml`](_schema.yaml):
+Each record is laid out the same way:
 
 - **Front matter:** `title`, `number` (matching the file name), `status` (`accepted` or `superseded`), `implementation` (`built`, `partly-built` or `designed`; left out for a principle), `date`, and where they apply `supersedes`, `superseded_by` and `notes`.
 - **Sections:** Context, Decision, Alternatives and Consequences.
-
-From the demo's step 1, `pnpm docs:check` checks them with Spotcraft's CLI, as Spotcraft checks its own.

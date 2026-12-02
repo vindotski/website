@@ -10,7 +10,7 @@
 - Changes are committed straight to `main`, as a sequence of commits that each make sense alone, with [Conventional Commits](https://www.conventionalcommits.org/) messages.
 - A push to `main` deploys production once CI passes. Push only when asked.
 - Docs move with the code: a change updates every doc it makes untrue, in the same commit.
-- Before saying a change is done, run `pnpm lint`, `pnpm build` and `pnpm docs:check`, and `pnpm content:check` after a change in `content/`.
+- Before saying a change is done, run `pnpm lint` and `pnpm build`.
 
 ## Where things go
 
@@ -21,7 +21,7 @@
 | `config` | The site's URL and the production check. |
 | `lib` | Helpers. |
 | `public` | Files served as they are, including the images the content refers to. |
-| `content` | Posts and projects: Markdown typed by `_schema.yaml` files (skill `vinski-content`). |
+| `content` | Posts and projects: Markdown typed by `_schema.yaml` files. |
 | `docs` | Docs for people who work on the project. The README is for readers. |
 | `.claude/skills` | Agent skills, installed as copies and listed in `skills-lock.json` (decision 15). |
 

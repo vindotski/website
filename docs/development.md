@@ -11,7 +11,6 @@ The site at [www.vin.ski](https://www.vin.ski): Next.js 16 (App Router), React 1
 
 - Node.js 26
 - pnpm 12 (the exact version is pinned in `package.json` under `packageManager`)
-- For `content:*` and `docs:check` only: a `../spotcraft-main` worktree (see [Content](content.md))
 
 ## Getting started
 
@@ -30,10 +29,6 @@ There's nothing to configure: the site reads no content and needs no environment
 | `pnpm build` | Create a production build of the site |
 | `pnpm start` | Serve the production build, on port 3001 |
 | `pnpm lint` | Run ESLint on the site |
-| `pnpm content:check` | Check `content/` against its schemas, with Spotcraft's CLI |
-| `pnpm content:import` | Publish `content/` to the `vindotski` project on api.vin.ski |
-| `pnpm content:export` | Write the `vindotski` project back into `content/`, after an edit in Spotcraft's dashboard |
-| `pnpm docs:check` | Check `docs/` against its schemas, and that every decision record has a number, status and date |
 
 ## Where things are
 
