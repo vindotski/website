@@ -92,12 +92,10 @@ SOFTWARE.
 | Skill | Source | License |
 | --- | --- | --- |
 | `frontend-design` | anthropics/skills | Apache-2.0 ([`LICENSE.txt`](.claude/skills/frontend-design/LICENSE.txt)) |
-| `next-cache-components-optimizer` | vercel/next.js | MIT, Copyright (c) 2025 Vercel, Inc. ([`LICENSE`](.claude/skills/next-cache-components-optimizer/LICENSE)) |
-| `next-dev-loop` | vercel/next.js | MIT, Copyright (c) 2025 Vercel, Inc. ([`LICENSE`](.claude/skills/next-dev-loop/LICENSE)) |
 | `pnpm` | antfu/skills | MIT, Copyright (c) 2025-present Anthony Fu ([`LICENSE`](.claude/skills/pnpm/LICENSE)) |
 | `shadcn` | shadcn/ui | MIT, Copyright (c) 2023 shadcn ([`LICENSE`](.claude/skills/shadcn/LICENSE)), the same text as shadcn/ui's above |
 | `vercel-composition-patterns` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel, Inc. ([`LICENSE`](.claude/skills/vercel-composition-patterns/LICENSE)) |
 | `vercel-react-best-practices` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel Engineering ([`LICENSE`](.claude/skills/vercel-react-best-practices/LICENSE)) |
 | `writing-guidelines` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel, Inc. ([`LICENSE`](.claude/skills/writing-guidelines/LICENSE)) |
 
-The `pnpm` and Next.js notices are copied from their repositories. vercel-labs/agent-skills states MIT in its README but has no license file, so its skills carry the standard MIT text naming Vercel.
+The `pnpm` notice is copied from its repository. vercel-labs/agent-skills states MIT in its README but has no license file, so its skills carry the standard MIT text naming Vercel.
