@@ -29,9 +29,8 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Not the site: agent skills (and Claude's worktrees, which are whole
-    // copies of the repository), the content and the docs
+    // copies of the repository) and the docs
     ".claude/**",
-    "content/**",
     "docs/**",
     // Default ignores of eslint-config-next:
     ".next/**",

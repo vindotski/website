@@ -46,20 +46,19 @@ config/
   site.ts             Site URL and production check
 lib/
   utils.ts            cn
-public/images/        The portraits, and the project images the content refers to
-content/              Posts and projects: Markdown typed by _schema.yaml files
+public/images/        The teaser's portrait
 docs/                 These docs, the roadmap and the decision records
 .github/              CI, issue and pull request templates
 .claude/skills/       Agent skills (decision 15)
 ```
 
-The root holds more than the site, so three tools are told where the site is: `tsconfig.json` includes only the site's folders, ESLint ignores `.claude/`, `content/` and `docs/`, and `globals.css` keeps Tailwind from reading class names out of them (`@source not`).
+The root holds more than the site, so three tools are told where the site is: `tsconfig.json` includes only the site's folders, ESLint ignores `.claude/` and `docs/`, and `globals.css` keeps Tailwind from reading class names out of them (`@source not`).
 
 ## The teaser
 
 [`app/page.tsx`](../app/page.tsx) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Coming soon" strip. It's the same in production, previews and local development, and every other path is Next's 404.
 
-There's no gate, no content read from Spotcraft and no analytics. Each comes back as the site grows from this page (decision 16); the full site that had them is in git history, up to the `demo` tag.
+There's no gate, no content and no analytics (decision 16). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
 ## Styling
 

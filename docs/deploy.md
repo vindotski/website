@@ -30,10 +30,6 @@ Deploy with a push to `main`, or **Deployments → Create Deployment** from `mai
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
 | `api.vin.ski` | Spotcraft's API, where the content is kept. The site doesn't read it for now. Not part of this repository |
 
-## Content
-
-The site doesn't show the content for now (decision 16). The build doesn't read it.
-
 ## Hold releases until CI passes
 
 GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs one job, `website`, on every push to `dev` and `main`, and on pull requests: lint and the production build. Neither needs a secret, so pull requests from forks run the same checks.

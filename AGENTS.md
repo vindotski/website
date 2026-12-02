@@ -20,8 +20,7 @@
 | `components` | Shared components. `components/ui` is shadcn/ui's, added with its CLI. |
 | `config` | The site's URL and the production check. |
 | `lib` | Helpers. |
-| `public` | Files served as they are, including the images the content refers to. |
-| `content` | Posts and projects: Markdown typed by `_schema.yaml` files. |
+| `public` | Files served as they are. |
 | `docs` | Docs for people who work on the project. The README is for readers. |
 | `.claude/skills` | Agent skills, installed as copies and listed in `skills-lock.json` (decision 15). |
 
