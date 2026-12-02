@@ -5,6 +5,7 @@ status: accepted
 implementation: built
 date: 2026-12-02
 supersedes: [2]
+superseded_by: [20]
 notes: Also removes the two Next.js skills that 15 added. 3 (Tailwind and shadcn) stands, with Tailwind now a Vite plugin. Built in step 4 of the roadmap's "The teaser as the base, then Astro".
 ---
 

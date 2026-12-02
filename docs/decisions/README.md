@@ -21,7 +21,7 @@ Architecture Decision Records for vin.ski, numbered in order, in [Spotcraft's fo
 | [6](0006-teaser-before-launch.md) | Before launch, an indexable teaser at `/` and 404 everywhere else; only production is indexable | Built; how the gate decides superseded by 13, and the gate removed by 16 |
 | [7](0007-analytics.md) | Analytics are Vercel Web Analytics and Speed Insights, cookieless, with a small event vocabulary | Built; paused by 16 |
 | [8](0008-pnpm-workspace.md) | The repository is a pnpm workspace, with apps in `apps/` and packages in `packages/` | Superseded by 17 |
-| [9](0009-vercel-and-ci.md) | The site is hosted on Vercel, and GitHub Actions checks hold production until they pass | Built |
+| [9](0009-vercel-and-ci.md) | The site is hosted on Vercel, and GitHub Actions checks hold production until they pass | Superseded by 20 |
 | [10](0010-licensing.md) | The repository and vin.ski's content are all rights reserved; third-party parts keep their licenses | Built; one license file since 17 |
 | [11](0011-contributions.md) | Contributions come in under a license grant to Ivan Vinski, with no CLA bot | Built |
 | [12](0012-content-from-spotcraft.md) | Content comes from the `vindotski` project on api.vin.ski, with git as its source | Superseded by 18 |
@@ -31,7 +31,8 @@ Architecture Decision Records for vin.ski, numbered in order, in [Spotcraft's fo
 | [16](0016-teaser-alone.md) | The site is the teaser alone, with no gate, until content returns | Built; what it kept removed by 18 |
 | [17](0017-one-package.md) | The repository is one package at its root, with docs for the people who work on it in `docs/` | Built |
 | [18](0018-only-what-the-site-uses.md) | The repository holds only what the site uses, and depends on no other project | Built |
-| [19](0019-astro.md) | The site is Astro, built as static files, with React only for shadcn's components | Built |
+| [19](0019-astro.md) | The site is Astro, built as static files, with React only for shadcn's components | Built; the host's config removed by 20 |
+| [20](0020-no-host-in-the-repository.md) | The repository names no host, and CI checks every push | Built |
 
 Each record is laid out the same way:
 

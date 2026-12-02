@@ -1,9 +1,10 @@
 ---
 title: The site is hosted on Vercel, and GitHub Actions checks hold production until they pass
 number: 9
-status: accepted
+status: superseded
 implementation: built
 date: 2026-11-02
+superseded_by: [20]
 notes: Vercel's Deployment Checks are configured in each project's settings (DEPLOY.md), not in the repository.
 ---
 

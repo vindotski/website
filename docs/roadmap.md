@@ -20,7 +20,6 @@ The full site that came before, and its content, are in git history, up to the `
 ### Step 2: One package at the root (17)
 - [x] `apps/website` moved to the repository root, with one `package.json` and one `LICENSE`.
 - [x] The working docs moved into `docs/` (development and deploying), with an index; `AGENTS.md` at the root.
-- [ ] Vercel's Root Directory set to the repository root.
 - [x] The README rewritten for readers, recruiters first, once the site is in Astro.
 
 ### Step 3: Only what the site uses (18)
@@ -30,7 +29,10 @@ The full site that came before, and its content, are in git history, up to the `
 - [x] The flat, teaser-only repository reviewed, before anything is ported.
 - [x] The teaser rebuilt in Astro, static, with Tailwind and shadcn. Its markup is the same as before, and the page sends no JavaScript.
 - [x] Next.js and the two agent skills for it removed. Fonts, the portrait and the icons are served from the site itself.
-- [ ] Vercel's Framework Preset checked after the first deploy (`vercel.json` sets it to Astro).
+
+### Step 5: No host in the repository (20)
+- [x] The host's config file and settings removed from the repository and its docs. The site is static files that any host can serve.
+- [ ] A host chosen, and its build given `SITE_ENV=production`.
 
 ### Later, on the new base
 - Content: the projects and posts, written for the new site.
