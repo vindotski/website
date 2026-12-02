@@ -5,7 +5,8 @@ status: accepted
 implementation: built
 date: 2026-12-02
 supersedes: [13]
-notes: Also pauses 4, 5, 7 and 12 and removes 6's gate; those stay accepted. Built in step 1 of the roadmap's "The teaser as the base, then Astro".
+superseded_by: [18]
+notes: Also pauses 4, 5, 7 and 12 and removes 6's gate; those stay accepted. Built in step 1 of the roadmap's "The teaser as the base, then Astro". Record 18 then removed the content and tooling this record kept.
 ---
 
 ## Context

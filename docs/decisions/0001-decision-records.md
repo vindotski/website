@@ -3,7 +3,8 @@ title: Decisions are recorded in docs/decisions, in Spotcraft's format
 number: 1
 status: accepted
 date: 2026-11-03
-notes: Records 2–11 were written on 2026-11-03 for decisions made earlier, each dated from the commit that made it.
+superseded_by: [18]
+notes: Records 2–11 were written on 2026-11-03 for decisions made earlier, each dated from the commit that made it. Since 18 nothing checks the records.
 ---
 
 ## Context

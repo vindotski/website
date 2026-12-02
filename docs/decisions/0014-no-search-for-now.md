@@ -1,9 +1,10 @@
 ---
 title: No search until Spotcraft has search
 number: 14
-status: accepted
+status: superseded
 implementation: built
 date: 2026-11-03
+superseded_by: [18]
 notes: Built in the demo's step 4, which removed search and the TanStack Query setup only it used.
 ---
 

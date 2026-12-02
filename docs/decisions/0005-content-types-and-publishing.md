@@ -1,10 +1,10 @@
 ---
 title: Content types are defined once and validated by Zod; no date is a draft, a future date is scheduled
 number: 5
-status: accepted
+status: superseded
 implementation: built
 date: 2026-10-30
-superseded_by: [16]
+superseded_by: [16, 18]
 notes: Paused by 16. The content types, Zod schemas and publishing rule went with the full site, and return with content.
 ---
 
