@@ -26,17 +26,6 @@
      Tailwind's own breakpoints: mixed units can't be sorted, and a px value
      ends up before sm, so md and below override it */
   --breakpoint-wide: 56.25rem;
-
-  /* The teaser's strip along the bottom: two identical halves, so moving
-     half the width lands on an identical frame and the loop has no seam.
-     54s keeps it at an easy reading pace for the length of its text */
-  --animate-ticker: ticker 54s linear infinite;
-
-  @keyframes ticker {
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 
 /* The portrait's shoulders run into the image's bottom and side edges; this

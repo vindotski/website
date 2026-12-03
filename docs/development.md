@@ -72,7 +72,7 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 ## The teaser
 
-[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Projects below, details coming soon" strip, and below it a grid of placeholder projects ([`projects-grid.astro`](../src/components/projects-grid.astro)). It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
+[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, and the portrait, and below it a grid of placeholder projects ([`projects-grid.astro`](../src/components/projects-grid.astro)). It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 There's no gate, no content and no analytics (decision 4). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
@@ -85,7 +85,7 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 - **Layout tokens.** `--content-width` and `--gutter` live on `:root`, and are exposed as `max-w-content` and `px-gutter`.
 - **Breakpoints.** Tailwind's `sm` (640) and `md` (768), plus `wide` (900, written as `56.25rem`: a px breakpoint can't be sorted against Tailwind's rem ones). Two custom variants for the teaser: `split` (tablets, or a phone held sideways) and `short-landscape` (a sideways phone). Custom variants are emitted after breakpoints, so a value that both a breakpoint and a custom variant set has to use variants that never overlap.
 - **Buttons as links** use `buttonVariants()` on the link ([`button-link.astro`](../src/components/button-link.astro)): shadcn's `Button` always sets `role="button"`. The icon goes in the `icon` slot.
-- **The `animate-ticker` animation** and the `portrait-mask` utility are defined in `global.css`. The ticker runs under `motion-safe:`.
+- **The `portrait-mask` utility** is defined in `global.css`.
 
 ## Search engines
 
