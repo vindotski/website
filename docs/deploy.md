@@ -5,7 +5,7 @@ description: What a host needs to build and serve the site, and the domains.
 
 # Deploying
 
-The site is Astro, built into static files in `dist/` (decision 19). Any host that serves static files can serve it, and the repository names none (decision 20). It reads nothing while building, so it needs no secrets.
+The site is Astro, built into static files in `dist/` (decision 2). Any host that serves static files can serve it, and the repository names none (decision 6). It reads nothing while building, so it needs no secrets.
 
 ## What a host needs
 
