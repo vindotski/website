@@ -83,14 +83,14 @@ import SocialIcon from "@/components/social-icon.astro";
           so nothing moves */}
       <div class="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden bg-primary py-2.5 text-primary-foreground">
         {/* Read once by screen readers and search engines */}
-        <p class="sr-only">Fresh projects coming soon</p>
+        <p class="sr-only">Projects below, details coming soon</p>
         <div
           class="flex w-max font-mono text-sm font-semibold tracking-wider whitespace-nowrap uppercase motion-safe:animate-ticker"
           aria-hidden="true"
         >
           {
             Array.from({ length: 16 }, () => (
-              <span class="after:mx-4 after:content-['·']">Fresh projects coming soon</span>
+              <span class="after:mx-4 after:content-['·']">Projects below, details coming soon</span>
             ))
           }
         </div>
