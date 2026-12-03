@@ -27,9 +27,10 @@
      ends up before sm, so md and below override it */
   --breakpoint-wide: 56.25rem;
 
-  /* The teaser's "Coming soon" strip: two identical halves, so moving half
-     the width lands on an identical frame and the loop has no seam */
-  --animate-ticker: ticker 20s linear infinite;
+  /* The teaser's strip along the bottom: two identical halves, so moving
+     half the width lands on an identical frame and the loop has no seam.
+     40s keeps it at an easy reading pace for the length of its text */
+  --animate-ticker: ticker 40s linear infinite;
 
   @keyframes ticker {
     to {

@@ -75,18 +75,18 @@ import SocialIcon from "@/components/social-icon.astro";
         />
       </div>
     </section>
-    {/* "Coming soon" along the bottom edge, over the section's bottom
-        padding so nothing moves */}
+    {/* The strip along the bottom edge, over the section's bottom padding
+        so nothing moves */}
     <div class="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden bg-primary py-2.5 text-primary-foreground">
       {/* Read once by screen readers and search engines */}
-      <p class="sr-only">Coming soon</p>
+      <p class="sr-only">Fresh projects coming soon</p>
       <div
         class="flex w-max font-mono text-sm font-semibold tracking-wider whitespace-nowrap uppercase motion-safe:animate-ticker"
         aria-hidden="true"
       >
         {
           Array.from({ length: 16 }, () => (
-            <span class="after:mx-4 after:content-['·']">Coming soon</span>
+            <span class="after:mx-4 after:content-['·']">Fresh projects coming soon</span>
           ))
         }
       </div>

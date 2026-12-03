@@ -69,7 +69,7 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 ## The teaser
 
-[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Coming soon" strip. It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
+[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Fresh projects coming soon" strip. It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 There's no gate, no content and no analytics (decision 16). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
