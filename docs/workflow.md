@@ -5,7 +5,7 @@ description: How a change gets from an idea to main, through branches, commits, 
 
 # Workflow
 
-How a change gets from an idea to `main`. The reasons are in [decision 21](decisions/0021-one-branch-and-pull-requests.md). If you're contributing from a fork, [CONTRIBUTING.md](../CONTRIBUTING.md) is the short version.
+How a change gets from an idea to `main`. The reasons are in [decision 10](decisions/0010-one-branch-and-pull-requests.md). If you're contributing from a fork, [CONTRIBUTING.md](../CONTRIBUTING.md) is the short version.
 
 ## Branches
 
@@ -73,4 +73,4 @@ Renaming either CI job means selecting it again in the ruleset.
 
 ## Releasing
 
-Merging to `main` doesn't put anything live yet: the site has no host for now (decision 20). How a release happens is written here once it does; see [Deploying](deploy.md) for what a host needs.
+Merging to `main` doesn't put anything live yet: the site has no host for now (decision 6). How a release happens is written here once it does; see [Deploying](deploy.md) for what a host needs.

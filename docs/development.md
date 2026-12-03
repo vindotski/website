@@ -5,7 +5,7 @@ description: Requirements, setup, scripts, where things are, and how the site wo
 
 # Development
 
-The site at [www.vin.ski](https://www.vin.ski): Astro 7 and TypeScript, built into static files, styled with Tailwind CSS v4 and shadcn/ui (decision 19). React 19 is there for shadcn's components. For now it's one page, the teaser (decision 16). The repository is one package, with the site at its root (decision 17).
+The site at [www.vin.ski](https://www.vin.ski): Astro 7 and TypeScript, built into static files, styled with Tailwind CSS v4 and shadcn/ui (decision 2). React 19 is there for shadcn's components. For now it's one page, the teaser (decision 4). The repository is one package, with the site at its root (decision 5).
 
 ## Requirements
 
@@ -56,7 +56,7 @@ scripts/check.ts      Checks the built pages: no scripts, no outside requests, n
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
 docs/                 These docs, the roadmap and the decision records
 .github/              CI, Dependabot, issue and pull request templates
-.claude/skills/       Agent skills (decision 15)
+.claude/skills/       Agent skills (decision 9)
 ```
 
 The root holds more than the site, so three tools are told where the site is: `tsconfig.json` includes only `src/` and the root's config files, ESLint ignores `.claude/` and `docs/`, and `global.css` keeps Tailwind from reading class names out of them (`@source not`).
@@ -74,7 +74,7 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 [`src/pages/index.astro`](../src/pages/index.astro) is the whole site: one dark screen with the name, the headline, three contact links, the portrait and a "Fresh projects coming soon" strip. It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
 
-There's no gate, no content and no analytics (decision 16). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
+There's no gate, no content and no analytics (decision 4). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
 ## Styling
 

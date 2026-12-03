@@ -86,7 +86,7 @@ SOFTWARE.
 
 ## Agent skills
 
-- **Where:** [`.claude/skills/`](.claude/skills), installed with the `skills` CLI. Their sources are in [`skills-lock.json`](skills-lock.json); why each is here is [decision 15](docs/decisions/0015-agent-skills.md).
+- **Where:** [`.claude/skills/`](.claude/skills), installed with the `skills` CLI. Their sources are in [`skills-lock.json`](skills-lock.json); why each is here is [decision 9](docs/decisions/0009-agent-skills.md).
 - **Licenses:** each skill below keeps its own, and its full text is in the skill's folder. Skills not listed are under their authors' terms.
 
 | Skill | Source | License |

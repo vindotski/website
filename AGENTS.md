@@ -3,11 +3,11 @@
 ## Decisions come first
 
 - A decision that shapes the project gets a record in [docs/decisions](docs/decisions/README.md) before it is acted on. Read the records that touch what you are changing.
-- Records are never rewritten. A changed decision gets a new record; the old one changes only its `status`, `superseded_by` and `notes`.
+- Records are never rewritten. A changed decision gets a new record; the old one changes only its `status` and `superseded_by`.
 
 ## How a change lands
 
-- Work on a branch cut from `main`, named `feature/<name>`, `bugfix/<name>` or `chore/<name>`, and land it with a pull request merged with a merge commit (decision 21, [docs/workflow.md](docs/workflow.md)). Never commit to `main` directly.
+- Work on a branch cut from `main`, named `feature/<name>`, `bugfix/<name>` or `chore/<name>`, and land it with a pull request merged with a merge commit (decision 10, [docs/workflow.md](docs/workflow.md)). Never commit to `main` directly.
 - A change is a sequence of commits that each make sense alone, with [Conventional Commits](https://www.conventionalcommits.org/) messages: lowercase subject, 50 characters where it fits, 72 at most.
 - Push, and open or merge a pull request, only when asked.
 - Docs move with the code: a change updates every doc it makes untrue, in the same commit.
@@ -27,11 +27,11 @@
 | `scripts` | `check.ts`, which checks the built pages after every build. |
 | `astro.config.ts` | The site's address, the fonts, and the React and Tailwind plugins. |
 | `docs` | Docs for people who work on the project. The README is for readers. |
-| `.claude/skills` | Agent skills, installed as copies and listed in `skills-lock.json` (decision 15). |
+| `.claude/skills` | Agent skills, installed as copies and listed in `skills-lock.json` (decision 9). |
 
 ## The site
 
-- Astro, built as static files (decision 19). Astro changes between major versions: check the installed version's docs at [docs.astro.build](https://docs.astro.build) before using an API from memory.
-- One page for now, the teaser (decision 16). Don't add a page, a gate, analytics or content reading without a decision record.
+- Astro, built as static files (decision 2). Astro changes between major versions: check the installed version's docs at [docs.astro.build](https://docs.astro.build) before using an API from memory.
+- One page for now, the teaser (decision 4). Don't add a page, a gate, analytics or content reading without a decision record.
 - Pages and components are `.astro` files, and send no JavaScript to the browser; the build fails on a `<script>`, an outside request or a broken link. A React component (`.tsx`) with a `client:` directive is for something that has to react to the visitor, such as a shadcn component that opens or closes.
 - Styling is Tailwind CSS v4 and shadcn/ui with its semantic tokens (decision 3, skill `shadcn`). No CSS Modules, and no `<style>` blocks where a utility class does the job.
