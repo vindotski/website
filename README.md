@@ -1,6 +1,6 @@
 # vin.ski
 
-**The personal site of Ivan Vinski, product engineer: frontend by trade, full-stack by habit, product by focus.** Live at [www.vin.ski](https://www.vin.ski).
+**The personal site of Ivan Vinski, product engineer: electrician by trade, engineer by work, product by mindset.** Live at [www.vin.ski](https://www.vin.ski).
 
 Available for frontend and product work: [ivan@vin.ski](mailto:ivan@vin.ski) · [LinkedIn](https://www.linkedin.com/in/vindotski) · [GitHub](https://github.com/vindotski)
 
