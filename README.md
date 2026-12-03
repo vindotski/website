@@ -2,7 +2,7 @@
 
 **The personal site of Ivan Vinski, product person: electrician by trade, engineer by work, product by mindset.** Live at [www.vin.ski](https://www.vin.ski).
 
-Available for frontend and product work: [ivan@vin.ski](mailto:ivan@vin.ski) · [LinkedIn](https://www.linkedin.com/in/vindotski) · [GitHub](https://github.com/vindotski)
+Frontend specialist with a generalist streak. Get in touch: [ivan@vin.ski](mailto:ivan@vin.ski) · [LinkedIn](https://www.linkedin.com/in/vindotski) · [GitHub](https://github.com/vindotski)
 
 ## What this is
 
