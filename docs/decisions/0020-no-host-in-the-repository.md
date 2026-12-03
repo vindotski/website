@@ -5,7 +5,7 @@ status: accepted
 implementation: built
 date: 2026-12-03
 supersedes: [9]
-notes: Also replaces 19's host config file and its rule for what is indexable. Built in step 5 of the roadmap's "The teaser as the base, then Astro".
+notes: Also replaces 19's host config file and its rule for what is indexable. The four skills its last consequence says stay (vercel-composition-patterns, vercel-react-best-practices, web-design-guidelines, writing-guidelines) were removed the same day. Built in step 5 of the roadmap's "The teaser as the base, then Astro".
 ---
 
 ## Context

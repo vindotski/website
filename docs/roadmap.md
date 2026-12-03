@@ -31,6 +31,7 @@ The full site that came before, and its content, are in git history, up to the `
 - [x] Next.js and the two agent skills for it removed. Fonts, the portrait and the icons are served from the site itself.
 
 ### Step 5: No host in the repository (20)
+- [x] The four agent skills published by the old host's company removed.
 - [x] The host's config file and settings removed from the repository and its docs. The site is static files that any host can serve.
 - [ ] A host chosen, and its build given `SITE_ENV=production`.
 

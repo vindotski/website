@@ -5,7 +5,7 @@ status: accepted
 implementation: built
 date: 2026-11-03
 superseded_by: [17, 18, 19]
-notes: Four more are planned for later roadmap moments (docs/roadmap.md, Later). The vinski-content skill, written in the demo's step 1, was in .claude/skills/vinski-content until 18 removed it. Since 17 there is no workspace for the pnpm skill, which stays for pnpm's settings and scripts. 19 removed next-cache-components-optimizer and next-dev-loop with Next.js.
+notes: Four more are planned for later roadmap moments (docs/roadmap.md, Later). The vinski-content skill, written in the demo's step 1, was in .claude/skills/vinski-content until 18 removed it. Since 17 there is no workspace for the pnpm skill, which stays for pnpm's settings and scripts. 19 removed next-cache-components-optimizer and next-dev-loop with Next.js. 20 was followed by the removal of the four skills from vercel-labs/agent-skills, leaving shadcn, pnpm and frontend-design.
 ---
 
 ## Context

@@ -27,7 +27,7 @@ Architecture Decision Records for vin.ski, numbered in order, in [Spotcraft's fo
 | [12](0012-content-from-spotcraft.md) | Content comes from the `vindotski` project on api.vin.ski, with git as its source | Superseded by 18 |
 | [13](0013-teaser-by-environment.md) | Production shows only the teaser, decided by the environment, until Spotcraft has accounts | Superseded by 16 |
 | [14](0014-no-search-for-now.md) | No search until Spotcraft has search | Superseded by 18 |
-| [15](0015-agent-skills.md) | Agent skills are chosen for the stack and the roadmap, installed with the skills CLI into `.claude/skills` | Built; the Next.js skills removed by 19 |
+| [15](0015-agent-skills.md) | Agent skills are chosen for the stack and the roadmap, installed with the skills CLI into `.claude/skills` | Built; the Next.js skills removed by 19, four more after 20 |
 | [16](0016-teaser-alone.md) | The site is the teaser alone, with no gate, until content returns | Built; what it kept removed by 18 |
 | [17](0017-one-package.md) | The repository is one package at its root, with docs for the people who work on it in `docs/` | Built |
 | [18](0018-only-what-the-site-uses.md) | The repository holds only what the site uses, and depends on no other project | Built |

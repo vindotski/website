@@ -94,8 +94,5 @@ SOFTWARE.
 | `frontend-design` | anthropics/skills | Apache-2.0 ([`LICENSE.txt`](.claude/skills/frontend-design/LICENSE.txt)) |
 | `pnpm` | antfu/skills | MIT, Copyright (c) 2025-present Anthony Fu ([`LICENSE`](.claude/skills/pnpm/LICENSE)) |
 | `shadcn` | shadcn/ui | MIT, Copyright (c) 2023 shadcn ([`LICENSE`](.claude/skills/shadcn/LICENSE)), the same text as shadcn/ui's above |
-| `vercel-composition-patterns` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel, Inc. ([`LICENSE`](.claude/skills/vercel-composition-patterns/LICENSE)) |
-| `vercel-react-best-practices` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel Engineering ([`LICENSE`](.claude/skills/vercel-react-best-practices/LICENSE)) |
-| `writing-guidelines` | vercel-labs/agent-skills | MIT, Copyright (c) 2026 Vercel, Inc. ([`LICENSE`](.claude/skills/writing-guidelines/LICENSE)) |
 
-The `pnpm` notice is copied from its repository. vercel-labs/agent-skills states MIT in its README but has no license file, so its skills carry the standard MIT text naming Vercel.
+The `pnpm` notice is copied from its repository.
