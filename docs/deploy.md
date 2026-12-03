@@ -10,7 +10,7 @@ The site is Astro, built into static files in `dist/` (decision 19). Any host th
 ## What a host needs
 
 - **Install:** `pnpm install --frozen-lockfile`, with the pnpm version in `packageManager` and Node.js 26.
-- **Build:** `SITE_ENV=production pnpm build`. The build downloads the fonts, so it needs network access.
+- **Build:** `SITE_ENV=production pnpm build`. The build downloads the fonts, so it needs network access. It ends by checking the built pages, and fails if they have a script, an outside request or a broken link.
 - **Serve:** the `dist/` folder, from the root of the domain.
 - **Missing pages:** `dist/404.html`, with status 404.
 - **Environment variables:** `SITE_ENV=production` on the build that goes live, and on no other. Without it the site says `noindex` and its `robots.txt` disallows everything, which is right for previews.
@@ -29,12 +29,12 @@ pnpm start
 
 | Domain | What it is |
 | --- | --- |
-| `www.vin.ski` | The site. The canonical address (`site` in [`astro.config.ts`](../astro.config.ts)) |
+| `www.vin.ski` | The site. The canonical address (`siteUrl` in [`src/config/site.ts`](../src/config/site.ts)) |
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
 
 ## Checks
 
-There's no CI for now: the workflow was removed while the site changes host (see the roadmap). Until it's back, run `pnpm lint` and `pnpm build` before a release. The build includes the type checks.
+`pnpm verify` runs the linter, the type check and the build, and CI runs the same on every pull request and on `main` ([Workflow](workflow.md)). A release should wait for CI's `verify` job; how depends on the host.
 
 ## Troubleshooting
 

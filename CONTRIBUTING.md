@@ -17,19 +17,20 @@ See [Development](docs/development.md): Node 26 and pnpm 12, then `pnpm dev`. No
 
 ## Before opening a pull request
 
+Work on a branch cut from `main`, named `feature/<name>`, `bugfix/<name>` or `chore/<name>` (lowercase letters, digits, dots and hyphens), such as `bugfix/hero-contrast`. Then run the checks:
+
 ```bash
-pnpm lint
-pnpm build
+pnpm verify
 ```
 
-For visual changes, add before and after screenshots, on a phone and a wide screen.
+Open the pull request into `main`. The `verify` and `branch-name` checks run on it, and once they pass it merges with a merge commit. The full process is in [docs/workflow.md](docs/workflow.md).
 
-Nothing runs these for you on a pull request for now, so run them before you send it.
+For visual changes, add before and after screenshots, on a phone and a wide screen.
 
 ## Guidelines
 
 - **Small, focused pull requests.** One fix or change each.
-- **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `fix(search): …`, `feat(blog): …`, `docs: …`, `chore: …`.
+- **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/), with a lowercase subject: `fix: keep the headline readable on small phones`, `docs: …`, `chore: …`.
 - **Ask before adding a dependency.**
 
 ## Your contribution and ownership

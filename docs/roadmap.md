@@ -35,7 +35,13 @@ The full site that came before, and its content, are in git history, up to the `
 - [x] The host's config file and settings removed from the repository and its docs. The site is static files that any host can serve.
 - [x] The CI workflow removed for now, while the site changes host.
 - [ ] A host chosen, and its build given `SITE_ENV=production`.
-- [ ] CI back, with releases waiting for it.
+- [ ] Releases waiting for CI, once there's a host.
+
+### Step 6: Branches, pull requests and checks (21)
+- [x] Work happens on `feature/`, `bugfix/` and `chore/` branches and reaches `main` through pull requests ([workflow](workflow.md)).
+- [x] `pnpm verify` is the one check, and the build checks its own pages for scripts, outside requests and broken links.
+- [x] CI is back: `verify` and `branch-name` on every pull request. Dependabot proposes updates weekly.
+- [ ] A ruleset on `main` in GitHub's settings, requiring both checks.
 
 ### Later, on the new base
 - Content: the projects and posts, written for the new site.

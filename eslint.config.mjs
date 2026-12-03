@@ -22,7 +22,7 @@ export default defineConfig([
       ],
       "check-file/folder-naming-convention": [
         "error",
-        { "src/**/": "KEBAB_CASE" },
+        { "{src,scripts}/**/": "KEBAB_CASE" },
       ],
     },
   },

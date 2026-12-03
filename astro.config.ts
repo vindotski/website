@@ -1,10 +1,10 @@
 import { defineConfig, fontProviders } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
+import { siteUrl } from "./src/config/site.ts";
 
 export default defineConfig({
-  // The one address search engines should know; vin.ski redirects here
-  site: "https://www.vin.ski",
+  site: siteUrl,
   // React renders shadcn's components. The teaser ships no JavaScript; a
   // component only runs in the browser when a page gives it a client: directive
   integrations: [react()],

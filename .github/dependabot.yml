@@ -1,0 +1,22 @@
+# Weekly dependency updates, grouped per ecosystem so they arrive as a handful
+# of pull requests. New releases wait a day before Dependabot proposes them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 1 }
+    groups:
+      npm: { patterns: ["*"] }
+    # A new TypeScript major is taken by hand, once astro check is known to
+    # run on it
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 1 }
+    groups:
+      actions: { patterns: ["*"] }
