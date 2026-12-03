@@ -7,7 +7,7 @@ date: 2026-12-02
 
 ## Context
 
-The site began on Next.js, as a full portfolio with pages rendered on a server. It was then cut back to one static page (4). Nothing on that page is decided per request, and it needs no JavaScript in the browser. Next.js still sent its runtime with the page, and its installed version reported a known security vulnerability on every build.
+The site began on Next.js, as a full portfolio with pages rendered on a server. Its content came from Spotcraft, an experimental mini platform built as an alternative to Supabase. It was then cut back to one static page (4). Nothing on that page is decided per request, and it needs no JavaScript in the browser. Next.js still sent its runtime with the page, and its installed version reported a known security vulnerability on every build.
 
 The site is the base that projects and writing come back onto: pages of text and images, read far more than they change.
 

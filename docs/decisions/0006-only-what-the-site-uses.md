@@ -1,5 +1,5 @@
 ---
-title: The repository holds only what the site uses, and names no other project or host
+title: The repository holds only what the site uses, depends on no other project and names no host
 number: 6
 status: accepted
 date: 2026-12-03
@@ -7,7 +7,7 @@ date: 2026-12-03
 
 ## Context
 
-After the site was cut to one page (4), the repository still carried the old portfolio's content, scripts that ran another project's tooling, a CI step that checked that project out with a token, one host's config file and docs describing that host's dashboard. When the token stopped working, CI failed, and nothing in the site had changed.
+The old portfolio read its content from Spotcraft, an experimental mini platform built as an alternative to Supabase. After the site was cut to one page (4), the repository still carried that content, scripts that ran Spotcraft's tooling, a CI step that checked Spotcraft out with a token, one host's config file and docs describing that host's dashboard. When the token stopped working, CI failed, and nothing in the site had changed.
 
 ## Decision
 

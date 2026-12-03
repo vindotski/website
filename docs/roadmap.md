@@ -15,7 +15,7 @@ Done:
 
 - [x] The site is one page, the same in every environment, with no gate (4).
 - [x] It's built with Astro as static files, with Tailwind and shadcn, and sends no JavaScript (2, 3).
-- [x] The repository is one package that holds only what the site uses and names no other project or host (5, 6).
+- [x] The repository is one package that holds only what the site uses, depends on no other project and names no host (5, 6).
 - [x] The README is written for readers, and the working docs are in `docs/` (5).
 - [x] Work reaches `main` through checked pull requests, and the build checks its own pages (10).
 - [x] The decision records describe the repository as it stands (1).
