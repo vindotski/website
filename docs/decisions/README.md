@@ -32,7 +32,8 @@ Architecture Decision Records for vin.ski, numbered in order, in [Spotcraft's fo
 | [17](0017-one-package.md) | The repository is one package at its root, with docs for the people who work on it in `docs/` | Built |
 | [18](0018-only-what-the-site-uses.md) | The repository holds only what the site uses, and depends on no other project | Built |
 | [19](0019-astro.md) | The site is Astro, built as static files, with React only for shadcn's components | Built; the host's config removed by 20 |
-| [20](0020-no-host-in-the-repository.md) | The repository names no host, and CI checks every push | Built; CI removed for now |
+| [20](0020-no-host-in-the-repository.md) | The repository names no host, and CI checks every push | Built; CI back with 21 |
+| [21](0021-one-branch-and-pull-requests.md) | `main` is the only long-lived branch, and every change reaches it through a checked pull request | Built; the ruleset is set by hand |
 
 Each record is laid out the same way:
 

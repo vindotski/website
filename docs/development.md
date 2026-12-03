@@ -9,7 +9,7 @@ The site at [www.vin.ski](https://www.vin.ski): Astro 7 and TypeScript, built in
 
 ## Requirements
 
-- Node.js 26
+- Node.js 26 (`.nvmrc`)
 - pnpm 12 (the exact version is pinned in `package.json` under `packageManager`)
 
 ## Getting started
@@ -26,9 +26,11 @@ There's nothing to configure: the site reads no content and needs no environment
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Start the development server, on port 3001 |
-| `pnpm build` | Check types (`astro check`), then build the site into `dist/` |
+| `pnpm build` | Build the site into `dist/`, then check the built pages (`scripts/check.ts`) |
 | `pnpm start` | Serve the built `dist/`, on port 3001 |
 | `pnpm lint` | Run ESLint on the site |
+| `pnpm typecheck` | Check types (`astro check`) |
+| `pnpm verify` | Lint, type check and build: everything CI runs |
 
 ## Where things are
 
@@ -47,12 +49,13 @@ src/
   styles/
     global.css        Tailwind, shadcn's tokens, the teaser's variants and animation
   assets/             The teaser's portrait, resized by Astro
-  config/site.ts      The production check
+  config/site.ts      The site's address and the production check
   lib/utils.ts        cn
 public/               The icons, served as they are
+scripts/check.ts      Checks the built pages: no scripts, no outside requests, no broken links
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
 docs/                 These docs, the roadmap and the decision records
-.github/              Issue and pull request templates
+.github/              CI, Dependabot, issue and pull request templates
 .claude/skills/       Agent skills (decision 15)
 ```
 
