@@ -52,7 +52,7 @@ src/
 public/               The icons, served as they are
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
 docs/                 These docs, the roadmap and the decision records
-.github/              CI, issue and pull request templates
+.github/              Issue and pull request templates
 .claude/skills/       Agent skills (decision 15)
 ```
 

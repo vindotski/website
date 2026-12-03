@@ -1,6 +1,6 @@
 ---
 title: Deploying
-description: What a host needs to build and serve the site, the domains, and CI.
+description: What a host needs to build and serve the site, and the domains.
 ---
 
 # Deploying
@@ -32,11 +32,9 @@ pnpm start
 | `www.vin.ski` | The site. The canonical address (`site` in [`astro.config.ts`](../astro.config.ts)) |
 | `vin.ski` | Redirects (308, permanent) to `www.vin.ski` |
 
-## CI
+## Checks
 
-GitHub Actions ([`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) runs one job, `website`, on every push to `dev` and `main`, and on pull requests: lint, type checks and the production build. None needs a secret, so pull requests from forks run the same checks.
-
-A release should wait for that job. How depends on the host; if it can wait for a GitHub check, point it at `website`, and keep the job's name stable.
+There's no CI for now: the workflow was removed while the site changes host (see the roadmap). Until it's back, run `pnpm lint` and `pnpm build` before a release. The build includes the type checks.
 
 ## Troubleshooting
 

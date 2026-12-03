@@ -8,7 +8,7 @@
 ## How a change lands
 
 - Changes are committed straight to `main`, as a sequence of commits that each make sense alone, with [Conventional Commits](https://www.conventionalcommits.org/) messages.
-- A push to `main` deploys production once CI passes. Push only when asked.
+- Push only when asked. There's no CI for now, so `pnpm lint` and `pnpm build` on your machine are the only checks.
 - Docs move with the code: a change updates every doc it makes untrue, in the same commit.
 - Before saying a change is done, run `pnpm lint` and `pnpm build`.
 

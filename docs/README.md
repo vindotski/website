@@ -8,6 +8,6 @@ description: The docs for people who work on vin.ski. The repository's README is
 For people who work on the site at [www.vin.ski](https://www.vin.ski). The repository's [README](../README.md) is for readers.
 
 - [Development](development.md): requirements, setup, scripts, where things are, the teaser, styling and search engines.
-- [Deploying](deploy.md): what a host needs, the domains, and CI.
+- [Deploying](deploy.md): what a host needs, and the domains.
 - [Roadmap](roadmap.md): what's done and what's next.
 - [Decisions](decisions/README.md): the decision records.

@@ -29,7 +29,7 @@ If you have five minutes, these show how the work is done:
 - **Nothing fetched from other sites.** The fonts, the portrait and the icons are served from the site itself.
 - **Accessible by default.** Real links and headings, a visible focus outline, text for screen readers where a button shows only an icon, and animation that respects the reduced-motion setting. Accessibility rules run with the linter.
 - **Only the live site is in search results.** Every other build marks itself as not for indexing.
-- **Checked on every push.** Lint, type checks and the production build run in CI before anything is released.
+- **Checked before it ships.** Lint with accessibility rules, strict type checks and the production build all have to pass.
 
 ## Stack
 
@@ -39,7 +39,7 @@ If you have five minutes, these show how the work is done:
 | Language | TypeScript, strict |
 | Styling | [Tailwind CSS](https://tailwindcss.com) v4 and [shadcn/ui](https://ui.shadcn.com) (Base UI) |
 | Components | Astro, with React 19 for interactive ones |
-| Checks | ESLint, `astro check`, GitHub Actions |
+| Checks | ESLint, `astro check` |
 | Tooling | pnpm, Node.js 26 |
 
 ## Status

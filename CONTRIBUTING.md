@@ -24,7 +24,7 @@ pnpm build
 
 For visual changes, add before and after screenshots, on a phone and a wide screen.
 
-CI runs the same checks on every pull request (the `website` job), and they must pass.
+Nothing runs these for you on a pull request for now, so run them before you send it.
 
 ## Guidelines
 

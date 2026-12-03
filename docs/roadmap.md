@@ -33,7 +33,9 @@ The full site that came before, and its content, are in git history, up to the `
 ### Step 5: No host in the repository (20)
 - [x] The four agent skills published by the old host's company removed.
 - [x] The host's config file and settings removed from the repository and its docs. The site is static files that any host can serve.
+- [x] The CI workflow removed for now, while the site changes host.
 - [ ] A host chosen, and its build given `SITE_ENV=production`.
+- [ ] CI back, with releases waiting for it.
 
 ### Later, on the new base
 - Content: the projects and posts, written for the new site.
