@@ -1,0 +1,65 @@
+---
+// The work history: a summary of the CV as one row per job, newest first.
+// Placeholders until the real roles are written.
+interface Job {
+  years: string;
+  role: string;
+  company: string;
+  summary: string;
+}
+
+const summary = "One sentence on what the job was and what changed because of it.";
+
+const jobs: Job[] = [
+  { years: "2024 – Present", role: "Role one", company: "Company, City", summary },
+  { years: "2021 – 2024", role: "Role two", company: "Company, City", summary },
+  { years: "2018 – 2021", role: "Role three", company: "Company, City", summary },
+  { years: "2015 – 2018", role: "Role four", company: "Company, City", summary },
+  { years: "2011 – 2015", role: "Role five", company: "Company, City", summary },
+];
+---
+
+<section
+  class="mx-auto flex max-w-content flex-col gap-8 px-gutter py-16 md:py-24"
+  aria-labelledby="experience-heading"
+>
+  <div class="flex flex-col items-start gap-4">
+    <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
+      Experience
+    </p>
+    <h2
+      id="experience-heading"
+      class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl"
+    >
+      Work history
+    </h2>
+  </div>
+  {/* Rows with a line between them. From `md` each row is three columns:
+      years, role and company, summary */}
+  <ol class="divide-y border-y">
+    {
+      jobs.map((job) => (
+        <li class="grid gap-2 py-6 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
+          <p class="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase md:pt-1.5">
+            {job.years}
+          </p>
+          <div>
+            <h3 class="text-xl font-semibold tracking-tight">{job.role}</h3>
+            <p class="text-sm text-muted-foreground">{job.company}</p>
+          </div>
+          <p class="text-muted-foreground">{job.summary}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="text-sm text-muted-foreground">
+    A summary. The full history is on{" "}
+    <a
+      href="https://www.linkedin.com/in/vindotski"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-foreground underline underline-offset-4 hover:no-underline"
+      >LinkedIn</a
+    >.
+  </p>
+</section>
