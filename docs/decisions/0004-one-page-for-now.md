@@ -12,7 +12,7 @@ The site was a full portfolio behind a gate that showed visitors only a teaser p
 ## Decision
 
 - **The site is one page:** an introduction at `/` with ways to get in touch, the same in every environment. Every other path gets the 404 page.
-- **The page can grow before the site does.** Below the introduction it carries a grid of projects, as placeholders until they're written. The tiles aren't links while there are no pages to open.
+- **The page can grow before the site does.** Below the introduction it carries a grid of projects and a work history, as placeholders until they're written. The tiles aren't links while there are no pages to open.
 - **No gate,** since there's nothing behind the page.
 - **No content reading, analytics or search** until each comes back with its own record.
 - **The page is indexable, and only on the live site.** The build that goes live sets `SITE_ENV=production`. Every other build marks its pages `noindex` and its `robots.txt` disallows everything. The 404 page is never indexable.
