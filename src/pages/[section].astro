@@ -5,15 +5,19 @@ import SectionBar from "@/components/section-bar.astro";
 import SiteNav from "@/components/site-nav.astro";
 import { sections, type SectionId } from "@/config/sections";
 
-// A page for each section in sections.ts: /work, /services and so on. The
-// nav links here. For now each one is a stub in the page's frame that
-// points back at its section of the home page; a section gets a file of
-// its own in this folder once it has something to say.
+// A page for each section in sections.ts that has no file of its own in
+// this folder yet: /services, /experience and so on. The nav links here.
+// Each one is a stub in the page's frame that points back at its section
+// of the home page.
 export function getStaticPaths() {
-  return sections.map((section) => ({
-    params: { section: section.id },
-    props: { id: section.id, name: section.name },
-  }));
+  // Astro lifts this function out of the file, so the list sits inside it
+  const written: SectionId[] = ["work"];
+  return sections
+    .filter((section) => !written.includes(section.id))
+    .map((section) => ({
+      params: { section: section.id },
+      props: { id: section.id, name: section.name },
+    }));
 }
 
 type Props = { id: SectionId; name: string };
