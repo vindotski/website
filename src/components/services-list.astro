@@ -21,13 +21,13 @@ const services: Service[] = [
 ---
 
 <Section id="services" heading="What I do" measure={`${services.length} services`}>
-  {/* Two cells across from small tablets and four from desktop. The lines
-      between them are the gaps: the list's colour shows through, and each
-      cell paints over it */}
-  <ol class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-4">
+  {/* Two by two from small tablets up, stacked on phones. The lines
+      between the cells are the gaps: the list's colour shows through, and
+      each cell paints over it */}
+  <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
     {
       services.map((service, index) => (
-        <li class="flex flex-col gap-4 bg-background px-inset py-8 lg:px-6 lg:first:pl-inset">
+        <li class="flex flex-col gap-4 bg-background px-inset py-8 md:py-10">
           <p class="type-label text-muted-foreground">
             {String(index + 1).padStart(2, "0")}
           </p>
