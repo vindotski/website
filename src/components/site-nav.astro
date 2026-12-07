@@ -13,7 +13,7 @@ import { sections } from "@/config/sections";
 const here = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHome = here === "/";
 // "page" on the section's own page, "true" on a page under it (a case
-// study under Work)
+// study under Projects)
 const current = (id: string) =>
   here === `/${id}` ? "page" : here.startsWith(`/${id}/`) ? "true" : undefined;
 ---

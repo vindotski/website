@@ -10,7 +10,7 @@ import {
   type Project,
 } from "@/config/projects";
 
-// A project's case study, at /work/<slug>. One template for every kind of
+// A project's case study, at /projects/<slug>. One template for every kind of
 // project (an electrical job, software for a client, something engineered
 // at home), so its parts are named for what they hold, not for a trade:
 // the brief with photos of the finished thing, the drawings, the process, a bill of materials, measurements
@@ -56,7 +56,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <header class="relative">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part={sheet(index + 1)}
             measure={`${index + 1} of ${projects.length}`}
           />
@@ -84,7 +84,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <section class="relative border-t" aria-labelledby="brief-heading">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part="Brief"
             measure={`${study.photos.length} photos`}
           />
@@ -125,7 +125,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <section class="relative border-t" aria-labelledby="drawings-heading">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part="Drawings"
             measure={`${study.figures.length} figures`}
           />
@@ -160,7 +160,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <section class="relative border-t" aria-labelledby="process-heading">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part="Process"
             measure={`${processSteps.length} steps`}
           />
@@ -187,7 +187,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <section class="relative border-t" aria-labelledby="materials-heading">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part="Materials"
             measure={`${study.materials.length} items`}
           />
@@ -238,7 +238,7 @@ const [mainFigure, ...otherFigures] = study.figures;
         <section class="relative border-t" aria-labelledby="measurements-heading">
           <CornerMarks />
           <SectionBar
-            section="work"
+            section="projects"
             part="Measurements"
             measure={`${study.measurements.length} readings`}
           />
@@ -265,7 +265,7 @@ const [mainFigure, ...otherFigures] = study.figures;
 
         <section class="relative border-t" aria-labelledby="outcome-heading">
           <CornerMarks />
-          <SectionBar section="work" part="Outcome" />
+          <SectionBar section="projects" part="Outcome" />
           <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
             <h2 id="outcome-heading" class="type-heading">The outcome</h2>
             <div class="flex flex-col gap-8">
@@ -296,7 +296,7 @@ const [mainFigure, ...otherFigures] = study.figures;
               <span class="type-title">{previous.title}</span>
             </a>
             <a
-              href="/work"
+              href="/projects"
               class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-center"
             >
               <span class="type-label text-muted-foreground">Index</span>

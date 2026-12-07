@@ -1,6 +1,6 @@
-// The projects, in the order they're shown. The Work page (/work) lists
+// The projects, in the order they're shown. The Projects page (/projects) lists
 // them all, the home page shows the first few, and each has a case study
-// at /work/<slug>. Placeholders until the projects are written.
+// at /projects/<slug>. Placeholders until the projects are written.
 
 /** The three kinds of work the case study has to fit: electrical jobs,
  * software built for an employer or client, and things engineered for
@@ -134,4 +134,4 @@ export const projects: Project[] = [
 export const featuredCount = 4;
 
 /** Where a project's case study is. */
-export const projectPath = (project: Project) => `/work/${project.slug}`;
+export const projectPath = (project: Project) => `/projects/${project.slug}`;

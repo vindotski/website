@@ -8,7 +8,7 @@ Frontend specialist with a generalist streak. Get in touch: [ivan@vin.ski](mailt
 
 The source of the site, public so the work can be read as well as the result.
 
-Right now the site is one page: a short introduction with ways to get in touch, and below it projects, services, a work history, credentials and posts, all holding placeholders until they're written, a short section on how I work, and a contact section to close. Each section has an address of its own too, holding a stub until its page is written; the Work page already lists placeholder projects, each with a placeholder case study. It was deliberately cut back to that page and rebuilt on a simpler base. The projects and writing come back onto it next, written for the new site.
+Right now the site is one page: a short introduction with ways to get in touch, and below it projects, services, a work history, credentials and posts, all holding placeholders until they're written, a short section on how I work, and a contact section to close. Each section has an address of its own too, holding a stub until its page is written; the Projects page already lists placeholder projects, each with a placeholder case study. It was deliberately cut back to that page and rebuilt on a simpler base. The projects and writing come back onto it next, written for the new site.
 
 ## What to look at
 
