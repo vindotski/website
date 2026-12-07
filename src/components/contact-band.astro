@@ -49,12 +49,17 @@ const cells: Cell[] = [
       {/* Text beside the portrait from tablet width, or on a phone held
           sideways. On phones the portrait sits on top of the text */}
       <section
-        class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-10 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
+        class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-10 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 lg:grid-cols-[1fr_380px] lg:gap-12"
         aria-labelledby="contact-heading"
       >
         <div class="flex flex-col items-start gap-8 self-stretch split:self-auto">
           <div class="flex flex-col items-start gap-4">
-            <h2 id="contact-heading" class="type-display max-w-[16ch] text-balance">
+            {/* A size down on tablets, where the portrait leaves the text a
+                narrow column and the full size breaks into four lines */}
+            <h2
+              id="contact-heading"
+              class="type-display max-w-[16ch] text-balance md:max-lg:text-5xl!"
+            >
               Have a problem worth solving?
             </h2>
             <p class="text-muted-foreground">
@@ -78,7 +83,7 @@ const cells: Cell[] = [
             src={portrait}
             alt="Ivan Vinski"
             widths={[280, 380, 500]}
-            sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
+            sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
             class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
           />
         </div>
