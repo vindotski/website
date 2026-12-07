@@ -2,6 +2,7 @@
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import SectionHeader from "@/components/section-header.astro";
+import SheetEdge from "@/components/sheet-edge.astro";
 
 // The end of the page: the heading asks, the line under it offers, and the
 // button opens an email. No form: nothing to send to and nothing to store.
@@ -20,7 +21,8 @@ const year = new Date().getFullYear();
 <footer id="contact" class="scroll-mt-12">
   {/* As tall as the first screen: the screen less the bar. The ask sits in
       the middle of it and the footer line on its bottom edge */}
-  <div class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col gap-12 px-gutter pt-12 pb-6">
+  <div class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col gap-12 px-gutter pb-6">
+    <SheetEdge />
     <section
       class="flex flex-1 flex-col items-start justify-center gap-8"
       aria-labelledby="contact-heading"

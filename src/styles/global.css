@@ -46,6 +46,16 @@
   @apply text-xl font-semibold tracking-tight;
 }
 
+/* A small plus sign, in the text colour: two crossing hairlines. Marks the
+   corners of a section, like registration marks on a drawing sheet */
+@utility crosshair {
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+
 /* The portrait's shoulders run into the image's bottom and side edges; this
    fades them into the page, so it has no hard edges */
 @utility portrait-mask {

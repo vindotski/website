@@ -1,0 +1,12 @@
+---
+// The top edge of a section, drawn like the border of a drawing sheet: a
+// hairline across the content's width with a crosshair on each end, the
+// way registration marks sit on a sheet's corners. Decoration only.
+---
+
+<div class="relative border-t text-muted-foreground" aria-hidden="true">
+  {/* Centred on the line's ends: half the mark hangs outside the content,
+      inside the gutter */}
+  <span class="crosshair absolute -top-[5px] -left-1"></span>
+  <span class="crosshair absolute -top-[5px] -right-1"></span>
+</div>

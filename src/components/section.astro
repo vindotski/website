@@ -1,9 +1,10 @@
 ---
 import SectionHeader from "@/components/section-header.astro";
+import SheetEdge from "@/components/sheet-edge.astro";
 import type { SectionId } from "@/config/sections";
 
-// One section of the page: the same width, spacing and header for all of
-// them. scroll-mt-12 keeps it clear of the nav bar when jumped to.
+// One section of the page: the same width, spacing, top edge and header
+// for all of them. scroll-mt-12 keeps it clear of the nav bar when jumped to.
 type Props = {
   id: SectionId;
   heading: string;
@@ -17,6 +18,7 @@ const { id, heading } = Astro.props;
   class="mx-auto flex max-w-content scroll-mt-12 flex-col px-gutter"
   aria-labelledby={`${id}-heading`}
 >
+  <SheetEdge />
   <div class="flex flex-col gap-8 py-16 md:py-24">
     <SectionHeader section={id} heading={heading} />
     <slot />
