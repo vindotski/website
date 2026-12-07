@@ -18,6 +18,10 @@ const email = "ivan@vin.ski";
 // The year the site was last built
 const year = new Date().getFullYear();
 
+// The commit the live site was built from, as a short hash. A placeholder
+// until the build fills it in
+const version = "0000000";
+
 interface Cell {
   label: string;
   value: string;
@@ -26,7 +30,7 @@ interface Cell {
 
 const cells: Cell[] = [
   { label: "Made by", value: "Ivan Vinski" },
-  { label: "Role", value: "Product Person" },
+  { label: "Version", value: version },
   { label: "Email", value: email, href: `mailto:${email}` },
   {
     label: "LinkedIn",
