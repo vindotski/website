@@ -19,7 +19,7 @@ The site belongs to someone who builds things, digital and physical. It should l
 - **Ruled cells, not floating cards.** Inside a section, content runs from rail to rail and is divided by hairlines: rows for projects, jobs and credentials, cells for services, posts and the title block.
 - **The look borrows from a drawing set:**
   - Sections are numbered like sheets: `01 / Work`.
-  - Each label bar says what the section holds, counted from its data: "7 projects".
+  - Each label bar says what the section holds, counted from its data: "6 projects".
   - Corner marks sit where a section's top line meets the rails, like registration marks.
   - The footer is a title block: ruled cells that say who made the page and how to reach them.
   - Hatching marks where an image will go.
