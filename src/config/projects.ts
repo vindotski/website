@@ -31,6 +31,9 @@ export interface CaseStudy {
   client: string;
   brief: string;
   constraints: string[];
+  // Captions of the photos of the finished thing, four of them: the
+  // thing itself, or screenshots of it
+  photos: string[];
   // Captions of the drawings: a schematic, a plan, a diagram, a photo
   figures: string[];
   // One paragraph for each step of the process, in its order
@@ -72,10 +75,11 @@ const placeholderStudy: CaseStudy = {
     "Something that couldn't change: what was already built or wired.",
     "What it had to keep doing while the work went on.",
   ],
+  photos: ["The whole thing", "In use", "A closer look", "A detail"],
   figures: [
     "Schematic, plan or diagram of the whole",
     "A detail worth a closer look",
-    "As built",
+    "Another detail",
   ],
   process: [
     "How the problem was found and what was seen on site, in the code or in use.",

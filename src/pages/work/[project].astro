@@ -13,7 +13,7 @@ import {
 // A project's case study, at /work/<slug>. One template for every kind of
 // project (an electrical job, software for a client, something engineered
 // at home), so its parts are named for what they hold, not for a trade:
-// the brief, the drawings, the process, a bill of materials, measurements
+// the brief with photos of the finished thing, the drawings, the process, a bill of materials, measurements
 // and the outcome. Placeholders until the projects are written.
 export function getStaticPaths() {
   return projects.map((project, index) => ({
@@ -83,7 +83,11 @@ const [mainFigure, ...otherFigures] = study.figures;
         {/* Each part below: a bar, then its heading beside what it holds */}
         <section class="relative border-t" aria-labelledby="brief-heading">
           <CornerMarks />
-          <SectionBar section="work" part="Brief" />
+          <SectionBar
+            section="work"
+            part="Brief"
+            measure={`${study.photos.length} photos`}
+          />
           <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
             <h2 id="brief-heading" class="type-heading">The brief</h2>
             <div class="flex flex-col gap-8">
@@ -99,6 +103,22 @@ const [mainFigure, ...otherFigures] = study.figures;
                 </ul>
               </div>
             </div>
+          </div>
+          {/* Photos of the finished thing, closing the brief, so it's seen
+              before it's explained: four in a row on a wide screen, two by
+              two below that. Hatched until there are images */}
+          <div class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+            {
+              study.photos.map((caption, photo) => (
+                <figure class="flex flex-col bg-background">
+                  <div class="hatch aspect-4/3 bg-card" aria-hidden="true" />
+                  <figcaption class="type-label flex gap-3 border-t px-inset py-3 text-muted-foreground lg:px-4">
+                    <span>{sheet(photo + 1)}</span>
+                    <span class="text-foreground">{caption}</span>
+                  </figcaption>
+                </figure>
+              ))
+            }
           </div>
         </section>
 
