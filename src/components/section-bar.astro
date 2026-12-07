@@ -6,13 +6,17 @@ import { sectionLabel, type SectionId } from "@/config/sections";
 // right.
 type Props = {
   section: SectionId;
+  // A part of the section's own page, added to its number and name:
+  // "01 / Work / Brief"
+  part?: string;
   measure?: string;
 };
 
-const { section, measure } = Astro.props;
+const { section, part, measure } = Astro.props;
+const label = part ? `${sectionLabel(section)} / ${part}` : sectionLabel(section);
 ---
 
 <div class="type-label flex items-center justify-between gap-4 border-b px-inset py-3 text-muted-foreground">
-  <p>{sectionLabel(section)}</p>
+  <p>{label}</p>
   {measure && <p>{measure}</p>}
 </div>

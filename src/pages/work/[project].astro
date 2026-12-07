@@ -1,0 +1,297 @@
+---
+import Base from "@/layouts/base.astro";
+import CornerMarks from "@/components/corner-marks.astro";
+import SectionBar from "@/components/section-bar.astro";
+import SiteNav from "@/components/site-nav.astro";
+import {
+  processSteps,
+  projectPath,
+  projects,
+  type Project,
+} from "@/config/projects";
+
+// A project's case study, at /work/<slug>. One template for every kind of
+// project (an electrical job, software for a client, something engineered
+// at home), so its parts are named for what they hold, not for a trade:
+// the brief, the drawings, the process, a bill of materials, measurements
+// and the outcome. Placeholders until the projects are written.
+export function getStaticPaths() {
+  return projects.map((project, index) => ({
+    params: { project: project.slug },
+    props: { project, index },
+  }));
+}
+
+type Props = { project: Project; index: number };
+
+const { project, index } = Astro.props;
+const { study } = project;
+
+const sheet = (number: number) => String(number).padStart(2, "0");
+
+// The facts under the title, as a drawing's title block
+const facts = [
+  { label: "Kind", value: project.kind },
+  { label: "Role", value: study.role },
+  { label: "For", value: study.client },
+  { label: "Year", value: project.year },
+  { label: "Duration", value: study.duration },
+  { label: "Status", value: study.status },
+];
+
+// The projects either side of this one in the list, wrapping at the ends
+const previous = projects.at(index - 1)!;
+const next = projects[(index + 1) % projects.length]!;
+
+const [mainFigure, ...otherFigures] = study.figures;
+---
+
+{/* Kept out of search results while it holds placeholders */}
+<Base title={project.title} description={project.summary} indexable={false}>
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <SiteNav />
+    <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
+      <article class="border-b sm:border-x">
+        {/* The title sheet: what it is, its image and its facts */}
+        <header class="relative">
+          <CornerMarks />
+          <SectionBar
+            section="work"
+            part={sheet(index + 1)}
+            measure={`${index + 1} of ${projects.length}`}
+          />
+          <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+            <h1 class="type-display text-balance">{project.title}</h1>
+            <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
+              {project.summary}
+            </p>
+          </div>
+          {/* Where the project's main image goes. Hatched until there is one */}
+          <div class="hatch aspect-video border-t bg-card md:aspect-21/9" aria-hidden="true"></div>
+          <dl class="grid grid-cols-2 gap-px border-t bg-border sm:grid-cols-3 lg:grid-cols-6">
+            {
+              facts.map((fact) => (
+                <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
+                  <dt class="type-label text-muted-foreground">{fact.label}</dt>
+                  <dd class="text-sm">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </header>
+
+        {/* Each part below: a bar, then its heading beside what it holds */}
+        <section class="relative border-t" aria-labelledby="brief-heading">
+          <CornerMarks />
+          <SectionBar section="work" part="Brief" />
+          <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+            <h2 id="brief-heading" class="type-heading">The brief</h2>
+            <div class="flex flex-col gap-8">
+              <p class="max-w-[60ch] text-lg text-pretty">{study.brief}</p>
+              <div class="flex flex-col gap-3">
+                <h3 class="type-label text-muted-foreground">Constraints</h3>
+                <ul class="divide-y border-y">
+                  {
+                    study.constraints.map((constraint) => (
+                      <li class="py-3 text-muted-foreground">{constraint}</li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="drawings-heading">
+          <CornerMarks />
+          <SectionBar
+            section="work"
+            part="Drawings"
+            measure={`${study.figures.length} figures`}
+          />
+          <h2 id="drawings-heading" class="type-heading px-inset py-12 md:py-16">
+            Drawings
+          </h2>
+          {/* The first figure is the schematic, plan or diagram of the whole,
+              so it gets the full width; the rest sit under it in a row.
+              Hatched until there are images */}
+          <div class="grid gap-px border-t bg-border md:grid-cols-2">
+            <figure class="flex flex-col bg-background md:col-span-2">
+              <div class="hatch aspect-video bg-card md:aspect-21/9" aria-hidden="true"></div>
+              <figcaption class="type-label flex gap-4 border-t px-inset py-3 text-muted-foreground">
+                <span>Fig. 1</span>
+                <span class="text-foreground">{mainFigure}</span>
+              </figcaption>
+            </figure>
+            {
+              otherFigures.map((caption, figure) => (
+                <figure class="flex flex-col bg-background">
+                  <div class="hatch aspect-4/3 bg-card" aria-hidden="true" />
+                  <figcaption class="type-label flex gap-4 border-t px-inset py-3 text-muted-foreground">
+                    <span>Fig. {figure + 2}</span>
+                    <span class="text-foreground">{caption}</span>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="process-heading">
+          <CornerMarks />
+          <SectionBar
+            section="work"
+            part="Process"
+            measure={`${processSteps.length} steps`}
+          />
+          <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+            <h2 id="process-heading" class="type-heading">How it went</h2>
+            <ol class="divide-y border-y">
+              {
+                processSteps.map((step, number) => (
+                  <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2.5rem_8rem_1fr]">
+                    <span class="type-label pt-1 text-muted-foreground">
+                      {sheet(number + 1)}
+                    </span>
+                    <h3 class="type-title">{step}</h3>
+                    <p class="text-pretty text-muted-foreground max-sm:col-start-2">
+                      {study.process[number]}
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="materials-heading">
+          <CornerMarks />
+          <SectionBar
+            section="work"
+            part="Materials"
+            measure={`${study.materials.length} items`}
+          />
+          <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+            <div class="flex flex-col gap-3">
+              <h2 id="materials-heading" class="type-heading">
+                Bill of materials
+              </h2>
+              <p class="max-w-[32ch] text-pretty text-muted-foreground">
+                What it's made of: parts, tools or the stack.
+              </p>
+            </div>
+            <table class="w-full border-y text-left">
+              <thead>
+                <tr class="type-label border-b text-muted-foreground">
+                  <th scope="col" class="w-10 py-3 pr-4 font-medium">No.</th>
+                  <th scope="col" class="py-3 pr-4 font-medium">Item</th>
+                  <th scope="col" class="py-3 pr-4 font-medium max-sm:hidden">
+                    Purpose
+                  </th>
+                  <th scope="col" class="py-3 text-right font-medium">Qty</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y">
+                {
+                  study.materials.map((material, line) => (
+                    <tr>
+                      <td class="type-label py-3 pr-4 text-muted-foreground">
+                        {sheet(line + 1)}
+                      </td>
+                      <th scope="row" class="py-3 pr-4 font-medium">
+                        {material.item}
+                      </th>
+                      <td class="py-3 pr-4 text-muted-foreground max-sm:hidden">
+                        {material.purpose}
+                      </td>
+                      <td class="py-3 text-right font-mono text-sm">
+                        {material.quantity}
+                      </td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="measurements-heading">
+          <CornerMarks />
+          <SectionBar
+            section="work"
+            part="Measurements"
+            measure={`${study.measurements.length} readings`}
+          />
+          <h2 id="measurements-heading" class="type-heading px-inset py-12 md:py-16">
+            Measurements
+          </h2>
+          {/* One cell a reading: the number large, its unit beside it */}
+          <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+            {
+              study.measurements.map((reading) => (
+                <div class="flex flex-col-reverse gap-6 bg-background px-inset py-6 lg:px-4">
+                  <dt class="type-label text-muted-foreground">{reading.label}</dt>
+                  <dd class="flex items-baseline gap-2">
+                    <span class="type-display font-mono">{reading.value}</span>
+                    <span class="type-label text-muted-foreground">
+                      {reading.unit}
+                    </span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="outcome-heading">
+          <CornerMarks />
+          <SectionBar section="work" part="Outcome" />
+          <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+            <h2 id="outcome-heading" class="type-heading">The outcome</h2>
+            <div class="flex flex-col gap-8">
+              <p class="max-w-[60ch] text-lg text-pretty">{study.outcome}</p>
+              <div class="flex flex-col gap-3">
+                <h3 class="type-label text-muted-foreground">Lessons</h3>
+                <ul class="divide-y border-y">
+                  {
+                    study.lessons.map((lesson) => (
+                      <li class="py-3 text-muted-foreground">{lesson}</li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* On to another project, or back to the list */}
+        <nav class="relative border-t" aria-label="More projects">
+          <CornerMarks />
+          <div class="grid gap-px bg-border sm:grid-cols-3">
+            <a
+              href={projectPath(previous)}
+              class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card"
+            >
+              <span class="type-label text-muted-foreground">Previous</span>
+              <span class="type-title">{previous.title}</span>
+            </a>
+            <a
+              href="/work"
+              class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-center"
+            >
+              <span class="type-label text-muted-foreground">Index</span>
+              <span class="type-title">All projects</span>
+            </a>
+            <a
+              href={projectPath(next)}
+              class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-end"
+            >
+              <span class="type-label text-muted-foreground">Next</span>
+              <span class="type-title">{next.title}</span>
+            </a>
+          </div>
+        </nav>
+      </article>
+    </main>
+  </div>
+</Base>

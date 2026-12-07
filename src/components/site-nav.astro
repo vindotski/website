@@ -12,7 +12,10 @@ import { sections } from "@/config/sections";
 // is closed. Back closes it too.
 const here = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isHome = here === "/";
-const current = (id: string) => (here === `/${id}` ? "page" : undefined);
+// "page" on the section's own page, "true" on a page under it (a case
+// study under Work)
+const current = (id: string) =>
+  here === `/${id}` ? "page" : here.startsWith(`/${id}/`) ? "true" : undefined;
 ---
 
 {/* 3rem tall: the home page's sections keep that much clear above them
@@ -29,7 +32,7 @@ const current = (id: string) => (here === `/${id}` ? "page" : undefined);
             <a
               href={`/${section.id}`}
               aria-current={current(section.id)}
-              class="block py-2 text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
+              class="block py-2 text-muted-foreground hover:text-foreground [&[aria-current]]:text-foreground"
             >
               {section.name}
             </a>
