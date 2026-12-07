@@ -15,22 +15,26 @@ The site belongs to someone who builds things, digital and physical. It should l
 
 - **Four type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a section's heading and `type-title` for one item's title.
 - **One section layout.** Every section is the `Section` component: the same width, spacing, top edge and header. Its label and number come from `src/config/sections.ts`, which the nav reads too.
-- **The look borrows from a drawing set,** in three ways:
+- **The look borrows from a drawing set,** in five ways:
   - Sections are numbered like sheets: `01 / Work`.
   - Each section's top edge is a hairline with a crosshair at each end, like registration marks.
   - The footer is a title block: ruled cells that say who made the page and how to reach them.
+  - Faint column lines run down the whole page behind the content: four columns on phones, twelve from tablet width.
+  - Each section has a dimension line under its heading, which says what the section holds: "7 projects".
 - **Black and white, with hatching as the one fill.** No accent colour.
-- **Restrained on purpose.** A visible column grid and dimension lines were considered and left out for now.
+- **Every mark means something.** The numbers are the sections' order, the dimension lines carry real counts, and the grid is the one the content sits on.
 
 ## Alternatives
 
 - **Consistency only, no drawing language:** tidier, but it says nothing about who made the page.
-- **The full drawing language at once,** with a visible grid and dimension lines everywhere: more character, and more to get wrong. Easier to add to a restrained base than to take away.
+- **Dimension lines as plain dividers,** with nothing to measure: decoration that looks like information.
 - **Blueprint blue and paper textures:** reads as a costume, and dates quickly.
 
 ## Consequences
 
 - A new section is the `Section` component and an entry in `sections.ts`; it gets its number, label, edge and nav link from there.
 - Reordering `sections.ts` renumbers the sheets and reorders the nav, but not the page: the order of the components in `index.astro` has to be changed to match.
+- A section says what it holds through its `measure`, counted from its own data, so the dimension line can't go stale.
+- The grid lines show through anything without a background, so cards and tiles need one.
 - The four type styles are the only ones to use. A fifth needs a reason.
 - The title block puts the email address in the footer as well as on the two buttons.
