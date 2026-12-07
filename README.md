@@ -8,7 +8,7 @@ Frontend specialist with a generalist streak. Get in touch: [ivan@vin.ski](mailt
 
 The source of the site, public so the work can be read as well as the result.
 
-Right now the site is one page: a short introduction with ways to get in touch, and below it a grid of projects, a list of services, a work history, a list of credentials and a grid of posts, all holding placeholders until they're written, a short section on how I work, and a contact section to close. It was deliberately cut back to that page and rebuilt on a simpler base. The projects and writing come back onto it next, written for the new site.
+Right now the site is one page: a short introduction with ways to get in touch, and below it projects, services, a work history, credentials and posts, all holding placeholders until they're written, a short section on how I work, and a contact section to close. It was deliberately cut back to that page and rebuilt on a simpler base. The projects and writing come back onto it next, written for the new site.
 
 ## What to look at
 
@@ -17,7 +17,7 @@ If you have five minutes, these show how the work is done:
 | Where | What it shows |
 | --- | --- |
 | [The page itself](src/pages/index.astro) | One screen that works from a phone held sideways to a wide desktop, with no JavaScript sent to the browser. |
-| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Ten short records. |
+| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Eleven short records. |
 | [The move to Astro](docs/decisions/0002-astro.md) | A recent example: why a one-page static site left Next.js, and what was checked to make sure nothing changed for visitors. |
 | [Commit history](https://github.com/vindotski/website/commits/main) | Small commits that each stand alone, with messages that say why. |
 | [Roadmap](docs/roadmap.md) | What's done and what's next, in steps small enough to finish. |

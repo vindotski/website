@@ -1,6 +1,8 @@
 ---
-// The latest posts as an even grid of text cards. Outlined and all one
-// size, so a post doesn't read as a project tile from the grid further up.
+import Section from "@/components/section.astro";
+
+// The latest posts as an even grid of text cards, all one size, ruled
+// like cells in a table.
 // Placeholders until the posts are written; a card isn't a link yet, since
 // there's no page to open.
 interface Post {
@@ -32,41 +34,28 @@ const shown = new Intl.DateTimeFormat("en-GB", {
 });
 ---
 
-<section
-  id="blog"
-  class="mx-auto flex max-w-content scroll-mt-12 flex-col gap-8 px-gutter py-16 md:py-24"
-  aria-labelledby="blog-heading"
->
-  <div class="flex flex-col items-start gap-4">
-    <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
-      Blog
-    </p>
-    <h2
-      id="blog-heading"
-      class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl"
-    >
-      Latest posts
-    </h2>
-  </div>
-  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+<Section id="blog" heading="Latest posts" measure={`${posts.length} posts`}>
+  {/* The lines between the cards are the gaps: the list's colour shows
+      through them, and each card paints over it */}
+  <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
     {
       posts.map((post) => (
-        <li class="flex min-h-48 flex-col gap-6 border p-5">
-          <p class="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        <li class="flex min-h-56 flex-col gap-6 bg-background px-inset py-8">
+          <p class="type-label text-muted-foreground">
             <time datetime={post.date}>{shown.format(new Date(post.date))}</time>
           </p>
           <div class="flex flex-col gap-1">
-            <h3 class="text-xl font-semibold tracking-tight">{post.title}</h3>
+            <h3 class="type-title">{post.title}</h3>
             <p class="text-sm text-muted-foreground">{post.summary}</p>
           </div>
           {/* Pushed to the bottom edge, so the tags line up across a row */}
-          <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+          <ul class="type-label mt-auto flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
             {post.tags.map((tag) => (
-              <li>#{tag}</li>
+              <li>// {tag}</li>
             ))}
           </ul>
         </li>
       ))
     }
   </ul>
-</section>
+</Section>

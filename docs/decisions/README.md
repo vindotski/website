@@ -23,6 +23,7 @@ The choices that shape vin.ski: what was decided, why, what else was considered,
 | [8](0008-contributions.md) | Contributions come in under a license grant to Ivan Vinski, with no CLA bot | Accepted |
 | [9](0009-agent-skills.md) | Agent skills are few, chosen for the stack, and installed as copies in `.claude/skills` | Accepted |
 | [10](0010-one-branch-and-pull-requests.md) | `main` is the only long-lived branch, and every change reaches it through a checked pull request | Accepted |
+| [11](0011-drawing-set-look.md) | The page looks like a set of drawings, built from one type scale and one section layout | Accepted |
 
 Each record is laid out the same way:
 
