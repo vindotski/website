@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
+import ContactBand from "@/components/contact-band.astro";
 import CredentialsList from "@/components/credentials-list.astro";
 import ExperienceList from "@/components/experience-list.astro";
 import MailIcon from "@/components/mail-icon.astro";
@@ -18,74 +19,78 @@ import SocialIcon from "@/components/social-icon.astro";
 ---
 
 <Base>
-  {/* The dark theme, filling the screen */}
-  <main class="dark flex-1 bg-background text-foreground">
-    {/* svh is the height with the phone toolbars showing, so the hero
-        never hides under them or jumps on scroll */}
-    <section
-      class="mx-auto flex min-h-svh max-w-content flex-col items-center justify-center gap-6 px-gutter py-12 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 short-landscape:py-4 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
-      aria-label="Introduction"
-    >
-      {/* Phones: one left edge for everything under the photo */}
-      <div class="flex flex-col items-start gap-4 self-stretch text-left split:gap-6 split:self-auto short-landscape:gap-3">
-        <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
-          Ivan Vinski · Product Person
-        </p>
-        <h1 class="max-w-[16ch] text-4xl leading-[1.1] font-semibold tracking-tight text-balance split:text-6xl short-landscape:text-[min(2.25rem,9svh)]">
-          Electrician by trade, engineer by work, product by mindset.
-        </h1>
-        {/* At every width, since there's no header to carry it */}
-        <p class="text-muted-foreground">
-          Frontend specialist with a generalist streak.
-        </p>
-        {/* Phones: one row, gutter to gutter. The email button takes what's
-            left beside LinkedIn and GitHub as square icons. From tablet
-            width the buttons keep their natural width */}
-        <div class="flex gap-3 self-stretch *:first:flex-1 max-sm:*:first:px-3 max-sm:*:nth-2:w-9 max-sm:*:nth-2:px-0 sm:flex-wrap sm:self-auto sm:*:first:flex-none">
-          <ButtonLink href="mailto:ivan@vin.ski">
-            <MailIcon slot="icon" />
-            ivan@vin.ski
-          </ButtonLink>
-          <ButtonLink
-            href="https://www.linkedin.com/in/vindotski"
-            variant="secondary"
-            newTab
-          >
-            <SocialIcon slot="icon" name="LinkedIn" />
-            {/* Phones show the icon alone; the text stays for screen readers */}
-            <span class="max-sm:sr-only">LinkedIn</span>
-          </ButtonLink>
-          <ButtonLink
-            href="https://github.com/vindotski"
-            variant="secondary"
-            label="GitHub"
-            newTab
-          >
-            <SocialIcon slot="icon" name="GitHub" />
-          </ButtonLink>
+  {/* The dark theme, filling the screen. One background under the main
+      area and the footer, so no seam shows between them */}
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <main class="flex-1">
+      {/* svh is the height with the phone toolbars showing, so the hero
+          never hides under them or jumps on scroll */}
+      <section
+        class="mx-auto flex min-h-svh max-w-content flex-col items-center justify-center gap-6 px-gutter py-12 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 short-landscape:py-4 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
+        aria-label="Introduction"
+      >
+        {/* Phones: one left edge for everything under the photo */}
+        <div class="flex flex-col items-start gap-4 self-stretch text-left split:gap-6 split:self-auto short-landscape:gap-3">
+          <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
+            Ivan Vinski · Product Person
+          </p>
+          <h1 class="max-w-[16ch] text-4xl leading-[1.1] font-semibold tracking-tight text-balance split:text-6xl short-landscape:text-[min(2.25rem,9svh)]">
+            Electrician by trade, engineer by work, product by mindset.
+          </h1>
+          {/* At every width, since there's no header to carry it */}
+          <p class="text-muted-foreground">
+            Frontend specialist with a generalist streak.
+          </p>
+          {/* Phones: one row, gutter to gutter. The email button takes what's
+              left beside LinkedIn and GitHub as square icons. From tablet
+              width the buttons keep their natural width */}
+          <div class="flex gap-3 self-stretch *:first:flex-1 max-sm:*:first:px-3 max-sm:*:nth-2:w-9 max-sm:*:nth-2:px-0 sm:flex-wrap sm:self-auto sm:*:first:flex-none">
+            <ButtonLink href="mailto:ivan@vin.ski">
+              <MailIcon slot="icon" />
+              ivan@vin.ski
+            </ButtonLink>
+            <ButtonLink
+              href="https://www.linkedin.com/in/vindotski"
+              variant="secondary"
+              newTab
+            >
+              <SocialIcon slot="icon" name="LinkedIn" />
+              {/* Phones show the icon alone; the text stays for screen readers */}
+              <span class="max-sm:sr-only">LinkedIn</span>
+            </ButtonLink>
+            <ButtonLink
+              href="https://github.com/vindotski"
+              variant="secondary"
+              label="GitHub"
+              newTab
+            >
+              <SocialIcon slot="icon" name="GitHub" />
+            </ButtonLink>
+          </div>
         </div>
-      </div>
-      {/* Phones: on top of the text, taking the height the text leaves, up
-          to the top of the screen and out to its edges, as a size container
-          for the photo. From `split` the wrapper steps aside */}
-      <div class="order-first -mx-gutter -mt-12 -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
-        {/* The largest thing on screen, so it loads first. The file is
-            500px wide, so that's the largest size offered */}
-        <Image
-          src={portrait}
-          alt="Ivan Vinski"
-          priority
-          widths={[280, 380, 500]}
-          sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
-          class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-64px)]"
-        />
-      </div>
-    </section>
-    <ProjectsGrid />
-    <ServicesList />
-    <ExperienceList />
-    <CredentialsList />
-    <ProcessSteps />
-    <PostsGrid />
-  </main>
+        {/* Phones: on top of the text, taking the height the text leaves, up
+            to the top of the screen and out to its edges, as a size container
+            for the photo. From `split` the wrapper steps aside */}
+        <div class="order-first -mx-gutter -mt-12 -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
+          {/* The largest thing on screen, so it loads first. The file is
+              500px wide, so that's the largest size offered */}
+          <Image
+            src={portrait}
+            alt="Ivan Vinski"
+            priority
+            widths={[280, 380, 500]}
+            sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
+            class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-64px)]"
+          />
+        </div>
+      </section>
+      <ProjectsGrid />
+      <ServicesList />
+      <ExperienceList />
+      <CredentialsList />
+      <ProcessSteps />
+      <PostsGrid />
+    </main>
+    <ContactBand />
+  </div>
 </Base>

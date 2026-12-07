@@ -1,0 +1,63 @@
+---
+import ButtonLink from "@/components/button-link.astro";
+import MailIcon from "@/components/mail-icon.astro";
+
+// The end of the page: the heading asks, the line under it offers, and the
+// button opens an email. No form: nothing to send to and nothing to store.
+//
+// It's the page's footer, so it sits after the main area, in the same
+// theme as the sections above it. The last line carries the other links.
+const email = "ivan@vin.ski";
+const links = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/vindotski" },
+  { name: "GitHub", href: "https://github.com/vindotski" },
+];
+// The year the site was last built
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="mx-auto flex max-w-content flex-col gap-16 px-gutter pt-16 pb-6 md:gap-24 md:pt-24">
+    <section class="flex flex-col items-start gap-8" aria-labelledby="contact-heading">
+      <div class="flex flex-col items-start gap-4">
+        <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
+          Contact
+        </p>
+        <h2
+          id="contact-heading"
+          class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl"
+        >
+          Have a problem worth solving?
+        </h2>
+        <p class="text-muted-foreground">
+          I'll help you find the smallest thing that proves it.
+        </p>
+      </div>
+      {/* The same button as on the first screen. Its text is the address,
+          so it can be read and copied where a mail app isn't set up */}
+      <ButtonLink href={`mailto:${email}`}>
+        <MailIcon slot="icon" />
+        {email}
+      </ButtonLink>
+    </section>
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t pt-4 text-sm text-muted-foreground">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline-offset-4 hover:text-foreground hover:underline"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>© {year} Ivan Vinski</p>
+    </div>
+  </div>
+</footer>
