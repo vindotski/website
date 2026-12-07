@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import portrait from "@/assets/portrait-teaser.png";
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
 import ColumnGrid from "@/components/column-grid.astro";
@@ -34,11 +32,10 @@ import SocialIcon from "@/components/social-icon.astro";
       {/* svh is the height with the phone toolbars showing, so the hero
           never hides under them or jumps on scroll */}
       <section
-        class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col items-center justify-center gap-6 px-gutter py-12 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 short-landscape:py-4 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
+        class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col justify-center px-gutter py-12 short-landscape:py-4"
         aria-label="Introduction"
       >
-        {/* Phones: one left edge for everything under the photo */}
-        <div class="flex flex-col items-start gap-4 self-stretch text-left split:gap-6 split:self-auto short-landscape:gap-3">
+        <div class="flex flex-col items-start gap-4 split:gap-6 short-landscape:gap-3">
           <Eyebrow>Ivan Vinski · Product Person</Eyebrow>
           <h1 class="type-display max-w-[16ch] text-balance split:text-6xl short-landscape:text-[min(2.25rem,9svh)]">
             Electrician by trade, engineer by work, product by mindset.
@@ -72,21 +69,6 @@ import SocialIcon from "@/components/social-icon.astro";
               <SocialIcon slot="icon" name="GitHub" />
             </ButtonLink>
           </div>
-        </div>
-        {/* Phones: on top of the text, taking the height the text leaves, up
-            to the top of the screen and out to its edges, as a size container
-            for the photo. From `split` the wrapper steps aside */}
-        <div class="order-first -mx-gutter -mt-12 -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
-          {/* The largest thing on screen, so it loads first. The file is
-              500px wide, so that's the largest size offered */}
-          <Image
-            src={portrait}
-            alt="Ivan Vinski"
-            priority
-            widths={[280, 380, 500]}
-            sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
-            class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
-          />
         </div>
       </section>
       <ProjectsGrid />

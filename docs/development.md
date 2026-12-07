@@ -48,7 +48,7 @@ src/
     mail-icon.astro social-icon.astro
   styles/
     global.css        Tailwind, shadcn's tokens, the teaser's variants and animation
-  assets/             The teaser's portrait, resized by Astro
+  assets/             The portrait, resized by Astro
   config/site.ts      The site's address and the production check
   lib/utils.ts        cn
 public/               The icons, served as they are
@@ -72,7 +72,7 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 ## The teaser
 
-[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: a bar of jump links ([`site-nav.astro`](../src/components/site-nav.astro)), one dark screen with the name, the headline, three contact links, and the portrait, and below it a grid of placeholder projects ([`projects-grid.astro`](../src/components/projects-grid.astro)), three placeholder services ([`services-list.astro`](../src/components/services-list.astro)), a work history of placeholder jobs ([`experience-list.astro`](../src/components/experience-list.astro)), a list of placeholder credentials ([`credentials-list.astro`](../src/components/credentials-list.astro)), the five steps of the process on a ring ([`process-steps.astro`](../src/components/process-steps.astro)), a grid of placeholder posts ([`posts-grid.astro`](../src/components/posts-grid.astro)) and, as the footer, a contact section with the email button and a title block ([`contact-band.astro`](../src/components/contact-band.astro)). It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
+[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: a bar of jump links ([`site-nav.astro`](../src/components/site-nav.astro)), one dark screen with the name, the headline and three contact links, and below it a grid of placeholder projects ([`projects-grid.astro`](../src/components/projects-grid.astro)), three placeholder services ([`services-list.astro`](../src/components/services-list.astro)), a work history of placeholder jobs ([`experience-list.astro`](../src/components/experience-list.astro)), a list of placeholder credentials ([`credentials-list.astro`](../src/components/credentials-list.astro)), the five steps of the process on a ring ([`process-steps.astro`](../src/components/process-steps.astro)), a grid of placeholder posts ([`posts-grid.astro`](../src/components/posts-grid.astro)) and, as the footer, a contact section with the email button, the portrait and a title block ([`contact-band.astro`](../src/components/contact-band.astro)). It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 The bar's links point at the sections' ids (`#work`, `#services` and so on), and the build's check fails if one points at an id the page doesn't have. Below `md` the links move into a drawer that needs no JavaScript: it's open while the address ends in `#menu` (CSS `:target`). The Menu and close links point at hidden markers, so the page doesn't scroll, and a section link moves the target on, which closes the drawer. Escape doesn't close it.
 

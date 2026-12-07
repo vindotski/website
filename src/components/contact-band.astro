@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait-teaser.png";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import SectionHeader from "@/components/section-header.astro";
@@ -9,6 +11,9 @@ import SheetEdge from "@/components/sheet-edge.astro";
 //
 // It's the page's footer, so it sits after the main area, in the same
 // theme as the sections above it. It ends in a title block.
+//
+// The portrait is here, not on the first screen: the page opens on the
+// words and closes on the person to write to.
 const email = "ivan@vin.ski";
 // The year the site was last built
 const year = new Date().getFullYear();
@@ -38,22 +43,40 @@ const cells: Cell[] = [
       the middle of it and the title block on its bottom edge */}
   <div class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col gap-12 px-gutter pb-6">
     <SheetEdge />
+    {/* Text beside the portrait from tablet width, or on a phone held
+        sideways. On phones the portrait sits on top of the text */}
     <section
-      class="flex flex-1 flex-col items-start justify-center gap-8"
+      class="flex flex-1 flex-col items-center justify-center gap-6 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
       aria-labelledby="contact-heading"
     >
-      <div class="flex flex-col items-start gap-4">
-        <SectionHeader section="contact" heading="Have a problem worth solving?" size="screen" />
-        <p class="text-muted-foreground">
-          I'll help you find the smallest thing that proves it.
-        </p>
+      <div class="flex flex-col items-start gap-8 self-stretch split:self-auto">
+        <div class="flex flex-col items-start gap-4">
+          <SectionHeader section="contact" heading="Have a problem worth solving?" size="screen" />
+          <p class="text-muted-foreground">
+            I'll help you find the smallest thing that proves it.
+          </p>
+        </div>
+        {/* The same button as on the first screen. Its text is the address,
+            so it can be read and copied where a mail app isn't set up */}
+        <ButtonLink href={`mailto:${email}`}>
+          <MailIcon slot="icon" />
+          {email}
+        </ButtonLink>
       </div>
-      {/* The same button as on the first screen. Its text is the address,
-          so it can be read and copied where a mail app isn't set up */}
-      <ButtonLink href={`mailto:${email}`}>
-        <MailIcon slot="icon" />
-        {email}
-      </ButtonLink>
+      {/* Phones: on top of the text, taking the height the text and the
+          title block leave, out to the screen's edges, as a size container
+          for the photo. From `split` the wrapper steps aside */}
+      <div class="order-first -mx-gutter -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
+        {/* At the end of the page, so it loads when it's near. The file is
+            500px wide, so that's the largest size offered */}
+        <Image
+          src={portrait}
+          alt="Ivan Vinski"
+          widths={[280, 380, 500]}
+          sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
+          class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
+        />
+      </div>
     </section>
     {/* The title block: the ruled panel in the corner of a drawing that says
         what it is and who drew it. Here it's the page's footer. The lines
