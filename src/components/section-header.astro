@@ -1,0 +1,26 @@
+---
+import Eyebrow from "@/components/eyebrow.astro";
+import { sectionLabel, type SectionId } from "@/config/sections";
+
+// A section's label and heading. "screen" is for a section that fills the
+// screen, and matches the first screen's headline.
+type Props = {
+  section: SectionId;
+  heading: string;
+  size?: "section" | "screen";
+};
+
+const { section, heading, size = "section" } = Astro.props;
+---
+
+<div class="flex flex-col items-start gap-4">
+  <Eyebrow>{sectionLabel(section)}</Eyebrow>
+  <h2
+    id={`${section}-heading`}
+    class:list={[
+      size === "screen" ? "type-display max-w-[16ch] text-balance" : "type-heading",
+    ]}
+  >
+    {heading}
+  </h2>
+</div>

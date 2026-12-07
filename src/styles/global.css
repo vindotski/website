@@ -28,6 +28,24 @@
   --breakpoint-wide: 56.25rem;
 }
 
+/* The type scale: four styles that everything on the page uses.
+   - label: annotations, such as dates, numbers and section labels
+   - display: the headline of a section that fills the screen
+   - heading: a section's heading
+   - title: one item's title, in a tile, a row or a card */
+@utility type-label {
+  @apply font-mono text-xs font-medium tracking-wider uppercase;
+}
+@utility type-display {
+  @apply text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl;
+}
+@utility type-heading {
+  @apply text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl;
+}
+@utility type-title {
+  @apply text-xl font-semibold tracking-tight;
+}
+
 /* The portrait's shoulders run into the image's bottom and side edges; this
    fades them into the page, so it has no hard edges */
 @utility portrait-mask {

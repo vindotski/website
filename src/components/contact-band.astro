@@ -1,6 +1,7 @@
 ---
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import SectionHeader from "@/components/section-header.astro";
 
 // The end of the page: the heading asks, the line under it offers, and the
 // button opens an email. No form: nothing to send to and nothing to store.
@@ -25,15 +26,7 @@ const year = new Date().getFullYear();
       aria-labelledby="contact-heading"
     >
       <div class="flex flex-col items-start gap-4">
-        <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
-          Contact
-        </p>
-        <h2
-          id="contact-heading"
-          class="max-w-[16ch] text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl"
-        >
-          Have a problem worth solving?
-        </h2>
+        <SectionHeader section="contact" heading="Have a problem worth solving?" size="screen" />
         <p class="text-muted-foreground">
           I'll help you find the smallest thing that proves it.
         </p>
