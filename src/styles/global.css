@@ -71,6 +71,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Jump links glide to their section, unless the visitor asked for less
+     motion */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* The page behind the open drawer stays put */
+  html:has(#menu:target) {
+    overflow: hidden;
+  }
+
   /* One clear focus outline everywhere. The foreground colour, so it turns
      light by itself on the dark teaser */
   :focus-visible {
