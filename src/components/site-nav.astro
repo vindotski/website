@@ -1,31 +1,35 @@
 ---
 import { sections } from "@/config/sections";
 
-// The bar along the top: the name, which goes back to the top, and a link
-// that jumps to each section of the page. It stays in view while the page
-// scrolls. Plain links to ids, so it works with no JavaScript; the build's
-// check fails if a link points at an id the page doesn't have.
+// The bar along the top: the name, which goes home (to the top, when
+// already there), and a link to each section's own page. It stays in view
+// while the page scrolls, and marks the page being read. The build's check
+// fails if a link points at a page that isn't built.
 //
-// Phones get a drawer, also with no JavaScript. It's open while the page's
+// Phones get a drawer, with no JavaScript. It's open while the page's
 // address ends in #menu (CSS :target): the Menu link goes there, the close
-// links go to #menu-closed, and a section link moves the target on, which
-// closes the drawer as it jumps. Back closes it too.
+// links go to #menu-closed, and a page link leaves for a page whose drawer
+// is closed. Back closes it too.
+const here = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isHome = here === "/";
+const current = (id: string) => (here === `/${id}` ? "page" : undefined);
 ---
 
-{/* 3rem tall: the sections keep that much clear above them when jumped to
-    (scroll-mt-12), and the first screen is that much shorter */}
+{/* 3rem tall: the home page's sections keep that much clear above them
+    when jumped to (scroll-mt-12), and its first screen is that much shorter */}
 <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
   {/* Inside the frame's rails, like everything under it */}
-  <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Sections">
+  <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Site">
     <div class="flex h-12 items-center justify-between gap-6 px-inset sm:border-x">
-    <a href="#top" class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
+    <a href={isHome ? "#top" : "/"} class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
     <ul class="hidden gap-5 type-label whitespace-nowrap md:flex">
       {
         sections.map((section) => (
           <li>
             <a
-              href={`#${section.id}`}
-              class="block py-2 text-muted-foreground hover:text-foreground"
+              href={`/${section.id}`}
+              aria-current={current(section.id)}
+              class="block py-2 text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
             >
               {section.name}
             </a>
@@ -64,7 +68,7 @@ import { sections } from "@/config/sections";
   </a>
   <nav
     class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col border-l bg-background px-gutter transition-transform duration-200 motion-reduce:transition-none [html:has(#menu:target)_&]:translate-x-0"
-    aria-label="Sections"
+    aria-label="Site, menu"
   >
     <div class="flex h-12 shrink-0 items-center justify-between">
       <p class="type-label text-muted-foreground">
@@ -82,7 +86,8 @@ import { sections } from "@/config/sections";
         sections.map((section, index) => (
           <li>
             <a
-              href={`#${section.id}`}
+              href={`/${section.id}`}
+              aria-current={current(section.id)}
               class="flex items-baseline gap-4 py-4 type-title"
             >
               <span class="font-mono text-xs font-medium tracking-wider text-muted-foreground">

@@ -1,0 +1,42 @@
+---
+import Base from "@/layouts/base.astro";
+import ButtonLink from "@/components/button-link.astro";
+import SectionBar from "@/components/section-bar.astro";
+import SiteNav from "@/components/site-nav.astro";
+import { sections, type SectionId } from "@/config/sections";
+
+// A page for each section in sections.ts: /work, /services and so on. The
+// nav links here. For now each one is a stub in the page's frame that
+// points back at its section of the home page; a section gets a file of
+// its own in this folder once it has something to say.
+export function getStaticPaths() {
+  return sections.map((section) => ({
+    params: { section: section.id },
+    props: { id: section.id, name: section.name },
+  }));
+}
+
+type Props = { id: SectionId; name: string };
+
+const { id, name } = Astro.props;
+---
+
+{/* Kept out of search results while there's nothing on it */}
+<Base title={name} indexable={false}>
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <SiteNav />
+    <main class="mx-auto flex w-full max-w-content flex-1 flex-col pb-gutter sm:px-gutter">
+      <div class="flex flex-1 flex-col border-b sm:border-x">
+        <SectionBar section={id} measure="In progress" />
+        <div class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-12 text-center">
+          <h1 class="type-display text-balance">{name}</h1>
+          <p class="max-w-[40ch] text-pretty text-muted-foreground">
+            This page is being written. Until it's ready, the short version
+            is on the home page.
+          </p>
+          <ButtonLink href={`/#${id}`}>See it on the home page</ButtonLink>
+        </div>
+      </div>
+    </main>
+  </div>
+</Base>

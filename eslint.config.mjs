@@ -9,10 +9,11 @@ export default defineConfig([
   tseslint.configs.recommended,
   astro.configs.recommended,
   astro.configs["jsx-a11y-recommended"],
-  // kebab-case file and folder names. Astro needs the 404 page's name as it is
+  // kebab-case file and folder names. Astro needs the 404 page's name as it
+  // is, and a route's parameter in square brackets
   {
     files: ["**/*.{ts,tsx,mts,mjs,astro}"],
-    ignores: ["src/pages/404.astro"],
+    ignores: ["src/pages/404.astro", "src/pages/**/\\[*\\].astro"],
     plugins: { "check-file": checkFile },
     rules: {
       "check-file/filename-naming-convention": [

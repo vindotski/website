@@ -4,16 +4,15 @@ import ButtonLink from "@/components/button-link.astro";
 import ContactBand from "@/components/contact-band.astro";
 import CredentialsList from "@/components/credentials-list.astro";
 import ExperienceList from "@/components/experience-list.astro";
-import MailIcon from "@/components/mail-icon.astro";
 import PostsGrid from "@/components/posts-grid.astro";
 import ProcessSteps from "@/components/process-steps.astro";
 import ProjectRows from "@/components/project-rows.astro";
 import ServicesList from "@/components/services-list.astro";
 import SiteNav from "@/components/site-nav.astro";
-import SocialIcon from "@/components/social-icon.astro";
 
-// The whole site until launch: a bar of jump links, the introduction as
-// the first screen, and the sections below it. Indexable, so it has real text for search engines
+// The home page: the nav bar, the introduction as the first screen, and a
+// short version of every section below it. Each section also has a page of
+// its own ([section].astro), which the nav links to. Indexable, so it has real text for search engines
 ---
 
 <Base>
@@ -47,25 +46,11 @@ import SocialIcon from "@/components/social-icon.astro";
             Frontend specialist with a generalist streak.
           </p>
           <div class="flex flex-wrap justify-center gap-3 pt-2">
-            <ButtonLink href="mailto:ivan@vin.ski">
-              <MailIcon slot="icon" />
-              ivan@vin.ski
-            </ButtonLink>
-            <ButtonLink
-              href="https://www.linkedin.com/in/vindotski"
-              variant="secondary"
-              newTab
-            >
-              <SocialIcon slot="icon" name="LinkedIn" />
-              LinkedIn
-            </ButtonLink>
-            <ButtonLink
-              href="https://github.com/vindotski"
-              variant="secondary"
-              newTab
-            >
-              <SocialIcon slot="icon" name="GitHub" />
-              GitHub
+            {/* Both stay on this page: down to the work, or to the
+                contact details at the foot */}
+            <ButtonLink href="#work">See the work</ButtonLink>
+            <ButtonLink href="#contact" variant="secondary">
+              Get in touch
             </ButtonLink>
           </div>
         </div>

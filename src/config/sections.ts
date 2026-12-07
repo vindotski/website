@@ -1,6 +1,6 @@
-// The page's sections, in order. The nav links to them, and each section
-// takes its label and its sheet number from here, so they can't drift
-// apart.
+// The home page's sections, in order. Each one also gets a page of its own
+// at /<id> (src/pages/[section].astro), which the nav links to, and takes
+// its label and its sheet number from here, so they can't drift apart.
 export const sections = [
   { id: "work", name: "Work" },
   { id: "services", name: "Services" },
