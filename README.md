@@ -17,7 +17,7 @@ If you have five minutes, these show how the work is done:
 | Where | What it shows |
 | --- | --- |
 | [The page itself](src/pages/index.astro) | One screen that works from a phone held sideways to a wide desktop, with no JavaScript sent to the browser. |
-| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Ten short records. |
+| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Eleven short records. |
 | [The move to Astro](docs/decisions/0002-astro.md) | A recent example: why a one-page static site left Next.js, and what was checked to make sure nothing changed for visitors. |
 | [Commit history](https://github.com/vindotski/website/commits/main) | Small commits that each stand alone, with messages that say why. |
 | [Roadmap](docs/roadmap.md) | What's done and what's next, in steps small enough to finish. |
