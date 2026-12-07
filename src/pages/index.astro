@@ -11,22 +11,26 @@ import PostsGrid from "@/components/posts-grid.astro";
 import ProcessSteps from "@/components/process-steps.astro";
 import ProjectsGrid from "@/components/projects-grid.astro";
 import ServicesList from "@/components/services-list.astro";
+import SiteNav from "@/components/site-nav.astro";
 import SocialIcon from "@/components/social-icon.astro";
 
-// The whole site until launch: the introduction as a first screen that
-// stands alone, with no header to carry the name, and the projects below
-// it. Indexable, so it has real text for search engines
+// The whole site until launch: a bar of jump links, the introduction as
+// the first screen, and the sections below it. Indexable, so it has real text for search engines
 ---
 
 <Base>
   {/* The dark theme, filling the screen. One background under the main
       area and the footer, so no seam shows between them */}
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+  <div
+    id="top"
+    class="dark flex flex-1 flex-col bg-background text-foreground"
+  >
+    <SiteNav />
     <main class="flex-1">
       {/* svh is the height with the phone toolbars showing, so the hero
           never hides under them or jumps on scroll */}
       <section
-        class="mx-auto flex min-h-svh max-w-content flex-col items-center justify-center gap-6 px-gutter py-12 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 short-landscape:py-4 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
+        class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col items-center justify-center gap-6 px-gutter py-12 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 short-landscape:py-4 md:grid-cols-[1fr_280px] md:gap-8 wide:grid-cols-[1fr_380px] wide:gap-12"
         aria-label="Introduction"
       >
         {/* Phones: one left edge for everything under the photo */}
@@ -37,7 +41,6 @@ import SocialIcon from "@/components/social-icon.astro";
           <h1 class="max-w-[16ch] text-4xl leading-[1.1] font-semibold tracking-tight text-balance split:text-6xl short-landscape:text-[min(2.25rem,9svh)]">
             Electrician by trade, engineer by work, product by mindset.
           </h1>
-          {/* At every width, since there's no header to carry it */}
           <p class="text-muted-foreground">
             Frontend specialist with a generalist streak.
           </p>
@@ -80,7 +83,7 @@ import SocialIcon from "@/components/social-icon.astro";
             priority
             widths={[280, 380, 500]}
             sizes="(min-width: 900px) 380px, (min-width: 768px) 280px, 100vw"
-            class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-64px)]"
+            class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
           />
         </div>
       </section>

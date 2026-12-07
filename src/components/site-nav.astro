@@ -1,0 +1,105 @@
+---
+// The bar along the top: the name, which goes back to the top, and a link
+// that jumps to each section of the page. It stays in view while the page
+// scrolls. Plain links to ids, so it works with no JavaScript; the build's
+// check fails if a link points at an id the page doesn't have.
+//
+// Phones get a drawer, also with no JavaScript. It's open while the page's
+// address ends in #menu (CSS :target): the Menu link goes there, the close
+// links go to #menu-closed, and a section link moves the target on, which
+// closes the drawer as it jumps. Back closes it too.
+const sections = [
+  { id: "work", name: "Work" },
+  { id: "services", name: "Services" },
+  { id: "experience", name: "Experience" },
+  { id: "credentials", name: "Credentials" },
+  { id: "process", name: "Process" },
+  { id: "blog", name: "Blog" },
+  { id: "contact", name: "Contact" },
+];
+---
+
+{/* 3rem tall: the sections keep that much clear above them when jumped to
+    (scroll-mt-12), and the first screen is that much shorter */}
+<header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
+  <nav
+    class="mx-auto flex h-12 max-w-content items-center justify-between gap-6 px-gutter"
+    aria-label="Sections"
+  >
+    <a href="#top" class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
+    <ul class="hidden gap-5 font-mono text-xs font-medium tracking-wider whitespace-nowrap uppercase md:flex">
+      {
+        sections.map((section) => (
+          <li>
+            <a
+              href={`#${section.id}`}
+              class="block py-2 text-muted-foreground hover:text-foreground"
+            >
+              {section.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="#menu"
+      class="-mr-2 px-2 py-2 font-mono text-xs font-medium tracking-wider uppercase md:hidden"
+    >
+      Menu
+    </a>
+  </nav>
+</header>
+
+{/* Where the Menu and close links point. Both are hidden: a browser can't
+    scroll to something that isn't drawn, so opening and closing the drawer
+    leave the page where it was */}
+<span id="menu" hidden></span>
+<span id="menu-closed" hidden></span>
+
+{/* The drawer. Outside the header, whose blur would otherwise hold it
+    inside the bar. Invisible while closed, which also keeps its links out
+    of the tab order and away from screen readers */}
+<div class="invisible fixed inset-0 z-20 transition-[visibility] duration-200 md:hidden [html:has(#menu:target)_&]:visible">
+  {/* The dimmed page behind the panel: touching it closes the drawer. The
+      Close link inside does the same for keyboards and screen readers */}
+  <a
+    href="#menu-closed"
+    class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 motion-reduce:transition-none [html:has(#menu:target)_&]:opacity-100"
+    tabindex="-1"
+  >
+    <span class="sr-only">Close menu</span>
+  </a>
+  <nav
+    class="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] translate-x-full flex-col border-l bg-background px-gutter transition-transform duration-200 motion-reduce:transition-none [html:has(#menu:target)_&]:translate-x-0"
+    aria-label="Sections"
+  >
+    <div class="flex h-12 shrink-0 items-center justify-between">
+      <p class="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
+        Menu
+      </p>
+      <a
+        href="#menu-closed"
+        class="-mr-2 px-2 py-2 font-mono text-xs font-medium tracking-wider uppercase"
+      >
+        Close
+      </a>
+    </div>
+    <ul class="flex flex-col divide-y overflow-y-auto border-y">
+      {
+        sections.map((section, index) => (
+          <li>
+            <a
+              href={`#${section.id}`}
+              class="flex items-baseline gap-4 py-4 text-xl font-semibold tracking-tight"
+            >
+              <span class="font-mono text-xs font-medium tracking-wider text-muted-foreground">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              {section.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
