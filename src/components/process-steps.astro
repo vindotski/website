@@ -67,8 +67,9 @@ const marks = steps.map((step, index) => {
 ---
 
 <Section id="process" heading="How I work" measure={`${steps.length} steps`}>
-  {/* The ring in a cell beside the list from `md`, above it on phones */}
-  <div class="grid divide-y border-t md:grid-cols-[minmax(0,26rem)_1fr] md:divide-x md:divide-y-0">
+  {/* The ring in a cell beside the list from `lg`, above it below that: on
+      a tablet the list beside the ring is too narrow to read */}
+  <div class="grid divide-y border-t lg:grid-cols-[minmax(0,26rem)_1fr] lg:divide-x lg:divide-y-0">
     {/* Decoration: the list beside it says the same in words */}
     <div class="flex items-center px-inset py-8">
     <svg
