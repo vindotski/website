@@ -38,6 +38,7 @@ There's nothing to configure: the site reads no content and needs no environment
 src/
   pages/
     index.astro       The teaser (/)
+    [section].astro   A stub page for each section: /work, /services, ...
     404.astro         Every other path
     robots.txt.ts sitemap.xml.ts
   layouts/
@@ -72,9 +73,11 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 ## The teaser
 
-[`src/pages/index.astro`](../src/pages/index.astro) is the whole site: a bar of jump links ([`site-nav.astro`](../src/components/site-nav.astro)), one dark screen with the name, the headline and three contact links, and below it rows of placeholder projects ([`project-rows.astro`](../src/components/project-rows.astro)), four placeholder services ([`services-list.astro`](../src/components/services-list.astro)), a work history of placeholder jobs ([`experience-list.astro`](../src/components/experience-list.astro)), a list of placeholder credentials ([`credentials-list.astro`](../src/components/credentials-list.astro)), the five steps of the process on a ring ([`process-steps.astro`](../src/components/process-steps.astro)), a grid of placeholder posts ([`posts-grid.astro`](../src/components/posts-grid.astro)) and, as the footer, a contact section with the email button, the portrait and a title block ([`contact-band.astro`](../src/components/contact-band.astro)). It's the same in production, previews and local development. Every other path gets [`404.astro`](../src/pages/404.astro).
+[`src/pages/index.astro`](../src/pages/index.astro) is the home page, and nearly all of the site: the nav bar ([`site-nav.astro`](../src/components/site-nav.astro)), one dark screen with the name, the headline and two buttons that jump down the page (to the work and to the contact section), and below it rows of placeholder projects ([`project-rows.astro`](../src/components/project-rows.astro)), four placeholder services ([`services-list.astro`](../src/components/services-list.astro)), a work history of placeholder jobs ([`experience-list.astro`](../src/components/experience-list.astro)), a list of placeholder credentials ([`credentials-list.astro`](../src/components/credentials-list.astro)), the five steps of the process on a ring ([`process-steps.astro`](../src/components/process-steps.astro)), a grid of placeholder posts ([`posts-grid.astro`](../src/components/posts-grid.astro)) and, as the footer, a contact section with the email button, the portrait and a title block ([`contact-band.astro`](../src/components/contact-band.astro)). It's the same in production, previews and local development.
 
-The bar's links point at the sections' ids (`#work`, `#services` and so on), and the build's check fails if one points at an id the page doesn't have. Below `md` the links move into a drawer that needs no JavaScript: it's open while the address ends in `#menu` (CSS `:target`). The Menu and close links point at hidden markers, so the page doesn't scroll, and a section link moves the target on, which closes the drawer. Escape doesn't close it.
+Each section also has a page of its own, at `/work`, `/services` and so on, all built from [`[section].astro`](../src/pages/[section].astro) and the list in [`sections.ts`](../src/config/sections.ts). For now each is a stub: the section's name, a line saying it's being written and a button back to that section of the home page. Every other path gets [`404.astro`](../src/pages/404.astro).
+
+The bar's links go to those pages, not down the home page, and the link to the page being read is marked (`aria-current`). The name goes home, or to the top when already there. The build's check fails if a link points at a page that isn't built or an id its page doesn't have. Below `md` the links move into a drawer that needs no JavaScript: it's open while the address ends in `#menu` (CSS `:target`). The Menu and close links point at hidden markers, so the page doesn't scroll, and a page link leaves for a page whose drawer is closed. Escape doesn't close it.
 
 There's no gate, no content and no analytics (decision 4). The full site that had them, and its posts and projects, are in git history, up to the `demo` tag.
 
@@ -96,9 +99,9 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 ## Search engines
 
 - **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when the build runs with `SITE_ENV=production`, which only the build that goes live should set. It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Every other build says `noindex` and `Disallow: /`.
-- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page never is.
+- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page and the sections' stub pages never are.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
 
 ## Linting
 
-ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`, including its accessibility rules. File and folder names are kebab-case; `404.astro` is the one exception, since Astro needs that name.
+ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`, including its accessibility rules. File and folder names are kebab-case; `404.astro` and route files with a parameter in square brackets, like `[section].astro`, are the exceptions, since Astro needs those names.

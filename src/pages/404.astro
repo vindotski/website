@@ -1,20 +1,14 @@
 ---
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
+import SiteNav from "@/components/site-nav.astro";
 ---
 
 <Base title="Page not found" indexable={false}>
-  {/* The same frame as the home page: the dark theme, a bar with the name,
-      and one box between the side rails that fills the screen. The bar has
-      no jump links, since the sections they point at aren't on this page */}
+  {/* The same frame as the other pages: the dark theme, the nav bar, and
+      one box between the side rails that fills the screen */}
   <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <header class="border-b">
-      <div class="mx-auto max-w-content sm:px-gutter">
-        <div class="flex h-12 items-center px-inset sm:border-x">
-          <a href="/" class="font-semibold tracking-tight">Ivan Vinski</a>
-        </div>
-      </div>
-    </header>
+    <SiteNav />
     <main class="mx-auto flex w-full max-w-content flex-1 flex-col pb-gutter sm:px-gutter">
       <div class="flex flex-1 flex-col border-b sm:border-x">
         <p class="type-label border-b px-inset py-3 text-muted-foreground">

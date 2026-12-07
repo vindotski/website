@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
-// Only the teaser for now, so the list is written by hand
+// Only the home page for now: the sections' own pages are stubs, kept out
+// of search results until they're written. So the list is written by hand
 const paths = ["/"];
 
 export const GET: APIRoute = ({ site }) => {
