@@ -17,15 +17,20 @@ const year = new Date().getFullYear();
 ---
 
 <footer id="contact" class="scroll-mt-12">
-  <div class="mx-auto flex max-w-content flex-col gap-16 px-gutter pt-16 pb-6 md:gap-24 md:pt-24">
-    <section class="flex flex-col items-start gap-8" aria-labelledby="contact-heading">
+  {/* As tall as the first screen: the screen less the bar. The ask sits in
+      the middle of it and the footer line on its bottom edge */}
+  <div class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col gap-12 px-gutter pt-12 pb-6">
+    <section
+      class="flex flex-1 flex-col items-start justify-center gap-8"
+      aria-labelledby="contact-heading"
+    >
       <div class="flex flex-col items-start gap-4">
         <p class="inline-flex items-center gap-3 font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase before:h-px before:w-6 before:bg-foreground">
           Contact
         </p>
         <h2
           id="contact-heading"
-          class="text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl"
+          class="max-w-[16ch] text-4xl leading-[1.1] font-semibold tracking-tight text-balance md:text-6xl"
         >
           Have a problem worth solving?
         </h2>
