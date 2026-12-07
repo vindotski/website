@@ -8,19 +8,34 @@ import SheetEdge from "@/components/sheet-edge.astro";
 // button opens an email. No form: nothing to send to and nothing to store.
 //
 // It's the page's footer, so it sits after the main area, in the same
-// theme as the sections above it. The last line carries the other links.
+// theme as the sections above it. It ends in a title block.
 const email = "ivan@vin.ski";
-const links = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/vindotski" },
-  { name: "GitHub", href: "https://github.com/vindotski" },
-];
 // The year the site was last built
 const year = new Date().getFullYear();
+
+interface Cell {
+  label: string;
+  value: string;
+  href?: string;
+}
+
+const cells: Cell[] = [
+  { label: "Drawn by", value: "Ivan Vinski" },
+  { label: "Role", value: "Product Person" },
+  { label: "Email", value: email, href: `mailto:${email}` },
+  {
+    label: "LinkedIn",
+    value: "in/vindotski",
+    href: "https://www.linkedin.com/in/vindotski",
+  },
+  { label: "GitHub", value: "vindotski", href: "https://github.com/vindotski" },
+  { label: "Copyright", value: `© ${year}` },
+];
 ---
 
 <footer id="contact" class="scroll-mt-12">
   {/* As tall as the first screen: the screen less the bar. The ask sits in
-      the middle of it and the footer line on its bottom edge */}
+      the middle of it and the title block on its bottom edge */}
   <div class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col gap-12 px-gutter pb-6">
     <SheetEdge />
     <section
@@ -40,24 +55,33 @@ const year = new Date().getFullYear();
         {email}
       </ButtonLink>
     </section>
-    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t pt-4 text-sm text-muted-foreground">
-      <ul class="flex flex-wrap gap-x-6 gap-y-2">
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="underline-offset-4 hover:text-foreground hover:underline"
-              >
-                {link.name}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p>© {year} Ivan Vinski</p>
-    </div>
+    {/* The title block: the ruled panel in the corner of a drawing that says
+        what it is and who drew it. Here it's the page's footer. The lines
+        are the grid's top and left edges plus each cell's right and bottom
+        ones, so every line is drawn once */}
+    <dl class="grid grid-cols-2 border-t border-l sm:grid-cols-3 lg:grid-cols-6">
+      {
+        cells.map((cell) => (
+          <div class="flex flex-col gap-1 border-r border-b p-3">
+            <dt class="type-label text-muted-foreground">{cell.label}</dt>
+            <dd class="text-sm">
+              {cell.href ? (
+                <a
+                  href={cell.href}
+                  class="underline-offset-4 hover:underline"
+                  {...(cell.href.startsWith("mailto:")
+                    ? {}
+                    : { target: "_blank", rel: "noopener noreferrer" })}
+                >
+                  {cell.value}
+                </a>
+              ) : (
+                cell.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </footer>
