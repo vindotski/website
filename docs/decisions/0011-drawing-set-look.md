@@ -14,27 +14,31 @@ The site belongs to someone who builds things, digital and physical. It should l
 ## Decision
 
 - **Four type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a section's heading and `type-title` for one item's title.
-- **One section layout.** Every section is the `Section` component: the same width, spacing, top edge and header. Its label and number come from `src/config/sections.ts`, which the nav reads too.
-- **The look borrows from a drawing set,** in five ways:
+- **A framed page.** From tablet width the page sits between two side rails. The nav, the first screen, every section and the footer are boxes in that frame.
+- **One section layout.** Every section is the `Section` component: a line across the top with a crosshair on each corner, a label bar and a heading. Its label and number come from `src/config/sections.ts`, which the nav reads too.
+- **Ruled cells, not floating cards.** Inside a section, content runs from rail to rail and is divided by hairlines: rows for projects, jobs and credentials, cells for services, posts and the title block.
+- **The look borrows from a drawing set:**
   - Sections are numbered like sheets: `01 / Work`.
-  - Each section's top edge is a hairline with a crosshair at each end, like registration marks.
+  - Each label bar says what the section holds, counted from its data: "7 projects".
+  - Corner marks sit where a section's top line meets the rails, like registration marks.
   - The footer is a title block: ruled cells that say who made the page and how to reach them.
-  - Faint column lines run down the whole page behind the content: four columns on phones, twelve from tablet width.
-  - Each section has a dimension line under its heading, which says what the section holds: "7 projects".
-- **Black and white, with hatching as the one fill.** No accent colour.
-- **Every mark means something.** The numbers are the sections' order, the dimension lines carry real counts, and the grid is the one the content sits on.
+  - Hatching marks where an image will go.
+- **Black and white.** No accent colour, and one background throughout.
+- **Every mark means something.** The numbers are the sections' order, the counts are real, and the rails are the content's edges.
 
 ## Alternatives
 
 - **Consistency only, no drawing language:** tidier, but it says nothing about who made the page.
-- **Dimension lines as plain dividers,** with nothing to measure: decoration that looks like information.
+- **A twelve-column grid drawn behind the page, and dimension lines under each heading:** built and then replaced. The rails and the label bars carry the same information with fewer lines.
+- **A bento grid of project tiles:** built and then replaced by rows, which give each project the same weight and room for an image.
 - **Blueprint blue and paper textures:** reads as a costume, and dates quickly.
 
 ## Consequences
 
-- A new section is the `Section` component and an entry in `sections.ts`; it gets its number, label, edge and nav link from there.
+- A new section is the `Section` component and an entry in `sections.ts`; it gets its number, label, frame and nav link from there.
 - Reordering `sections.ts` renumbers the sheets and reorders the nav, but not the page: the order of the components in `index.astro` has to be changed to match.
-- A section says what it holds through its `measure`, counted from its own data, so the dimension line can't go stale.
-- The grid lines show through anything without a background, so cards and tiles need one.
+- What goes in a section sets its own side padding and draws its own lines, since it runs from rail to rail.
+- A section says what it holds through its `measure`, counted from its own data, so the count can't go stale.
 - The four type styles are the only ones to use. A fifth needs a reason.
 - The title block puts the email address in the footer as well as on the two buttons.
+- Phones have no rails or corner marks, only the horizontal lines.

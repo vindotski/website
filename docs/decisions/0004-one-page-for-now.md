@@ -13,7 +13,7 @@ The site was a full portfolio behind a gate that showed visitors only a teaser p
 
 - **The site is one page:** an introduction at `/` with ways to get in touch, the same in every environment. Every other path gets the 404 page.
 - **A bar of jump links stays at the top,** since the page is long. On phones the links are in a drawer, which works without JavaScript.
-- **The page can grow before the site does.** Below the introduction it carries a grid of projects, a list of services, a work history, a list of credentials and a grid of posts, as placeholders until they're written, the steps of the process, and a contact section that opens an email, with no form. The project tiles and post cards aren't links while there are no pages to open.
+- **The page can grow before the site does.** Below the introduction it carries projects, services, a work history, credentials and posts, as placeholders until they're written, the steps of the process, and a contact section that opens an email, with no form. The projects and posts aren't links while there are no pages to open.
 - **No gate,** since there's nothing behind the page.
 - **No content reading, analytics or search** until each comes back with its own record.
 - **The page is indexable, and only on the live site.** The build that goes live sets `SITE_ENV=production`. Every other build marks its pages `noindex` and its `robots.txt` disallows everything. The 404 page is never indexable.
