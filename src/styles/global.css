@@ -37,13 +37,23 @@
   @apply font-mono text-xs font-medium tracking-wider uppercase;
 }
 @utility type-display {
-  @apply text-4xl leading-[1.1] font-semibold tracking-tight md:text-6xl;
+  @apply text-4xl leading-[1.05] font-medium tracking-tighter md:text-6xl;
 }
 @utility type-heading {
-  @apply text-3xl leading-[1.1] font-semibold tracking-tight md:text-4xl;
+  @apply text-3xl leading-[1.1] font-medium tracking-tight md:text-4xl;
 }
 @utility type-title {
-  @apply text-xl font-semibold tracking-tight;
+  @apply text-xl font-medium tracking-tight;
+}
+
+/* Diagonal hatching, as drawings fill a cut surface: marks where an image
+   will go */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 11px,
+    var(--border) 11px 12px
+  );
 }
 
 /* A small plus sign, in the text colour: two crossing hairlines. Marks the
@@ -54,19 +64,6 @@
   background:
     linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
     linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-}
-
-/* Vertical hairlines at each column's left edge, and one on the right to
-   close the last column. --columns is set where it's used */
-@utility column-grid {
-  --grid-line: color-mix(in oklab, var(--foreground) 5%, transparent);
-  border-right: 1px solid var(--grid-line);
-  background-image: linear-gradient(
-    to right,
-    var(--grid-line) 1px,
-    transparent 1px
-  );
-  background-size: calc(100% / var(--columns)) 100%;
 }
 
 /* The portrait's shoulders run into the image's bottom and side edges; this
@@ -82,6 +79,8 @@
   /* Layout: the widest the content gets, and the space kept at its sides */
   --content-width: 1080px;
   --gutter: 16px;
+  /* The space between the frame's side rails and what's inside them */
+  --inset: 1rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -101,6 +100,14 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0;
+}
+
+/* Outside a layer, like the :root block above: a layered rule would lose
+   to it */
+@media (min-width: 48rem) {
+  :root {
+    --inset: 2.5rem;
+  }
 }
 
 @layer base {
@@ -139,6 +146,7 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   /* The layout tokens as utilities: px-gutter, max-w-content */
   --spacing-gutter: var(--gutter);
+  --spacing-inset: var(--inset);
   --container-content: var(--content-width);
   --color-ring: var(--ring);
   --color-input: var(--input);

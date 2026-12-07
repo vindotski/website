@@ -1,0 +1,12 @@
+---
+// A crosshair where a section's top line meets each side rail, like the
+// registration marks on a drawing sheet. Goes inside the framed box, which
+// has to be `relative`. Phones have no rails, so no marks. Decoration only.
+---
+
+<span
+  class="crosshair absolute -top-[5px] -left-[5px] text-muted-foreground max-sm:hidden"
+  aria-hidden="true"></span>
+<span
+  class="crosshair absolute -top-[5px] -right-[5px] text-muted-foreground max-sm:hidden"
+  aria-hidden="true"></span>

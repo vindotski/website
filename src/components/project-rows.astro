@@ -1,0 +1,51 @@
+---
+import Section from "@/components/section.astro";
+
+// The projects as rows that run from rail to rail: what it is on the left,
+// its image on the right (under the text on phones). Placeholders until
+// the projects are written; a row isn't a link yet, since there's no page
+// to open.
+interface Project {
+  title: string;
+  kind: string;
+  summary: string;
+}
+
+const summary = "A line about what it is and why it mattered.";
+
+const projects: Project[] = [
+  { title: "Project one", kind: "Featured", summary },
+  { title: "Project two", kind: "Kind", summary },
+  { title: "Project three", kind: "Kind", summary },
+  { title: "Project four", kind: "Kind", summary },
+  { title: "Project five", kind: "Kind", summary },
+  { title: "Project six", kind: "Kind", summary },
+  { title: "Project seven", kind: "Kind", summary },
+];
+---
+
+<Section id="work" heading="Featured projects" measure={`${projects.length} projects`}>
+  <ol class="divide-y border-t">
+    {
+      projects.map((project, index) => (
+        <li class="grid md:grid-cols-2">
+          <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
+            <p class="type-label flex justify-between text-muted-foreground">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span>{project.kind}</span>
+            </p>
+            <div class="flex flex-col gap-2">
+              <h3 class="type-title">{project.title}</h3>
+              <p class="text-muted-foreground">{project.summary}</p>
+            </div>
+          </div>
+          {/* Where the project's image goes. Hatched until there is one */}
+          <div
+            class="hatch min-h-48 border-t bg-card md:min-h-72 md:border-t-0 md:border-l"
+            aria-hidden="true"
+          ></div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>

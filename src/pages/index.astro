@@ -1,15 +1,13 @@
 ---
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
-import ColumnGrid from "@/components/column-grid.astro";
 import ContactBand from "@/components/contact-band.astro";
 import CredentialsList from "@/components/credentials-list.astro";
 import ExperienceList from "@/components/experience-list.astro";
-import Eyebrow from "@/components/eyebrow.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PostsGrid from "@/components/posts-grid.astro";
 import ProcessSteps from "@/components/process-steps.astro";
-import ProjectsGrid from "@/components/projects-grid.astro";
+import ProjectRows from "@/components/project-rows.astro";
 import ServicesList from "@/components/services-list.astro";
 import SiteNav from "@/components/site-nav.astro";
 import SocialIcon from "@/components/social-icon.astro";
@@ -23,30 +21,32 @@ import SocialIcon from "@/components/social-icon.astro";
       area and the footer, so no seam shows between them */}
   <div
     id="top"
-    class="dark relative flex flex-1 flex-col bg-background text-foreground"
+    class="dark flex flex-1 flex-col bg-background text-foreground"
   >
-    <ColumnGrid />
     <SiteNav />
-    {/* relative: above the grid */}
-    <main class="relative flex-1">
-      {/* svh is the height with the phone toolbars showing, so the hero
-          never hides under them or jumps on scroll */}
+    <main class="flex-1">
+      {/* The first screen, inside the frame's rails. svh is the height with
+          the phone toolbars showing, so it never hides under them or jumps
+          on scroll */}
       <section
-        class="mx-auto flex min-h-[calc(100svh-3rem)] max-w-content flex-col justify-center px-gutter py-12 short-landscape:py-4"
+        class="mx-auto w-full max-w-content sm:px-gutter"
         aria-label="Introduction"
       >
-        <div class="flex flex-col items-start gap-4 split:gap-6 short-landscape:gap-3">
-          <Eyebrow>Ivan Vinski · Product Person</Eyebrow>
-          <h1 class="type-display max-w-[16ch] text-balance split:text-6xl short-landscape:text-[min(2.25rem,9svh)]">
+        <div class="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-6 px-inset py-12 text-center sm:border-x short-landscape:gap-3 short-landscape:py-4">
+          {/* A status tag, as on a part: a mark, the name and the role */}
+          <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
+            <span class="size-1.5 bg-foreground" aria-hidden="true"></span>
+            Ivan Vinski
+            <span aria-hidden="true">/</span>
+            <span class="text-foreground">Product Person</span>
+          </p>
+          <h1 class="type-display max-w-[18ch] text-balance short-landscape:text-[min(2.25rem,9svh)]">
             Electrician by trade, engineer by work, product by mindset.
           </h1>
           <p class="text-muted-foreground">
             Frontend specialist with a generalist streak.
           </p>
-          {/* Phones: one row, gutter to gutter. The email button takes what's
-              left beside LinkedIn and GitHub as square icons. From tablet
-              width the buttons keep their natural width */}
-          <div class="flex gap-3 self-stretch *:first:flex-1 max-sm:*:first:px-3 max-sm:*:nth-2:w-9 max-sm:*:nth-2:px-0 sm:flex-wrap sm:self-auto sm:*:first:flex-none">
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
             <ButtonLink href="mailto:ivan@vin.ski">
               <MailIcon slot="icon" />
               ivan@vin.ski
@@ -57,21 +57,20 @@ import SocialIcon from "@/components/social-icon.astro";
               newTab
             >
               <SocialIcon slot="icon" name="LinkedIn" />
-              {/* Phones show the icon alone; the text stays for screen readers */}
-              <span class="max-sm:sr-only">LinkedIn</span>
+              LinkedIn
             </ButtonLink>
             <ButtonLink
               href="https://github.com/vindotski"
               variant="secondary"
-              label="GitHub"
               newTab
             >
               <SocialIcon slot="icon" name="GitHub" />
+              GitHub
             </ButtonLink>
           </div>
         </div>
       </section>
-      <ProjectsGrid />
+      <ProjectRows />
       <ServicesList />
       <ExperienceList />
       <CredentialsList />

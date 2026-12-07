@@ -67,9 +67,10 @@ const marks = steps.map((step, index) => {
 ---
 
 <Section id="process" heading="How I work" measure={`${steps.length} steps`}>
-  {/* The ring beside the list from `md`, above it on phones */}
-  <div class="grid items-center gap-8 md:grid-cols-[minmax(0,24rem)_1fr] md:gap-12">
+  {/* The ring in a cell beside the list from `md`, above it on phones */}
+  <div class="grid divide-y border-t md:grid-cols-[minmax(0,26rem)_1fr] md:divide-x md:divide-y-0">
     {/* Decoration: the list beside it says the same in words */}
+    <div class="flex items-center px-inset py-8">
     <svg
       viewBox="-50 -10 300 210"
       class="mx-auto w-full max-w-sm font-mono text-[11px] font-medium tracking-wider uppercase"
@@ -119,10 +120,11 @@ const marks = steps.map((step, index) => {
         Repeat
       </text>
     </svg>
-    <ol class="divide-y border-y">
+    </div>
+    <ol class="divide-y">
       {
         steps.map((step, index) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 md:grid-cols-[2.5rem_7rem_1fr] md:items-baseline">
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 px-inset py-5 md:grid-cols-[2.5rem_7rem_1fr] md:items-baseline">
             <p class="type-label text-muted-foreground">
               {String(index + 1).padStart(2, "0")}
             </p>

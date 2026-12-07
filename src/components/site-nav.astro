@@ -15,10 +15,9 @@ import { sections } from "@/config/sections";
 {/* 3rem tall: the sections keep that much clear above them when jumped to
     (scroll-mt-12), and the first screen is that much shorter */}
 <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
-  <nav
-    class="mx-auto flex h-12 max-w-content items-center justify-between gap-6 px-gutter"
-    aria-label="Sections"
-  >
+  {/* Inside the frame's rails, like everything under it */}
+  <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Sections">
+    <div class="flex h-12 items-center justify-between gap-6 px-inset sm:border-x">
     <a href="#top" class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
     <ul class="hidden gap-5 type-label whitespace-nowrap md:flex">
       {
@@ -40,6 +39,7 @@ import { sections } from "@/config/sections";
     >
       Menu
     </a>
+    </div>
   </nav>
 </header>
 

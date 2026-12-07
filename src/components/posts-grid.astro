@@ -1,8 +1,8 @@
 ---
 import Section from "@/components/section.astro";
 
-// The latest posts as an even grid of text cards. Outlined and all one
-// size, so a post doesn't read as a project tile from the grid further up.
+// The latest posts as an even grid of text cards, all one size, ruled
+// like cells in a table.
 // Placeholders until the posts are written; a card isn't a link yet, since
 // there's no page to open.
 interface Post {
@@ -35,10 +35,12 @@ const shown = new Intl.DateTimeFormat("en-GB", {
 ---
 
 <Section id="blog" heading="Latest posts" measure={`${posts.length} posts`}>
-  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+  {/* The lines between the cards are the gaps: the list's colour shows
+      through them, and each card paints over it */}
+  <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
     {
       posts.map((post) => (
-        <li class="flex min-h-48 flex-col gap-6 border bg-background p-5">
+        <li class="flex min-h-56 flex-col gap-6 bg-background px-inset py-8">
           <p class="type-label text-muted-foreground">
             <time datetime={post.date}>{shown.format(new Date(post.date))}</time>
           </p>
@@ -47,9 +49,9 @@ const shown = new Intl.DateTimeFormat("en-GB", {
             <p class="text-sm text-muted-foreground">{post.summary}</p>
           </div>
           {/* Pushed to the bottom edge, so the tags line up across a row */}
-          <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 type-label text-muted-foreground">
+          <ul class="type-label mt-auto flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
             {post.tags.map((tag) => (
-              <li>#{tag}</li>
+              <li>// {tag}</li>
             ))}
           </ul>
         </li>

@@ -1,15 +1,17 @@
 ---
-import DimensionLine from "@/components/dimension-line.astro";
-import SectionHeader from "@/components/section-header.astro";
-import SheetEdge from "@/components/sheet-edge.astro";
+import CornerMarks from "@/components/corner-marks.astro";
+import SectionBar from "@/components/section-bar.astro";
 import type { SectionId } from "@/config/sections";
 
-// One section of the page: the same width, spacing, top edge and header
-// for all of them. scroll-mt-12 keeps it clear of the nav bar when jumped to.
+// One section of the page, as a box in the page's frame: side rails, a
+// line across the top with a mark on each corner, a label bar and the
+// heading. What goes in the slot runs from rail to rail, so it sets its
+// own side padding (px-inset) and draws its own lines.
+// scroll-mt-12 keeps it clear of the nav bar when jumped to.
 type Props = {
   id: SectionId;
   heading: string;
-  // What the section holds, for its dimension line: "7 projects"
+  // What the section holds, shown in its bar: "7 projects"
   measure: string;
 };
 
@@ -18,13 +20,15 @@ const { id, heading, measure } = Astro.props;
 
 <section
   id={id}
-  class="mx-auto flex max-w-content scroll-mt-12 flex-col px-gutter"
+  class="mx-auto w-full max-w-content scroll-mt-12 sm:px-gutter"
   aria-labelledby={`${id}-heading`}
 >
-  <SheetEdge />
-  <div class="flex flex-col gap-8 py-16 md:py-24">
-    <SectionHeader section={id} heading={heading} />
-    <DimensionLine>{measure}</DimensionLine>
+  <div class="relative border-t sm:border-x">
+    <CornerMarks />
+    <SectionBar section={id} measure={measure} />
+    <h2 id={`${id}-heading`} class="type-heading px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+      {heading}
+    </h2>
     <slot />
   </div>
 </section>

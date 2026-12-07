@@ -24,13 +24,11 @@ const jobs: Job[] = [
 <Section id="experience" heading="Work history" measure={`${jobs.length} roles`}>
   {/* Rows with a line between them. From `md` each row is three columns:
       years, role and company, summary */}
-  <ol class="divide-y border-y">
+  <ol class="divide-y border-t">
     {
       jobs.map((job) => (
-        <li class="grid gap-2 py-5 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
-          <p class="type-label text-muted-foreground md:pt-1.5">
-            {job.years}
-          </p>
+        <li class="grid gap-2 px-inset py-5 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
+          <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
           <div>
             <h3 class="type-title">{job.role}</h3>
             <p class="text-sm text-muted-foreground">{job.company}</p>
@@ -40,7 +38,7 @@ const jobs: Job[] = [
       ))
     }
   </ol>
-  <p class="text-sm text-muted-foreground">
+  <p class="border-t px-inset py-5 text-sm text-muted-foreground">
     A summary. The full history is on{" "}
     <a
       href="https://www.linkedin.com/in/vindotski"
