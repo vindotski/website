@@ -34,11 +34,11 @@ const shown = new Intl.DateTimeFormat("en-GB", {
 });
 ---
 
-<Section id="blog" heading="Latest posts">
+<Section id="blog" heading="Latest posts" measure={`${posts.length} posts`}>
   <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {
       posts.map((post) => (
-        <li class="flex min-h-48 flex-col gap-6 border p-5">
+        <li class="flex min-h-48 flex-col gap-6 border bg-background p-5">
           <p class="type-label text-muted-foreground">
             <time datetime={post.date}>{shown.format(new Date(post.date))}</time>
           </p>

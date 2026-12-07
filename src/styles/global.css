@@ -56,6 +56,19 @@
     linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
 }
 
+/* Vertical hairlines at each column's left edge, and one on the right to
+   close the last column. --columns is set where it's used */
+@utility column-grid {
+  --grid-line: color-mix(in oklab, var(--foreground) 5%, transparent);
+  border-right: 1px solid var(--grid-line);
+  background-image: linear-gradient(
+    to right,
+    var(--grid-line) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / var(--columns)) 100%;
+}
+
 /* The portrait's shoulders run into the image's bottom and side edges; this
    fades them into the page, so it has no hard edges */
 @utility portrait-mask {

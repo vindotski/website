@@ -1,0 +1,16 @@
+---
+// A dimension line, as on a drawing: a line across the width with a tick
+// at each end and what it measures written in the middle. Here it measures
+// what a section holds, such as "7 projects". The text is real content;
+// the lines are decoration.
+---
+
+<p class="type-label flex items-center gap-3 text-muted-foreground">
+  <span
+    class="relative h-px flex-1 bg-muted-foreground/40 before:absolute before:-top-1 before:left-0 before:h-[9px] before:w-px before:bg-muted-foreground"
+    aria-hidden="true"></span>
+  <slot />
+  <span
+    class="relative h-px flex-1 bg-muted-foreground/40 after:absolute after:-top-1 after:right-0 after:h-[9px] after:w-px after:bg-muted-foreground"
+    aria-hidden="true"></span>
+</p>

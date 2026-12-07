@@ -20,7 +20,7 @@ const services: Service[] = [
 ];
 ---
 
-<Section id="services" heading="What I do">
+<Section id="services" heading="What I do" measure={`${services.length} services`}>
   <ol class="grid gap-x-8 gap-y-10 md:grid-cols-3">
     {
       services.map((service, index) => (

@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
+import ColumnGrid from "@/components/column-grid.astro";
 import ContactBand from "@/components/contact-band.astro";
 import CredentialsList from "@/components/credentials-list.astro";
 import ExperienceList from "@/components/experience-list.astro";
@@ -24,10 +25,12 @@ import SocialIcon from "@/components/social-icon.astro";
       area and the footer, so no seam shows between them */}
   <div
     id="top"
-    class="dark flex flex-1 flex-col bg-background text-foreground"
+    class="dark relative flex flex-1 flex-col bg-background text-foreground"
   >
+    <ColumnGrid />
     <SiteNav />
-    <main class="flex-1">
+    {/* relative: above the grid */}
+    <main class="relative flex-1">
       {/* svh is the height with the phone toolbars showing, so the hero
           never hides under them or jumps on scroll */}
       <section

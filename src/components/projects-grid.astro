@@ -35,7 +35,7 @@ const tiles: Tile[] = [
 ];
 ---
 
-<Section id="work" heading="Featured projects">
+<Section id="work" heading="Featured projects" measure={`${tiles.length} projects`}>
   <ul class="grid auto-rows-[minmax(12rem,auto)] grid-cols-1 gap-3 sm:grid-cols-2 md:auto-rows-[13rem] md:grid-cols-4">
     {
       tiles.map((tile, index) => (
