@@ -14,6 +14,7 @@ The site is Astro, built into static files in `dist/` (decision 2). Any host tha
 - **Serve:** the `dist/` folder, from the root of the domain.
 - **Missing pages:** `dist/404.html`, with status 404.
 - **Environment variables:** `SITE_ENV=production` on the build that goes live, and on no other. Without it the site says `noindex` and its `robots.txt` disallows everything, which is right for previews.
+- **The version in the footer** is the short hash of the commit that was built, read from git ([`src/config/version.ts`](../src/config/version.ts)). If the host's build has no git history, pass the commit as `SITE_VERSION`. With neither, the footer says `unknown` and the build still passes.
 
 To look at a build before releasing it:
 
@@ -41,5 +42,6 @@ pnpm start
 | Symptom | Cause |
 | --- | --- |
 | The live site says `noindex` | The build that went live didn't have `SITE_ENV=production` |
+| The footer's version says `unknown` | The build had no git history and no `SITE_VERSION` |
 | A preview is in search results | A preview build has `SITE_ENV=production`. Only the live build should |
 | Every path but `/` shows the host's own error page | The host isn't serving `dist/404.html` for missing pages |
