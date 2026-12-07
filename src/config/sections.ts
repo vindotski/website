@@ -4,8 +4,7 @@
 export const sections = [
   { id: "projects", name: "Projects" },
   { id: "services", name: "Services" },
-  { id: "experience", name: "Experience" },
-  { id: "credentials", name: "Credentials" },
+  { id: "about", name: "About" },
   { id: "process", name: "Process" },
   { id: "blog", name: "Blog" },
   { id: "contact", name: "Contact" },
