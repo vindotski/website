@@ -1,30 +1,18 @@
 ---
 import Section from "@/components/section.astro";
+import { featuredCount, projects } from "@/config/projects";
 
-// The projects as rows that run from rail to rail: what it is on the left,
-// its image on the right (under the text on phones). Placeholders until
-// the projects are written; a row isn't a link yet, since there's no page
-// to open.
-interface Project {
-  title: string;
-  kind: string;
-  summary: string;
-}
-
-const summary = "A line about what it is and why it mattered.";
-
-const projects: Project[] = [
-  { title: "Project one", kind: "Featured", summary },
-  { title: "Project two", kind: "Kind", summary },
-  { title: "Project three", kind: "Kind", summary },
-  { title: "Project four", kind: "Kind", summary },
-];
+// The first few projects as rows that run from rail to rail: what it is
+// on the left, its image on the right (under the text on phones). The
+// full list is on the Work page. Placeholders until the projects are
+// written; a row isn't a link yet, since there's no page to open.
+const featured = projects.slice(0, featuredCount);
 ---
 
-<Section id="work" heading="Featured projects" measure={`${projects.length} projects`}>
+<Section id="work" heading="Featured projects" measure={`${featured.length} of ${projects.length} projects`}>
   <ol class="divide-y border-t">
     {
-      projects.map((project, index) => (
+      featured.map((project, index) => (
         <li class="grid md:grid-cols-2">
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between text-muted-foreground">
