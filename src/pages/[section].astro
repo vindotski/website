@@ -11,7 +11,7 @@ import { sections, type SectionId } from "@/config/sections";
 // of the home page.
 export function getStaticPaths() {
   // Astro lifts this function out of the file, so the list sits inside it
-  const written: SectionId[] = ["work"];
+  const written: SectionId[] = ["projects"];
   return sections
     .filter((section) => !written.includes(section.id))
     .map((section) => ({

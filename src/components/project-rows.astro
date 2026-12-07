@@ -4,12 +4,12 @@ import { featuredCount, projectPath, projects } from "@/config/projects";
 
 // The first few projects as rows that run from rail to rail: what it is
 // on the left, its image on the right (under the text on phones). The
-// full list is on the Work page, and the whole row opens the project's
+// full list is on the Projects page, and the whole row opens the project's
 // case study. Placeholders until the projects are written.
 const featured = projects.slice(0, featuredCount);
 ---
 
-<Section id="work" heading="Featured projects" measure={`${featured.length} of ${projects.length} projects`}>
+<Section id="projects" heading="Featured projects" measure={`${featured.length} of ${projects.length} projects`}>
   <ol class="divide-y border-t">
     {
       featured.map((project, index) => (

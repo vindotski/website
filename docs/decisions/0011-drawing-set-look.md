@@ -18,7 +18,7 @@ The site belongs to someone who builds things, digital and physical. It should l
 - **One section layout.** Every section is the `Section` component: a line across the top with a crosshair on each corner, a label bar and a heading. Its label and number come from `src/config/sections.ts`, which the nav reads too.
 - **Ruled cells, not floating cards.** Inside a section, content runs from rail to rail and is divided by hairlines: rows for projects, jobs and credentials, cells for services, posts and the title block.
 - **The look borrows from a drawing set:**
-  - Sections are numbered like sheets: `01 / Work`.
+  - Sections are numbered like sheets: `01 / Projects`.
   - Each label bar says what the section holds, counted from its data: "4 projects".
   - Corner marks sit where a section's top line meets the rails, like registration marks.
   - The footer is a title block: ruled cells that say who made the page and how to reach them.

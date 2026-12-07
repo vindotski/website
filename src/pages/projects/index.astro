@@ -5,21 +5,21 @@ import SectionBar from "@/components/section-bar.astro";
 import SiteNav from "@/components/site-nav.astro";
 import { projectPath, projects } from "@/config/projects";
 
-// The Work page: every project as one row of a list, with its image, in the page's frame.
+// The Projects page: every project as one row of a list, with its image, in the page's frame.
 // The whole row opens the project's case study. Placeholders until the
 // projects are written.
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="Work" indexable={false}>
+<Base title="Projects" indexable={false}>
   <div class="dark flex flex-1 flex-col bg-background text-foreground">
     <SiteNav />
     <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
       <div class="relative border-b sm:border-x">
         <CornerMarks />
-        <SectionBar section="work" measure={`${projects.length} projects`} />
+        <SectionBar section="projects" measure={`${projects.length} projects`} />
         <h1 class="type-display px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-          Work
+          Projects
         </h1>
         <ol class="divide-y border-t">
           {
