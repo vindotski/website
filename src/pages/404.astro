@@ -1,20 +1,32 @@
 ---
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
-import Eyebrow from "@/components/eyebrow.astro";
 ---
 
 <Base title="Page not found" indexable={false}>
-  {/* The same dark screen as the teaser */}
-  <main
-    class="dark flex flex-1 flex-col items-start justify-center gap-4 bg-background px-gutter py-12 text-foreground"
-  >
-    <div class="mx-auto flex w-full max-w-content flex-col items-start gap-4">
-      <Eyebrow>404</Eyebrow>
-      <h1 class="type-display">
-        This page doesn't exist.
-      </h1>
-      <ButtonLink href="/">Back to the start</ButtonLink>
-    </div>
-  </main>
+  {/* The same frame as the home page: the dark theme, a bar with the name,
+      and one box between the side rails that fills the screen. The bar has
+      no jump links, since the sections they point at aren't on this page */}
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <header class="border-b">
+      <div class="mx-auto max-w-content sm:px-gutter">
+        <div class="flex h-12 items-center px-inset sm:border-x">
+          <a href="/" class="font-semibold tracking-tight">Ivan Vinski</a>
+        </div>
+      </div>
+    </header>
+    <main class="mx-auto flex w-full max-w-content flex-1 flex-col pb-gutter sm:px-gutter">
+      <div class="flex flex-1 flex-col border-b sm:border-x">
+        <p class="type-label border-b px-inset py-3 text-muted-foreground">
+          404 / Not found
+        </p>
+        <div class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-12 text-center">
+          <h1 class="type-display max-w-[18ch] text-balance">
+            This page doesn't exist.
+          </h1>
+          <ButtonLink href="/">Back to the start</ButtonLink>
+        </div>
+      </div>
+    </main>
+  </div>
 </Base>
