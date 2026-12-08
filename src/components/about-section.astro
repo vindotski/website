@@ -1,42 +1,11 @@
 ---
 import Section from "@/components/section.astro";
+import { credentials, jobs } from "@/config/about";
 
-// The background, as one section in two parts: the work history (a summary
-// of the CV, one row per job) and formal education (schooling, trade
-// qualifications and certificates, lighter rows with no summary). Both
-// newest first. Placeholders until the real ones are written.
-interface Job {
-  years: string;
-  role: string;
-  company: string;
-  summary: string;
-}
-
-interface Credential {
-  year: string;
-  title: string;
-  issuer: string;
-  type: "Education" | "Trade" | "Certificate";
-}
-
-const summary = "One sentence on what the job was and what changed because of it.";
-
-const jobs: Job[] = [
-  { years: "2024 – Present", role: "Role one", company: "Company, City", summary },
-  { years: "2021 – 2024", role: "Role two", company: "Company, City", summary },
-  { years: "2018 – 2021", role: "Role three", company: "Company, City", summary },
-  { years: "2015 – 2018", role: "Role four", company: "Company, City", summary },
-  { years: "2011 – 2015", role: "Role five", company: "Company, City", summary },
-];
-
-const credentials: Credential[] = [
-  { year: "2024", title: "Certificate one", issuer: "Issuer", type: "Certificate" },
-  { year: "2021", title: "Certificate two", issuer: "Issuer", type: "Certificate" },
-  { year: "2015", title: "Programme or degree", issuer: "School, City", type: "Education" },
-  { year: "2011", title: "Trade qualification", issuer: "Issuing body, City", type: "Trade" },
-  { year: "2010", title: "School programme", issuer: "School, City", type: "Education" },
-];
-
+// The background in short, as one section in two parts: the work history
+// (a summary of the CV, one row per job) and formal education (schooling,
+// trade qualifications and certificates, lighter rows with no summary).
+// Both newest first. The About page says more.
 // The bar that heads each part: its name, and what it holds
 const partBar =
   "type-label flex items-center justify-between gap-4 border-t bg-card px-inset py-3 text-muted-foreground";
