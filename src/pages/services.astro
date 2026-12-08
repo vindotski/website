@@ -1,0 +1,147 @@
+---
+import Base from "@/layouts/base.astro";
+import ButtonLink from "@/components/button-link.astro";
+import CornerMarks from "@/components/corner-marks.astro";
+import MailIcon from "@/components/mail-icon.astro";
+import SectionBar from "@/components/section-bar.astro";
+import SiteNav from "@/components/site-nav.astro";
+import { services } from "@/config/services";
+import { email } from "@/config/site";
+
+// The Services page: what can be hired, one sheet a service. Each says
+// what it is, how it's engaged, what the work covers, what's handed over
+// and when it fits. An index at the top jumps to each, and the page closes
+// with a way to ask. Placeholders until the real services are written.
+const sheet = (number: number) => String(number).padStart(2, "0");
+
+// A dash before each line of a list, drawn so it isn't read out
+const dashed =
+  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
+---
+
+{/* Kept out of search results while it holds placeholders */}
+<Base title="Services" indexable={false}>
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <SiteNav />
+    <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
+      <div class="border-b sm:border-x">
+        <header class="relative">
+          <CornerMarks />
+          <SectionBar section="services" measure={`${services.length} services`} />
+          <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+            <h1 class="type-display">Services</h1>
+            <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
+              A sentence on what I can be hired for and how the work usually
+              starts.
+            </p>
+          </div>
+          {/* The index: a cell a service, each jumping to its sheet below */}
+          <ol class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+            {
+              services.map((service, index) => (
+                <li class="bg-background">
+                  <a
+                    href={`#${service.slug}`}
+                    class="flex h-full flex-col gap-2 px-inset py-5 hover:bg-card lg:px-4"
+                  >
+                    <span class="type-label text-muted-foreground">
+                      {sheet(index + 1)}
+                    </span>
+                    <span class="type-title">{service.title}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </header>
+
+        {
+          services.map((service, index) => (
+            // scroll-mt-12 keeps it clear of the nav bar when jumped to
+            <section
+              id={service.slug}
+              class="relative scroll-mt-12 border-t"
+              aria-labelledby={`${service.slug}-heading`}
+            >
+              <CornerMarks />
+              <SectionBar section="services" part={sheet(index + 1)} />
+              <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+                <div class="flex flex-col gap-3">
+                  <h2 id={`${service.slug}-heading`} class="type-heading">
+                    {service.title}
+                  </h2>
+                  <p class="max-w-[32ch] text-pretty text-muted-foreground">
+                    {service.summary}
+                  </p>
+                </div>
+                <div class="grid gap-8 sm:grid-cols-2">
+                  <div class="flex flex-col gap-3">
+                    <h3 class="type-label text-muted-foreground">What it covers</h3>
+                    <ul class="flex flex-col gap-1.5">
+                      {service.includes.map((line) => <li class={dashed}>{line}</li>)}
+                    </ul>
+                  </div>
+                  <div class="flex flex-col gap-3">
+                    <h3 class="type-label text-muted-foreground">What you get</h3>
+                    <ul class="flex flex-col gap-1.5">
+                      {service.deliverables.map((line) => <li class={dashed}>{line}</li>)}
+                    </ul>
+                  </div>
+                  <div class="flex flex-col gap-3 sm:col-span-2">
+                    <h3 class="type-label text-muted-foreground">A good fit when</h3>
+                    <ul class="divide-y border-y">
+                      {
+                        service.fit.map((line) => (
+                          <li class="py-3 text-muted-foreground">{line}</li>
+                        ))
+                      }
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              {/* How it's hired, as a row of facts under the sheet */}
+              <dl class="grid gap-px border-t bg-border sm:grid-cols-3">
+                {
+                  [
+                    { label: "Engagement", value: service.engagement },
+                    { label: "Duration", value: service.duration },
+                    { label: "Starts with", value: service.startsWith },
+                  ].map((fact) => (
+                    <div class="flex flex-col gap-1 bg-background px-inset py-4">
+                      <dt class="type-label text-muted-foreground">{fact.label}</dt>
+                      <dd class="text-sm">{fact.value}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </section>
+          ))
+        }
+
+        {/* The way to ask, for whoever read this far */}
+        <section class="relative border-t" aria-labelledby="ask-heading">
+          <CornerMarks />
+          <SectionBar section="services" part="Ask" />
+          <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
+            <div class="flex flex-col gap-3">
+              <h2 id="ask-heading" class="type-heading">Not sure which one fits?</h2>
+              <p class="max-w-[50ch] text-pretty text-muted-foreground">
+                Say what the problem is and I'll say which of these it is, or
+                that it's none of them.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <ButtonLink href={`mailto:${email}`}>
+                <MailIcon slot="icon" />
+                {email}
+              </ButtonLink>
+              <ButtonLink href="/#process" variant="secondary">
+                See how I work
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</Base>

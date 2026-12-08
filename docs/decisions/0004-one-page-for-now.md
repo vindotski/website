@@ -11,12 +11,12 @@ The site was a full portfolio behind a gate that showed visitors only a teaser p
 
 ## Decision
 
-- **The site is one page:** an introduction at `/` with ways to get in touch, the same in every environment. Each section of it also has an address of its own (`/projects`, `/services` and so on), which holds a stub pointing back at the section until that page is written. The Projects page is the first: a list of placeholder projects, each opening a case study that holds placeholders too. Every other path gets the 404 page.
+- **The site is one page:** an introduction at `/` with ways to get in touch, the same in every environment. Each section of it also has an address of its own (`/projects`, `/services` and so on), which holds a stub pointing back at the section until that page is written. The Projects page is the first: a list of placeholder projects, each opening a case study that holds placeholders too. The Services page follows, with a sheet for each placeholder service. Every other path gets the 404 page.
 - **A nav bar stays at the top.** Its links go to the sections' own pages; the two buttons on the first screen jump down the home page instead. On phones the links are in a drawer, which works without JavaScript.
 - **The page can grow before the site does.** Below the introduction it carries projects, services, an about section with a work history and credentials, and posts, as placeholders until they're written, the steps of the process, and a contact section that opens an email, with no form. The posts aren't links while there are no pages to open.
 - **No gate,** since there's nothing behind the page.
 - **No content reading, analytics or search** until each comes back with its own record.
-- **The page is indexable, and only on the live site.** The build that goes live sets `SITE_ENV=production`. Every other build marks its pages `noindex` and its `robots.txt` disallows everything. The 404 page, the Projects page, the case studies and the stub pages are never indexable, and the sitemap lists `/` alone.
+- **The page is indexable, and only on the live site.** The build that goes live sets `SITE_ENV=production`. Every other build marks its pages `noindex` and its `robots.txt` disallows everything. The 404 page, the Projects page, the case studies, the Services page and the stub pages are never indexable, and the sitemap lists `/` alone.
 - **No site-wide canonical or `og:url`,** which every later page would inherit.
 
 ## Alternatives
