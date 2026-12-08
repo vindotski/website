@@ -5,6 +5,7 @@ import ButtonLink from "@/components/button-link.astro";
 import CornerMarks from "@/components/corner-marks.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import SectionBar from "@/components/section-bar.astro";
+import { email } from "@/config/site";
 import { version } from "@/config/version";
 
 // The end of the page: the heading asks, the line under it offers, and the
@@ -15,7 +16,6 @@ import { version } from "@/config/version";
 //
 // The portrait is here, not on the first screen: the page opens on the
 // words and closes on the person to write to.
-const email = "ivan@vin.ski";
 // The year the site was last built
 const year = new Date().getFullYear();
 

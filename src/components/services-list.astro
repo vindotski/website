@@ -1,23 +1,10 @@
 ---
 import Section from "@/components/section.astro";
+import { servicePath, services } from "@/config/services";
 
 // What can be hired: a few services side by side, each with what it
-// includes. Placeholders until the real ones are written.
-interface Service {
-  title: string;
-  summary: string;
-  includes: string[];
-}
-
-const summary = "One sentence on what this is and who it's for.";
-const includes = ["Something it includes", "Another thing", "A third thing"];
-
-const services: Service[] = [
-  { title: "Service one", summary, includes },
-  { title: "Service two", summary, includes },
-  { title: "Service three", summary, includes },
-  { title: "Service four", summary, includes },
-];
+// includes. The whole cell opens the service's own page, which says
+// more. Placeholders until the real ones are written.
 ---
 
 <Section id="services" heading="What I do" measure={`${services.length} services`}>
@@ -27,12 +14,17 @@ const services: Service[] = [
   <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
     {
       services.map((service, index) => (
-        <li class="flex flex-col gap-4 bg-background px-inset py-8 md:py-10">
+        <li class="relative flex flex-col gap-4 bg-background px-inset py-8 hover:bg-card md:py-10">
           <p class="type-label text-muted-foreground">
             {String(index + 1).padStart(2, "0")}
           </p>
           <div class="flex flex-col gap-1">
-            <h3 class="type-title">{service.title}</h3>
+            <h3 class="type-title">
+              {/* The link's ::after covers the cell, so all of it is the link */}
+              <a href={servicePath(service)} class="after:absolute after:inset-0">
+                {service.title}
+              </a>
+            </h3>
             <p class="text-muted-foreground">{service.summary}</p>
           </div>
           {/* A dash before each line, drawn so it isn't read out */}

@@ -41,7 +41,10 @@ src/
     projects/
       index.astro     The Projects page: every project in a list
       [project].astro A project's case study: /projects/<slug>
-    [section].astro   A stub page for each other section: /services, ...
+    services/
+      index.astro     The Services page: a row for each service
+      [service].astro A service's own page: /services/<slug>
+    [section].astro   A stub page for each other section: /about, ...
     404.astro         Every other path
     robots.txt.ts sitemap.xml.ts
   layouts/
@@ -80,7 +83,11 @@ The root holds more than the site, so three tools are told where the site is: `t
 
 Each section also has a page of its own, at `/projects`, `/services` and so on. [`projects/index.astro`](../src/pages/projects/index.astro) is the first one written: a list of all ten placeholder projects, one row each with a hatched panel where its image goes, read from [`projects.ts`](../src/config/projects.ts), which the home page takes its four from too. A row, there and on the home page, opens the project's case study.
 
-Every project has a case study at `/projects/<slug>`, built from [`projects/[project].astro`](../src/pages/projects/[project].astro). It's one template for an electrical job, software for a client and something engineered at home alike, so its parts are named for what they hold: a title sheet with the main image and a block of facts (kind, role, who it was for, year, duration, status), the brief and its constraints, closed by four photos of the finished thing, the drawings as numbered figures, the five steps of the process, a bill of materials (parts, tools or the stack), measurements as large readings with units, and the outcome with its lessons. Links to the previous and next project and back to the list close it. All ten hold the same placeholder text for now, from `placeholderStudy` in `projects.ts`. The rest are built from [`[section].astro`](../src/pages/[section].astro) and the list in [`sections.ts`](../src/config/sections.ts), which skips the sections that have a file of their own. Each of those is a stub: the section's name, a line saying it's being written and a button back to that section of the home page. Every other path gets [`404.astro`](../src/pages/404.astro).
+Every project has a case study at `/projects/<slug>`, built from [`projects/[project].astro`](../src/pages/projects/[project].astro). It's one template for an electrical job, software for a client and something engineered at home alike, so its parts are named for what they hold: a title sheet with the main image and a block of facts (kind, role, who it was for, year, duration, status), the brief and its constraints, closed by four photos of the finished thing, the drawings as numbered figures, the five steps of the process, a bill of materials (parts, tools or the stack), measurements as large readings with units, and the outcome with its lessons. Links to the previous and next project and back to the list close it. All ten hold the same placeholder text for now, from `placeholderStudy` in `projects.ts`.
+
+[`services/index.astro`](../src/pages/services/index.astro) is the Services page: a row for each of the four placeholder services, with what it covers and how it's engaged, and a closing part with the email button. Each row opens the service's own page at `/services/<slug>`, built from [`services/[service].astro`](../src/pages/services/[service].astro): a title sheet with the facts of the engagement, the problem it's for with when it fits and when it doesn't, what it covers and what's outside it, what's handed over, the five steps of the process, what the client has to bring, the projects where it's been done (linking to their case studies), the email button, and links to the previous and next service. Both read [`services.ts`](../src/config/services.ts), as the home page's services do, and a service's whole cell on the home page opens its page.
+
+The rest are built from [`[section].astro`](../src/pages/[section].astro) and the list in [`sections.ts`](../src/config/sections.ts), which skips the sections that have a file of their own. Each of those is a stub: the section's name, a line saying it's being written and a button back to that section of the home page. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 The bar's links go to those pages, not down the home page, and the link to the page being read is marked (`aria-current`). The name goes home, or to the top when already there. The build's check fails if a link points at a page that isn't built or an id its page doesn't have. Below `md` the links move into a drawer that needs no JavaScript: it's open while the address ends in `#menu` (CSS `:target`). The Menu and close links point at hidden markers, so the page doesn't scroll, and a page link leaves for a page whose drawer is closed. Escape doesn't close it.
 
@@ -104,7 +111,7 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 ## Search engines
 
 - **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when the build runs with `SITE_ENV=production`, which only the build that goes live should set. It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Every other build says `noindex` and `Disallow: /`.
-- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, the Projects page, the case studies and the other sections' stub pages never are.
+- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, the Projects page, the case studies, the Services page, the service pages and the other sections' stub pages never are.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
 
 ## Linting
