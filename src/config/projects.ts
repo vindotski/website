@@ -53,16 +53,6 @@ export interface Project {
   study: CaseStudy;
 }
 
-/** The steps every case study walks through, the same as the Process
- * section's. */
-export const processSteps = [
-  "Discover",
-  "Define",
-  "Build",
-  "Measure",
-  "Learn",
-] as const;
-
 const placeholderStudy: CaseStudy = {
   role: "Role",
   duration: "Duration",

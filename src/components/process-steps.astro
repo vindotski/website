@@ -1,69 +1,10 @@
 ---
+import ProcessRing from "@/components/process-ring.astro";
 import Section from "@/components/section.astro";
+import { steps } from "@/config/process";
 
-// How the work goes, as five steps on a loop: the last one starts the
-// first again, which the ring shows and a row of steps wouldn't. The step names are fixed; the
-// descriptions are kept general, so they hold for a digital product and a
-// physical one alike.
-interface Step {
-  name: string;
-  description: string;
-}
-
-const steps: Step[] = [
-  {
-    name: "Discover",
-    description:
-      "Find a problem worth solving, by listening, watching and using the thing myself.",
-  },
-  {
-    name: "Define",
-    description:
-      "Pick one problem, say what should change, and decide how to tell if it did.",
-  },
-  {
-    name: "Build",
-    description: "Make the smallest version that can test the idea.",
-  },
-  {
-    name: "Measure",
-    description:
-      "Look at what happened, in the numbers and in what people say.",
-  },
-  {
-    name: "Learn",
-    description:
-      "Keep it, change it or drop it. What's learned starts the next round.",
-  },
-];
-
-// The ring: a circle in a 300×210 drawing, with the steps spaced evenly
-// from the top, clockwise. Angles are in degrees, 0 pointing right
-const centre = { x: 100, y: 100 };
-const radius = 80;
-const round = (value: number) => Math.round(value * 10) / 10;
-const at = (degrees: number, distance: number) => {
-  const radians = (degrees * Math.PI) / 180;
-  return {
-    x: round(centre.x + distance * Math.cos(radians)),
-    y: round(centre.y + distance * Math.sin(radians)),
-    cos: Math.cos(radians),
-  };
-};
-const slice = 360 / steps.length;
-const marks = steps.map((step, index) => {
-  const degrees = -90 + index * slice;
-  const label = at(degrees, radius + 18);
-  return {
-    name: step.name,
-    mark: at(degrees, radius),
-    label,
-    // Labels at the sides start or end at their point; top ones centre on it
-    anchor: Math.abs(label.cos) < 0.2 ? "middle" : label.cos > 0 ? "start" : "end",
-    // An arrowhead halfway to the next step, pointing along the ring
-    arrow: { ...at(degrees + slice / 2, radius), turn: round(degrees + slice / 2 + 90) },
-  };
-});
+// How the work goes, in short: the ring beside the five steps, each with
+// a line. The Process page says more.
 ---
 
 <Section id="process" heading="How I work" measure={`${steps.length} steps`}>
@@ -72,55 +13,7 @@ const marks = steps.map((step, index) => {
   <div class="grid divide-y border-t lg:grid-cols-[minmax(0,26rem)_1fr] lg:divide-x lg:divide-y-0">
     {/* Decoration: the list beside it says the same in words */}
     <div class="flex items-center px-inset py-8">
-    <svg
-      viewBox="-50 -10 300 210"
-      class="mx-auto w-full max-w-sm font-mono text-[11px] font-medium tracking-wider uppercase"
-      aria-hidden="true"
-    >
-      <circle
-        cx={centre.x}
-        cy={centre.y}
-        r={radius}
-        class="fill-none stroke-muted-foreground/60"
-        stroke-dasharray="2 5"
-      ></circle>
-      {
-        marks.map(({ name, mark, label, anchor, arrow }) => (
-          <>
-            <path
-              d="M-4 -4 4 0 -4 4Z"
-              transform={`translate(${arrow.x} ${arrow.y}) rotate(${arrow.turn})`}
-              class="fill-muted-foreground"
-            />
-            <rect
-              x={mark.x - 4}
-              y={mark.y - 4}
-              width="8"
-              height="8"
-              class="fill-foreground"
-            />
-            <text
-              x={label.x}
-              y={label.y}
-              text-anchor={anchor}
-              dominant-baseline="middle"
-              class="fill-foreground"
-            >
-              {name}
-            </text>
-          </>
-        ))
-      }
-      <text
-        x={centre.x}
-        y={centre.y}
-        text-anchor="middle"
-        dominant-baseline="middle"
-        class="fill-muted-foreground"
-      >
-        Repeat
-      </text>
-    </svg>
+      <ProcessRing class="mx-auto w-full max-w-sm" />
     </div>
     <ol class="divide-y">
       {
