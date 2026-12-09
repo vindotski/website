@@ -17,7 +17,15 @@ import {
   projects,
   type Project,
 } from "@/config/projects";
-import { postItem, postsFor, serviceItem, servicesFor } from "@/config/links";
+import {
+  jobItem,
+  jobOf,
+  jobPath,
+  postItem,
+  postsFor,
+  serviceItem,
+  servicesFor,
+} from "@/config/links";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
@@ -39,21 +47,26 @@ const { project, index } = Astro.props;
 const { study } = project;
 
 
-// The facts under the title, as a drawing's title block
+// The job it was done in, where there was one
+const job = jobOf(project);
+
+// The facts under the title, as a drawing's title block. The role leads
+// to the job's row in the work history
 const facts = [
   { label: "Category", value: categoryName(project.category) },
-  { label: "Role", value: study.role },
+  { label: "Role", value: study.role, href: job && jobPath(job) },
   { label: "For", value: study.client },
   { label: "Year", value: project.year },
   { label: "Duration", value: study.duration },
   { label: "Status", value: study.status },
 ];
 
-// Where the page points on to: the services this was done under and the
-// posts written about it
+// Where the page points on to: the services this was done under, the
+// posts written about it and the job it was done in
 const related = [
   { label: "Services", items: servicesFor(project).map(serviceItem) },
   { label: "Posts", items: postsFor(project).map(postItem) },
+  { label: "Work history", items: job ? [jobItem(job)] : [] },
 ];
 
 // The projects either side of this one in the list, wrapping at the ends

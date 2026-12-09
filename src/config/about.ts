@@ -7,6 +7,9 @@
 /** A job. The home page shows its summary; the About page adds what was
  * done there. */
 export interface Job {
+  // What a project names it by, and its anchor on the About page
+  // (/about#<id>)
+  id: string;
   years: string;
   role: string;
   company: string;
@@ -72,11 +75,11 @@ const highlights = [
 ];
 
 export const jobs: Job[] = [
-  { years: "2024 – Present", role: "Role one", company: "Company, City", summary, highlights },
-  { years: "2021 – 2024", role: "Role two", company: "Company, City", summary, highlights },
-  { years: "2018 – 2021", role: "Role three", company: "Company, City", summary, highlights },
-  { years: "2015 – 2018", role: "Role four", company: "Company, City", summary, highlights },
-  { years: "2011 – 2015", role: "Role five", company: "Company, City", summary, highlights },
+  { years: "2024 – Present", id: "role-one", role: "Role one", company: "Company, City", summary, highlights },
+  { years: "2021 – 2024", id: "role-two", role: "Role two", company: "Company, City", summary, highlights },
+  { years: "2018 – 2021", id: "role-three", role: "Role three", company: "Company, City", summary, highlights },
+  { years: "2015 – 2018", id: "role-four", role: "Role four", company: "Company, City", summary, highlights },
+  { years: "2011 – 2015", id: "role-five", role: "Role five", company: "Company, City", summary, highlights },
 ];
 
 export const credentials: Credential[] = [

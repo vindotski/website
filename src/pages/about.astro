@@ -10,6 +10,8 @@ import Sheet from "@/components/sheet.astro";
 import SocialIcon from "@/components/social-icon.astro";
 import { bio, credentials, facts, jobs, threads } from "@/config/about";
 import { categories, tagsIn } from "@/config/categories";
+import { projectsAt } from "@/config/links";
+import { projectPath } from "@/config/projects";
 import { cvPath, email } from "@/config/site";
 
 // The About page: who, in a few paragraphs beside the portrait; the three
@@ -87,11 +89,13 @@ import { cvPath, email } from "@/config/site";
     measure={`${jobs.length} roles`}
     heading="Work history"
   >
-    {/* The home page's rows, with what was done there added */}
+    {/* The home page's rows, with what was done there added, and the
+        projects done in each job. A row has its job's id, so a project
+        can link to it */}
     <ol class="divide-y border-t">
       {
         jobs.map((job) => (
-          <li class="grid gap-3 px-inset py-8 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
+          <li id={job.id} class="grid scroll-mt-12 gap-3 px-inset py-8 target:bg-card md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
             <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
             <div>
               <h3 class="type-title">{job.role}</h3>
@@ -102,6 +106,19 @@ import { cvPath, email } from "@/config/site";
               <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
                 {job.highlights.map((line) => <li class="list-dash">{line}</li>)}
               </ul>
+              {projectsAt(job).length > 0 && (
+                <p class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+                  <span class="type-label pt-0.5 text-muted-foreground">Projects</span>
+                  {projectsAt(job).map((project) => (
+                    <a
+                      href={projectPath(project)}
+                      class="underline underline-offset-4 hover:text-muted-foreground"
+                    >
+                      {project.title}
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
           </li>
         ))

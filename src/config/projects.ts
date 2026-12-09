@@ -48,6 +48,9 @@ export interface Project {
   // (src/config/categories.ts)
   category: CategoryId;
   tags: Tag[];
+  // The id of the job it was done in (src/config/about.ts), if it was done
+  // in one. Read through src/config/links.ts, which also reads it backwards
+  job?: string;
   year: string;
   summary: string;
   study: CaseStudy;
@@ -98,27 +101,28 @@ const placeholderStudy: CaseStudy = {
   ],
 };
 
-const stub = (number: string, category: CategoryId): Project => ({
+const stub = (number: string, category: CategoryId, job?: string): Project => ({
   slug: `project-${number}`,
   title: `Project ${number}`,
   category,
   tags: tagsIn(category).slice(0, 3),
+  job,
   year: "Year",
   summary: "A line about what it is and why it mattered.",
   study: placeholderStudy,
 });
 
 export const projects: Project[] = [
-  stub("one", "fullstack"),
-  stub("two", "electrical"),
+  stub("one", "fullstack", "role-one"),
+  stub("two", "electrical", "role-five"),
   stub("three", "workshop"),
-  stub("four", "frontend"),
-  stub("five", "electrical"),
-  stub("six", "fullstack"),
+  stub("four", "frontend", "role-one"),
+  stub("five", "electrical", "role-five"),
+  stub("six", "fullstack", "role-two"),
   stub("seven", "workshop"),
-  stub("eight", "frontend"),
-  stub("nine", "electrical"),
-  stub("ten", "product"),
+  stub("eight", "frontend", "role-two"),
+  stub("nine", "electrical", "role-five"),
+  stub("ten", "product", "role-three"),
 ];
 
 /** How many the home page shows, from the top of the list. */

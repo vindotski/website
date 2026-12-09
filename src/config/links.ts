@@ -1,3 +1,4 @@
+import { jobs, type Job } from "@/config/about";
 import { categoryName } from "@/config/categories";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { projectPath, projects, type Project } from "@/config/projects";
@@ -73,6 +74,28 @@ export const writtenAbout = (): Project[] => [
   ...new Set(posts.flatMap((post) => projectsOf(post))),
 ];
 
+const jobByProject = new Map(
+  projects.map((project) => {
+    const job = jobs.find((candidate) => candidate.id === project.job);
+    if (project.job && !job) {
+      throw new Error(
+        `Project "${project.slug}" (job) points at "${project.job}", which doesn't exist.`,
+      );
+    }
+    return [project.slug, job];
+  }),
+);
+
+/** The job a project was done in, if it was done in one. */
+export const jobOf = (project: Project): Job | undefined => jobByProject.get(project.slug);
+
+/** The projects done in a job, in the order they're shown. */
+export const projectsAt = (job: Job): Project[] =>
+  projects.filter((project) => jobOf(project) === job);
+
+/** Where a job is: its row in the About page's work history. */
+export const jobPath = (job: Job) => `/about#${job.id}`;
+
 // What the Related sheet (related.astro) draws: one cell of it
 export interface RelatedItem {
   // The small line above the title: a category, a date
@@ -101,4 +124,11 @@ export const postItem = (post: Post): RelatedItem => ({
   title: post.title,
   summary: post.summary,
   href: postPath(post),
+});
+
+export const jobItem = (job: Job): RelatedItem => ({
+  kind: job.years,
+  title: job.role,
+  summary: job.company,
+  href: jobPath(job),
 });
