@@ -26,6 +26,9 @@ type Props = {
   // An accessible name where there's no heading (a nav)
   label?: string;
   heading?: string;
+  // A link beside the heading, to where there's more of this: the
+  // section's own page
+  more?: { label: string; href: string };
   note?: string;
   split?: boolean;
   // The first sheet on a page has the nav bar's line above it already
@@ -42,6 +45,7 @@ const {
   labelled = false,
   label,
   heading,
+  more,
   note,
   split = false,
   first = false,
@@ -79,9 +83,16 @@ const headingId = id ? `${id}-heading` : undefined;
     ) : (
       <>
         {heading && (
-          <h2 id={headingId} class="type-heading px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-            {heading}
-          </h2>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+            <h2 id={headingId} class="type-heading">
+              {heading}
+            </h2>
+            {more && (
+              <a href={more.href} class="type-label text-muted-foreground hover:text-foreground">
+                {more.label} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
         )}
         <slot />
       </>

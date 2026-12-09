@@ -4,32 +4,24 @@ import portrait from "@/assets/portrait-teaser.png";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import Sheet from "@/components/sheet.astro";
-import { email } from "@/config/site";
+import { cvPath, email } from "@/config/site";
 
 // The end of the page: the heading asks, the line under it offers, and the
-// button opens an email. No form: nothing to send to and nothing to store.
+// buttons answer: one opens an email, the other is the CV to take away.
+// No form: nothing to send to and nothing to store.
 //
-// It's the home page's last section: a screen of its own, above the
-// site's footer.
+// It's the home page's last section, above the site's footer, and only
+// as tall as what it holds.
 //
 // The portrait is here, not on the first screen: the page opens on the
 // words and closes on the person to write to.
 ---
 
-{/* As tall as the first screen: the screen less the bar. The ask sits in
-    the middle of it */}
-<Sheet
-  id="contact"
-  section="contact"
-  labelled
-  class="flex min-h-[calc(100svh-3rem)] flex-col"
->
-  {/* Text beside the portrait from tablet width, or on a phone held
-      sideways. On phones the portrait sits on top of the text */}
-  <div
-    class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-10 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 lg:grid-cols-[1fr_380px] lg:gap-12"
-  >
-    <div class="flex flex-col items-start gap-8 self-stretch split:self-auto">
+<Sheet id="contact" section="contact" labelled>
+  {/* Text beside the portrait from tablet width. On phones the portrait
+      sits under the text, smaller */}
+  <div class="grid md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_300px]">
+    <div class="flex flex-col items-start justify-center gap-8 px-inset py-12 md:py-16">
       <div class="flex flex-col items-start gap-4">
         {/* A size down on tablets, where the portrait leaves the text a
             narrow column and the full size breaks into four lines */}
@@ -43,25 +35,25 @@ import { email } from "@/config/site";
           I'll help you find the smallest thing that proves it.
         </p>
       </div>
-      {/* The same button as on the first screen. Its text is the address,
-          so it can be read and copied where a mail app isn't set up */}
-      <ButtonLink href={`mailto:${email}`}>
-        <MailIcon slot="icon" />
-        {email}
-      </ButtonLink>
+      {/* The email button's text is the address, so it can be read and
+          copied where a mail app isn't set up */}
+      <div class="flex flex-wrap gap-3">
+        <ButtonLink href={`mailto:${email}`}>
+          <MailIcon slot="icon" />
+          {email}
+        </ButtonLink>
+        <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
+      </div>
     </div>
-    {/* Phones: on top of the text, taking the height the text and the
-        title block leave, as a size container for the photo. From
-        `split` the wrapper steps aside */}
-    <div class="order-first -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
-      {/* At the end of the page, so it loads when it's near. The file is
-          500px wide, so that's the largest size offered */}
+    {/* Standing on the section's bottom line. At the end of the page, so
+        it loads when it's near */}
+    <div class="flex items-end justify-center md:border-l">
       <Image
         src={portrait}
         alt="Ivan Vinski"
-        widths={[280, 380, 500]}
-        sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
-        class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
+        widths={[240, 300, 500]}
+        sizes="(min-width: 1024px) 300px, (min-width: 768px) 240px, 192px"
+        class="portrait-mask aspect-[4/5] w-full max-w-48 object-cover md:max-w-none"
       />
     </div>
   </div>

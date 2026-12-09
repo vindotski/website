@@ -1,8 +1,12 @@
 ---
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
+import ButtonLink from "@/components/button-link.astro";
+import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import { projectPath, projects } from "@/config/projects";
+import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
 // The Projects page: every project as one row of a list, with its image, in the page's frame.
@@ -42,4 +46,17 @@ import { twoDigits } from "@/lib/format";
       ))
     }
   </ol>
+
+  {/* For whoever read the list and sees their own problem in it */}
+  <Ask
+    section="projects"
+    heading="Have a problem like one of these?"
+    text="Say what it is in a few lines, or see what can be hired."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+    <ButtonLink href="/services" variant="secondary">See the services</ButtonLink>
+  </Ask>
 </Page>

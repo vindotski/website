@@ -9,11 +9,13 @@ type Props = {
   heading: string;
   // What the section holds, shown in its bar: "4 projects"
   measure: string;
+  // The link beside the heading, to the section's own page
+  more?: { label: string; href: string };
 };
 
-const { id, heading, measure } = Astro.props;
+const { id, heading, measure, more } = Astro.props;
 ---
 
-<Sheet id={id} section={id} measure={measure} heading={heading}>
+<Sheet id={id} section={id} measure={measure} heading={heading} more={more}>
   <slot />
 </Sheet>

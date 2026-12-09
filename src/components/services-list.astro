@@ -8,7 +8,12 @@ import { twoDigits } from "@/lib/format";
 // more. Placeholders until the real ones are written.
 ---
 
-<Section id="services" heading="What I do" measure={`${services.length} services`}>
+<Section
+  id="services"
+  heading="What I do"
+  measure={`${services.length} services`}
+  more={{ label: "All services", href: "/services" }}
+>
   {/* Two by two from small tablets up, stacked on phones. The lines
       between the cells are the gaps: the list's colour shows through, and
       each cell paints over it */}

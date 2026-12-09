@@ -22,14 +22,6 @@
   }
 }
 
-/* The teaser splits into text and portrait from tablets, or earlier on a
-   phone held sideways. Block form: the one-line form splits its argument on
-   commas */
-@custom-variant split {
-  @media (min-width: 768px), (orientation: landscape) and (min-width: 560px) {
-    @slot;
-  }
-}
 /* A phone held sideways: short, so the teaser shrinks to fit */
 @custom-variant short-landscape (@media (orientation: landscape) and (min-width: 560px) and (max-width: 767px));
 

@@ -9,7 +9,7 @@ import MailIcon from "@/components/mail-icon.astro";
 import Sheet from "@/components/sheet.astro";
 import SocialIcon from "@/components/social-icon.astro";
 import { bio, credentials, facts, jobs, threads, toolbox } from "@/config/about";
-import { email } from "@/config/site";
+import { cvPath, email } from "@/config/site";
 
 // The About page: who, in a few paragraphs beside the portrait; the three
 // threads of the headline (trade, work, mindset); the work history in
@@ -28,6 +28,16 @@ import { email } from "@/config/site";
         <h1 class="type-display">About</h1>
         <div class="flex max-w-lead flex-col gap-4 type-lead text-muted-foreground">
           {bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        {/* For whoever came for the CV or to write: here, before the
+            long version. The CV leads, as this is the page a recruiter
+            lands on */}
+        <div class="flex flex-wrap gap-3 pt-2">
+          <ButtonLink href={cvPath}>Download CV (PDF)</ButtonLink>
+          <ButtonLink href={`mailto:${email}`} variant="secondary">
+            <MailIcon slot="icon" />
+            {email}
+          </ButtonLink>
         </div>
       </div>
       {/* The same portrait as the home page's footer. Under the text on
@@ -146,12 +156,13 @@ import { email } from "@/config/site";
   <Ask
     section="about"
     heading="Want the long version?"
-    text="Write to me, or find the full history on LinkedIn."
+    text="Write to me, take the CV, or find the full history on LinkedIn."
   >
     <ButtonLink href={`mailto:${email}`}>
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
+    <ButtonLink href={cvPath} variant="secondary">CV (PDF)</ButtonLink>
     <ButtonLink
       href="https://www.linkedin.com/in/vindotski"
       variant="secondary"
