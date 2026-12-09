@@ -10,7 +10,14 @@ import Related from "@/components/related.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { categoryName } from "@/config/categories";
-import { projectItem, projectsOf, serviceItem, servicesOf } from "@/config/links";
+import {
+  projectItem,
+  projectsOf,
+  serviceItem,
+  servicesOf,
+  stepItem,
+  stepOf,
+} from "@/config/links";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -32,6 +39,9 @@ type Props = { post: Post; index: number };
 
 const { post, index } = Astro.props;
 
+
+// The process step it's about, where it's about one
+const step = stepOf(post);
 
 const facts = [
   { label: "Published", value: shownDate(post) },
@@ -168,13 +178,15 @@ const answer = measure(before, after);`;
     </div>
   </Sheet>
 
-  {/* What the post is about: its projects, and the services behind them */}
+  {/* What the post is about: its projects, the services behind them and
+      the step of the process */}
   <Related
     section="blog"
     heading="What this is about"
     groups={[
       { label: "Projects", items: projectsOf(post).map(projectItem), images: true },
       { label: "Services", items: servicesOf(post).map(serviceItem) },
+      { label: "Process", items: step ? [stepItem(step)] : [] },
     ]}
   />
 

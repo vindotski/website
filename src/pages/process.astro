@@ -5,7 +5,10 @@ import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import ProcessRing from "@/components/process-ring.astro";
 import Sheet from "@/components/sheet.astro";
-import { principles, steps } from "@/config/process";
+import { postsOn } from "@/config/links";
+import { postPath } from "@/config/posts";
+import { principles, stepAnchor, steps } from "@/config/process";
+import { projectPath, projects } from "@/config/projects";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
@@ -13,7 +16,13 @@ import { twoDigits } from "@/lib/format";
 // at the top, then a sheet for each step (the question it answers, what
 // gets done, what comes out of it), the principles the work is held to,
 // and a way to ask. Placeholders, apart from the steps' names and lines.
-const anchor = (name: string) => name.toLowerCase();
+const anchor = stepAnchor;
+
+// Every case study walks through all five steps, so any of them shows a
+// step in use. The first three stand for the rest
+const studies = projects.slice(0, 3);
+
+const link = "underline underline-offset-4 hover:text-muted-foreground";
 
 ---
 
@@ -86,6 +95,36 @@ const anchor = (name: string) => name.toLowerCase();
                 {step.outputs.map((line) => <li class="list-dash">{line}</li>)}
               </ul>
             </div>
+          </div>
+          {/* The step in use: its row in a few case studies, and the posts
+              written about it */}
+          <div class="grid gap-8 border-t pt-8 sm:grid-cols-2">
+            <div class="flex flex-col gap-3">
+              <h3 class="type-label text-muted-foreground">See it in a case study</h3>
+              <ul class="flex flex-col gap-1.5">
+                {studies.map((project) => (
+                  <li>
+                    <a href={`${projectPath(project)}#step-${anchor(step.name)}`} class={link}>
+                      {project.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {postsOn(step).length > 0 && (
+              <div class="flex flex-col gap-3">
+                <h3 class="type-label text-muted-foreground">Written about it</h3>
+                <ul class="flex flex-col gap-1.5">
+                  {postsOn(step).map((post) => (
+                    <li>
+                      <a href={postPath(post)} class={link}>
+                        {post.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </Sheet>

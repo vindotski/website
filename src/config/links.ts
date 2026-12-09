@@ -1,6 +1,7 @@
 import { jobs, type Job } from "@/config/about";
 import { categoryName } from "@/config/categories";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
+import { stepPath, steps, type Step } from "@/config/process";
 import { projectPath, projects, type Project } from "@/config/projects";
 import { servicePath, services, type Service } from "@/config/services";
 
@@ -96,6 +97,24 @@ export const projectsAt = (job: Job): Project[] =>
 /** Where a job is: its row in the About page's work history. */
 export const jobPath = (job: Job) => `/about#${job.id}`;
 
+const stepByPost = new Map(
+  posts.map((post) => {
+    const step = steps.find((candidate) => candidate.name === post.step);
+    if (post.step && !step) {
+      throw new Error(
+        `Post "${post.slug}" (step) points at "${post.step}", which doesn't exist.`,
+      );
+    }
+    return [post.slug, step];
+  }),
+);
+
+/** The process step a post is about, if it's about one. */
+export const stepOf = (post: Post): Step | undefined => stepByPost.get(post.slug);
+
+/** The posts about a process step, newest first. */
+export const postsOn = (step: Step): Post[] => posts.filter((post) => stepOf(post) === step);
+
 // What the Related sheet (related.astro) draws: one cell of it
 export interface RelatedItem {
   // The small line above the title: a category, a date
@@ -131,4 +150,11 @@ export const jobItem = (job: Job): RelatedItem => ({
   title: job.role,
   summary: job.company,
   href: jobPath(job),
+});
+
+export const stepItem = (step: Step): RelatedItem => ({
+  kind: `Step ${steps.indexOf(step) + 1} of ${steps.length}`,
+  title: step.name,
+  summary: step.description,
+  href: stepPath(step.name),
 });
