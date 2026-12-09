@@ -104,8 +104,8 @@ export const services: Service[] = [
     related: ["project-one", "project-six", "project-four"],
   }),
   service({
-    slug: "product",
-    title: "Product",
+    slug: "products",
+    title: "Products",
     summary: "From an idea or a problem to a first version people can try.",
     category: "product",
     includes: [
