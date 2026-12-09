@@ -14,10 +14,10 @@ Following the system needs only CSS. Letting a visitor pick, and remembering the
 ## Decision
 
 - **The theme follows the visitor's system** unless they pick one. Every colour is one `light-dark()` value in `global.css`, which follows `color-scheme`.
-- **A switch in the nav bar** steps through Auto, Light and Dark. On phones, where the bar has no room for it, Theme opens a drawer that lists the three. A pick is kept in the browser (`localStorage`) and put on `<html>` as `data-theme`, which sets `color-scheme`.
+- **A chooser in the nav bar** shows the theme in use and opens a dropdown with Auto, Light and Dark. It's a `<details>`, so it opens without the script, which closes it after a pick, a click outside or Escape. On phones, where the bar has no room for it, Theme opens a drawer that lists the same three. A pick is kept in the browser (`localStorage`) and put on `<html>` as `data-theme`, which sets `color-scheme`.
 - **One script, and only that one.** It's in `src/config/theme-script.ts` as a string, and written into each page's `<head>` as it is. It applies a pick before the page is drawn, so the other theme never flashes first.
 - **The build's check allows exactly that script:** inline, with no attributes, and matching the string character for character. Any other `<script>` still fails the build.
-- **The switch and the Theme link are hidden in the HTML** and shown by the script. Without JavaScript there's no dead button, and the page keeps following the system.
+- **The chooser and the Theme link are hidden in the HTML** and shown by the script. Without JavaScript there's no dead button, and the page keeps following the system.
 
 ## Alternatives
 

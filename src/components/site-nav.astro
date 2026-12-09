@@ -32,18 +32,18 @@ const themes = [
 <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
   {/* Inside the frame's rails, like everything under it */}
   <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Site">
-    {/* Phones: three columns, Theme on the left, the name in the middle and
-        Menu on the right. Each has its column by name, so the name stays
-        centred while Theme is still hidden. From `md`: a
-        row, the name first, then the links and the switch at the far end */}
-    <div class="grid h-12 grid-cols-[1fr_auto_1fr] items-center px-inset sm:border-x md:flex md:gap-6">
+    {/* Three columns at every size, the middle one centred. Phones: Theme,
+        the name, Menu. From `md`: the name, the links, the theme chooser.
+        Each has its column by name, so the middle stays centred while the
+        parts that need the theme script are still hidden */}
+    <div class="grid h-12 grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-inset sm:border-x">
     <a
       href={isHome ? "#top" : "/"}
-      class="col-start-2 row-start-1 shrink-0 font-semibold tracking-tight"
+      class="col-start-2 row-start-1 shrink-0 font-semibold tracking-tight md:col-start-1 md:justify-self-start"
     >
       Ivan Vinski
     </a>
-    <ul class="ml-auto hidden gap-5 type-label whitespace-nowrap md:flex">
+    <ul class="col-start-2 row-start-1 hidden gap-5 type-label whitespace-nowrap md:flex">
       {
         sections.map((section) => (
           <li>
@@ -58,19 +58,48 @@ const themes = [
         ))
       }
     </ul>
-    {/* The theme. From `md`, a switch that steps through the three themes
-        and shows the one in use. On phones, a link to the settings drawer,
-        which lists them. Both are hidden until the script that works them
-        runs */}
-    <button
-      type="button"
+    {/* The theme chooser, from `md`: the theme in use, and a dropdown with
+        the three to pick from. A <details>, so it opens with no script; the
+        theme script closes it after a pick, a click outside or Escape. On
+        phones the same choices are in the settings drawer, behind the Theme
+        link. Both are hidden until the script that works them runs */}
+    <details
       data-theme-ui
-      data-theme-switch
+      data-theme-menu
       hidden
-      class="-mr-2 cursor-pointer px-2 py-2 type-label text-muted-foreground hover:text-foreground max-md:hidden"
+      class="group relative col-start-3 row-start-1 justify-self-end max-md:hidden"
     >
-      Auto
-    </button>
+      <summary class="-mr-2 flex cursor-pointer list-none items-center gap-2 px-2 py-2 type-label text-muted-foreground hover:text-foreground group-open:text-foreground [&::-webkit-details-marker]:hidden">
+        <span class="sr-only">Theme:</span>
+        <span data-theme-name>Auto</span>
+        {/* A small chevron, drawn from two borders; it turns up when open */}
+        <span
+          class="size-1.5 -translate-y-px rotate-45 border-r border-b border-current group-open:translate-y-px group-open:rotate-225"
+          aria-hidden="true"
+        />
+      </summary>
+      <ul class="absolute top-full right-0 z-30 mt-1 flex w-44 flex-col divide-y border bg-background">
+        {
+          themes.map((theme) => (
+            <li>
+              <button
+                type="button"
+                data-theme-set={theme.value}
+                aria-pressed="false"
+                class="group/choice flex w-full cursor-pointer items-center justify-between gap-4 px-4 py-3 text-left type-label text-muted-foreground hover:bg-card hover:text-foreground aria-pressed:text-foreground"
+              >
+                {theme.name}
+                {/* A mark on the one in use */}
+                <span
+                  class="size-1.5 bg-foreground opacity-0 group-aria-pressed/choice:opacity-100"
+                  aria-hidden="true"
+                />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
     <a
       href="#settings"
       data-theme-ui
