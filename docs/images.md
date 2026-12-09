@@ -1,0 +1,88 @@
+---
+title: Images
+description: How a picture for the site is made, so every one has the same look whether it's generated or photographed.
+---
+
+# Images
+
+How a picture for the site is made. It's a recipe, not a tool: the same brief works as a prompt for an image generator and as instructions for a real photograph. Follow it and every image looks like it belongs to the same set.
+
+The site shows hatched panels where images will go ([`placeholder.astro`](../src/components/placeholder.astro)). This says what replaces them.
+
+## The look in one line
+
+One object, centred, on a plain dark background, lit softly from one side, in black and white.
+
+It's the look of a part photographed for a catalogue or a manual, which suits a site laid out as a set of drawings (decision 11), and it matches the portrait.
+
+## The style clause
+
+Use this word for word, every time. Only the subject changes.
+
+```text
+Studio photograph of a single object, centred, on a seamless matte dark
+grey background. Soft key light from the upper left, gentle falloff, faint
+shadow under the object. Black and white, neutral tone, medium contrast,
+fine detail. Shot straight on at eye level with a 50mm lens, shallow but
+not blurry depth of field. Generous empty space around the object. No
+text, no logos, no people, no hands, no borders, no watermark.
+```
+
+## The prompt
+
+```text
+[subject]. [style clause] Aspect ratio 3:2.
+```
+
+For a real photograph, the same brief: one object on a dark cloth or card, one lamp to the upper left, the camera level with the object, and nothing else in the frame. Convert to black and white afterwards.
+
+## What the subject is
+
+One thing that stands for the item. Not a scene, not a collage, not a metaphor that needs explaining.
+
+| Kind | Subject | Example |
+|---|---|---|
+| Service | One object that stands for what's offered | Websites: a laptop, open, screen dark. Repairs: a desk lamp with its plug beside it |
+| Project | The finished thing itself. For software, the device it runs on showing its main screen | A control box with its lid off |
+| Post | A close detail of what the post is about | The head of a screwdriver in a terminal screw |
+| Process step | The tool of that step | Measure: a multimeter |
+
+A project is the exception to "generated or photographed": its image should be a real photograph or a real screenshot of the real thing. A generated picture of work that was actually done misleads. Screenshots follow the same framing: the device centred on the dark background, not the bare screen edge to edge.
+
+## The shape, and where the subject sits
+
+Make one master per item and let the site crop it. The same image appears wide on the item's own page, 4:3 on cards and square in lists, so the subject has to survive all three.
+
+- **Master:** 3:2, at least 2400 by 1600 pixels.
+- **Safe area:** keep the whole subject inside a centred box 60% of the width and 60% of the height. Everything outside it may be cut off.
+- **Background:** the same dark grey to every edge, so a crop never shows a seam.
+
+| Where it shows | Shape | What's cut from the master |
+|---|---|---|
+| The item's own page, on wide screens | 21:9 | Top and bottom |
+| The item's own page, on phones; service cards | 16:9 | A little top and bottom |
+| Cards and rows | 4:3 | A little off the sides |
+| List thumbnails | 1:1 | The sides |
+
+## Accepting an image
+
+Check each one before it goes in. If any answer is no, make it again.
+
+- Is there exactly one subject, and is it whole?
+- Is the subject inside the safe area?
+- Can you tell what it is at thumbnail size, about 80 pixels across?
+- Is the background plain and the same tone as the other images?
+- Is there no text, logo, face or hand in it?
+- Next to two images already on the site, does it look like the same set?
+
+## Files
+
+- **Format:** the master as PNG or high-quality JPEG. The site makes the smaller sizes and formats itself, as it does for the portrait.
+- **Name:** the item's slug, like `repairs.jpg` or `project-one.jpg`.
+- **Alt text:** say what the object is, in a few words. "A desk lamp with its plug beside it", not "Image for the Repairs service".
+
+## Not decided yet
+
+- **Where the files live and how a page gets its image.** No component reads them yet; the placeholders are still in place.
+- **A treatment in code:** one image component that sets the shape, forces black and white and draws the frame, so an image that strays from the recipe still fits. It would make the black-and-white rule automatic.
+- **The light theme.** A dark photograph on a white page reads as a dark panel. That may be what's wanted, as with printed photographs; it hasn't been looked at with real images.
