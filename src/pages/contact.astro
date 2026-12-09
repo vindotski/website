@@ -6,7 +6,7 @@ import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Sheet from "@/components/sheet.astro";
 import { facts } from "@/config/about";
-import { email } from "@/config/site";
+import { cvPath, email } from "@/config/site";
 import { linkTarget, twoDigits } from "@/lib/format";
 
 // The Contact page: the address, large, then the other places to reach
@@ -73,6 +73,7 @@ const next = [
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
+    <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
     </Fragment>
     {/* A cell a channel, the whole of it the link */}
     <ul class="grid gap-px border-t bg-border md:grid-cols-3">
