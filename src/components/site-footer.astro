@@ -1,5 +1,4 @@
 ---
-import CornerMarks from "@/components/corner-marks.astro";
 import { sections } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
@@ -7,8 +6,9 @@ import { version } from "@/config/version";
 
 // The foot of every page: a sitemap in columns (who, the site's pages, the
 // services, the places elsewhere), then a title block, the ruled panel in
-// the corner of a drawing that says what it is and who drew it. It closes
-// the page's frame, so the box above it leaves its bottom edge open.
+// the corner of a drawing that says what it is and who drew it. Its top
+// line closes the page's frame, so the box above it leaves its bottom edge
+// open.
 //
 // The lines between the cells are the gaps: the grid's colour shows
 // through them, and each cell paints over it.
@@ -53,9 +53,12 @@ const outside = (href: string) =>
   href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-<footer class="mx-auto w-full max-w-content pb-gutter sm:px-gutter">
-  <div class="relative border-y sm:border-x">
-    <CornerMarks />
+{/* Like the nav bar at the other end: its top line runs the full width of
+    the screen, and its content sits inside the frame's rails, which run on
+    down to the bottom edge */}
+<footer class="border-t">
+  <div class="mx-auto max-w-content sm:px-gutter">
+  <div class="sm:border-x">
     {/* Phones: who across the top, Site and Services side by side, then
         Elsewhere across the bottom. From `md`: four columns */}
     <div class="grid grid-cols-2 gap-px bg-border md:grid-cols-[1.3fr_1fr_1fr_1fr]">
@@ -126,5 +129,6 @@ const outside = (href: string) =>
         ))
       }
     </dl>
+  </div>
   </div>
 </footer>
