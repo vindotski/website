@@ -1,13 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
-import Base from "@/layouts/base.astro";
+import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
-import CornerMarks from "@/components/corner-marks.astro";
+import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
+import Sheet from "@/components/sheet.astro";
 import SocialIcon from "@/components/social-icon.astro";
 import { bio, credentials, facts, jobs, threads, toolbox } from "@/config/about";
 import { email } from "@/config/site";
@@ -17,181 +16,150 @@ import { email } from "@/config/site";
 // full; formal education; the toolbox; and a way to get in touch.
 // Placeholders until the real text is written.
 
-// A dash before each line of a list, drawn so it isn't read out
-const dashed =
-  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="About" indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <div class="sm:border-x">
-        {/* The title sheet: the introduction beside the portrait, then a
-            block of facts */}
-        <header class="relative">
-          <CornerMarks />
-          <SectionBar section="about" />
-          <div class="grid md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_380px]">
-            <div class="flex flex-col gap-6 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-              <h1 class="type-display">About</h1>
-              <div class="flex max-w-[52ch] flex-col gap-4 text-lg text-pretty text-muted-foreground">
-                {bio.map((paragraph) => <p>{paragraph}</p>)}
-              </div>
-            </div>
-            {/* The same portrait as the home page's footer. Under the text on
-                phones and smaller there, beside it from `md` */}
-            <div class="flex items-end justify-center md:border-l">
-              <Image
-                src={portrait}
-                alt="Ivan Vinski"
-                widths={[280, 380, 500]}
-                sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
-                loading="eager"
-                class="portrait-mask aspect-[4/5] w-full max-w-64 object-cover md:max-w-sm"
-              />
-            </div>
-          </div>
-          <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-            {
-              facts.map((fact) => (
-                <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-                  <dt class="type-label text-muted-foreground">{fact.label}</dt>
-                  <dd class="text-sm">{fact.value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </header>
-
-        {/* The headline's three threads, a cell each */}
-        <section class="relative border-t" aria-labelledby="threads-heading">
-          <CornerMarks />
-          <SectionBar section="about" part="Threads" measure={`${threads.length} threads`} />
-          <h2 id="threads-heading" class="type-heading px-inset py-12 md:py-16">
-            Three things at once
-          </h2>
-          <ol class="grid gap-px border-t bg-border md:grid-cols-3">
-            {
-              threads.map((thread) => (
-                <li class="flex flex-col gap-10 bg-background px-inset py-8 lg:px-4">
-                  <p class="type-label text-muted-foreground">{thread.label}</p>
-                  <div class="flex flex-col gap-2">
-                    <h3 class="type-title">{thread.title}</h3>
-                    <p class="text-pretty text-muted-foreground">{thread.text}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </section>
-
-        <section class="relative border-t" aria-labelledby="history-heading">
-          <CornerMarks />
-          <SectionBar section="about" part="History" measure={`${jobs.length} roles`} />
-          <h2 id="history-heading" class="type-heading px-inset py-12 md:py-16">
-            Work history
-          </h2>
-          {/* The home page's rows, with what was done there added */}
-          <ol class="divide-y border-t">
-            {
-              jobs.map((job) => (
-                <li class="grid gap-3 px-inset py-8 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
-                  <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
-                  <div>
-                    <h3 class="type-title">{job.role}</h3>
-                    <p class="text-sm text-muted-foreground">{job.company}</p>
-                  </div>
-                  <div class="flex flex-col gap-3">
-                    <p>{job.summary}</p>
-                    <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
-                      {job.highlights.map((line) => <li class={dashed}>{line}</li>)}
-                    </ul>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </section>
-
-        <section class="relative border-t" aria-labelledby="education-heading">
-          <CornerMarks />
-          <SectionBar
-            section="about"
-            part="Education"
-            measure={`${credentials.length} entries`}
-          />
-          <h2 id="education-heading" class="type-heading px-inset py-12 md:py-16">
-            Formal education
-          </h2>
-          <ol class="divide-y border-t">
-            {
-              credentials.map((credential) => (
-                <li class="grid grid-cols-[1fr_auto] gap-x-8 gap-y-2 px-inset py-5 md:grid-cols-[10rem_1fr_auto] md:items-baseline">
-                  <p class="type-label text-muted-foreground">{credential.year}</p>
-                  <div class="col-span-2 row-start-2 md:col-span-1 md:row-start-auto">
-                    <h3 class="type-title">{credential.title}</h3>
-                    <p class="text-sm text-muted-foreground">{credential.issuer}</p>
-                  </div>
-                  <p class="type-label text-muted-foreground">{credential.type}</p>
-                </li>
-              ))
-            }
-          </ol>
-        </section>
-
-        <section class="relative border-t" aria-labelledby="toolbox-heading">
-          <CornerMarks />
-          <SectionBar section="about" part="Toolbox" measure={`${toolbox.length} trays`} />
-          <h2 id="toolbox-heading" class="type-heading px-inset py-12 md:py-16">
-            The toolbox
-          </h2>
-          {/* A cell a group, like the trays of a toolbox */}
-          <div class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-            {
-              toolbox.map((group) => (
-                <div class="flex flex-col gap-4 bg-background px-inset py-8 lg:px-4">
-                  <h3 class="type-label text-muted-foreground">{group.name}</h3>
-                  <ul class="flex flex-col gap-1.5 text-sm">
-                    {group.items.map((item) => <li>{item}</li>)}
-                  </ul>
-                </div>
-              ))
-            }
-          </div>
-        </section>
-
-        {/* The way to get in touch, for whoever read this far */}
-        <section class="relative border-t" aria-labelledby="ask-heading">
-          <CornerMarks />
-          <SectionBar section="about" part="Ask" />
-          <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-            <div class="flex flex-col gap-3">
-              <h2 id="ask-heading" class="type-heading">Want the long version?</h2>
-              <p class="max-w-[50ch] text-pretty text-muted-foreground">
-                Write to me, or find the full history on LinkedIn.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <ButtonLink href={`mailto:${email}`}>
-                <MailIcon slot="icon" />
-                {email}
-              </ButtonLink>
-              <ButtonLink
-                href="https://www.linkedin.com/in/vindotski"
-                variant="secondary"
-                newTab
-              >
-                <SocialIcon slot="icon" name="LinkedIn" />
-                LinkedIn
-              </ButtonLink>
-              <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
-            </div>
-          </div>
-        </section>
+<Page title="About" indexable={false}>
+  {/* The title sheet: the introduction beside the portrait, then a
+      block of facts */}
+  <Sheet as="header" first section="about">
+    <div class="grid md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_380px]">
+      <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+        <h1 class="type-display">About</h1>
+        <div class="flex max-w-lead flex-col gap-4 type-lead text-muted-foreground">
+          {bio.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+      {/* The same portrait as the home page's footer. Under the text on
+          phones and smaller there, beside it from `md` */}
+      <div class="flex items-end justify-center md:border-l">
+        <Image
+          src={portrait}
+          alt="Ivan Vinski"
+          widths={[280, 380, 500]}
+          sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
+          loading="eager"
+          class="portrait-mask aspect-[4/5] w-full max-w-64 object-cover md:max-w-sm"
+        />
+      </div>
+    </div>
+    <FactGrid facts={facts} />
+  </Sheet>
+
+  {/* The headline's three threads, a cell each */}
+  <Sheet
+    id="threads"
+    section="about"
+    part="Threads"
+    measure={`${threads.length} threads`}
+    heading="Three things at once"
+  >
+    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+      {
+        threads.map((thread) => (
+          <li class="flex flex-col gap-10 bg-background px-inset py-8">
+            <p class="type-label text-muted-foreground">{thread.label}</p>
+            <div class="flex flex-col gap-2">
+              <h3 class="type-title">{thread.title}</h3>
+              <p class="text-pretty text-muted-foreground">{thread.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  <Sheet
+    id="history"
+    section="about"
+    part="History"
+    measure={`${jobs.length} roles`}
+    heading="Work history"
+  >
+    {/* The home page's rows, with what was done there added */}
+    <ol class="divide-y border-t">
+      {
+        jobs.map((job) => (
+          <li class="grid gap-3 px-inset py-8 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
+            <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
+            <div>
+              <h3 class="type-title">{job.role}</h3>
+              <p class="text-sm text-muted-foreground">{job.company}</p>
+            </div>
+            <div class="flex flex-col gap-3">
+              <p>{job.summary}</p>
+              <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
+                {job.highlights.map((line) => <li class="list-dash">{line}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  <Sheet
+    id="education"
+    section="about"
+    part="Education"
+    measure={`${credentials.length} entries`}
+    heading="Formal education"
+  >
+    <ol class="divide-y border-t">
+      {
+        credentials.map((credential) => (
+          <li class="grid grid-cols-[1fr_auto] gap-x-8 gap-y-2 px-inset py-5 md:grid-cols-[10rem_1fr_auto] md:items-baseline">
+            <p class="type-label text-muted-foreground">{credential.year}</p>
+            <div class="col-span-2 row-start-2 md:col-span-1 md:row-start-auto">
+              <h3 class="type-title">{credential.title}</h3>
+              <p class="text-sm text-muted-foreground">{credential.issuer}</p>
+            </div>
+            <p class="type-label text-muted-foreground">{credential.type}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  <Sheet
+    id="toolbox"
+    section="about"
+    part="Toolbox"
+    measure={`${toolbox.length} trays`}
+    heading="The toolbox"
+  >
+    {/* A cell a group, like the trays of a toolbox */}
+    <div class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+      {
+        toolbox.map((group) => (
+          <div class="flex flex-col gap-4 bg-background px-inset py-8 lg:px-4">
+            <h3 class="type-label text-muted-foreground">{group.name}</h3>
+            <ul class="flex flex-col gap-1.5 text-sm">
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </Sheet>
+
+  <Ask
+    section="about"
+    heading="Want the long version?"
+    text="Write to me, or find the full history on LinkedIn."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+    <ButtonLink
+      href="https://www.linkedin.com/in/vindotski"
+      variant="secondary"
+      newTab
+    >
+      <SocialIcon slot="icon" name="LinkedIn" />
+      LinkedIn
+    </ButtonLink>
+    <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
+  </Ask>
+</Page>

@@ -1,169 +1,128 @@
 ---
-import Base from "@/layouts/base.astro";
+import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
-import CornerMarks from "@/components/corner-marks.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import ProcessRing from "@/components/process-ring.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
+import Sheet from "@/components/sheet.astro";
 import { principles, steps } from "@/config/process";
 import { email } from "@/config/site";
+import { twoDigits } from "@/lib/format";
 
 // The Process page: how the work goes. The ring and an index of the steps
 // at the top, then a sheet for each step (the question it answers, what
 // gets done, what comes out of it), the principles the work is held to,
 // and a way to ask. Placeholders, apart from the steps' names and lines.
-const sheet = (number: number) => String(number).padStart(2, "0");
 const anchor = (name: string) => name.toLowerCase();
 
-// A dash before each line of a list, drawn so it isn't read out
-const dashed =
-  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="Process" indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <div class="sm:border-x">
-        {/* The title sheet: what it is beside the ring, then the steps as
-            an index that jumps to each sheet below: a row a step on
-            phones, five across from `sm` */}
-        <header class="relative">
-          <CornerMarks />
-          <SectionBar section="process" measure={`${steps.length} steps`} />
-          <div class="grid divide-y md:grid-cols-[1fr_minmax(0,24rem)] md:divide-x md:divide-y-0">
-            <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-              <h1 class="type-display">Process</h1>
-              <p class="max-w-[46ch] text-lg text-pretty text-muted-foreground">
-                Five steps on a loop, the same for a digital product and a
-                physical one. The last step starts the first again.
-              </p>
-            </div>
-            {/* Decoration: the index below says the same in words */}
-            <div class="flex items-center px-inset py-8">
-              <ProcessRing class="mx-auto w-full max-w-sm" />
-            </div>
-          </div>
-          <ol class="grid gap-px border-t bg-border sm:grid-cols-5">
-            {
-              steps.map((step, index) => (
-                <li class="bg-background">
-                  <a
-                    href={`#${anchor(step.name)}`}
-                    class="flex h-full items-baseline gap-4 px-inset py-4 hover:bg-card sm:flex-col sm:gap-2 sm:px-4 sm:py-5"
-                  >
-                    <span class="type-label text-muted-foreground">
-                      {sheet(index + 1)}
-                    </span>
-                    <span class="type-title">{step.name}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ol>
-        </header>
-
-        {
-          steps.map((step, index) => (
-            // scroll-mt-12 keeps it clear of the nav bar when jumped to
-            <section
-              id={anchor(step.name)}
-              class="relative scroll-mt-12 border-t"
-              aria-labelledby={`${anchor(step.name)}-heading`}
-            >
-              <CornerMarks />
-              <SectionBar
-                section="process"
-                part={sheet(index + 1)}
-                measure={`${index + 1} of ${steps.length}`}
-              />
-              <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
-                <div class="flex flex-col gap-3">
-                  <h2 id={`${anchor(step.name)}-heading`} class="type-heading">
-                    {step.name}
-                  </h2>
-                  <p class="max-w-[32ch] text-pretty text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-                <div class="flex flex-col gap-8">
-                  <div class="flex flex-col gap-3">
-                    <h3 class="type-label text-muted-foreground">
-                      The question it answers
-                    </h3>
-                    <p class="type-title text-pretty">{step.question}</p>
-                  </div>
-                  <div class="grid gap-8 sm:grid-cols-2">
-                    <div class="flex flex-col gap-3">
-                      <h3 class="type-label text-muted-foreground">What gets done</h3>
-                      <ul class="flex flex-col gap-1.5">
-                        {step.activities.map((line) => <li class={dashed}>{line}</li>)}
-                      </ul>
-                    </div>
-                    <div class="flex flex-col gap-3">
-                      <h3 class="type-label text-muted-foreground">What comes out</h3>
-                      <ul class="flex flex-col gap-1.5">
-                        {step.outputs.map((line) => <li class={dashed}>{line}</li>)}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          ))
-        }
-
-        <section class="relative border-t" aria-labelledby="principles-heading">
-          <CornerMarks />
-          <SectionBar
-            section="process"
-            part="Principles"
-            measure={`${principles.length} rules`}
-          />
-          <h2 id="principles-heading" class="type-heading px-inset py-12 md:py-16">
-            What it's held to
-          </h2>
-          <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
-            {
-              principles.map((principle, index) => (
-                <li class="flex flex-col gap-4 bg-background px-inset py-8">
-                  <p class="type-label text-muted-foreground">{sheet(index + 1)}</p>
-                  <div class="flex flex-col gap-1">
-                    <h3 class="type-title">{principle.title}</h3>
-                    <p class="text-pretty text-muted-foreground">{principle.text}</p>
-                  </div>
-                </li>
-              ))
-            }
-          </ol>
-        </section>
-
-        {/* The way to ask, for whoever read this far */}
-        <section class="relative border-t" aria-labelledby="ask-heading">
-          <CornerMarks />
-          <SectionBar section="process" part="Ask" />
-          <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-            <div class="flex flex-col gap-3">
-              <h2 id="ask-heading" class="type-heading">Want to see it in use?</h2>
-              <p class="max-w-[50ch] text-pretty text-muted-foreground">
-                Every case study walks through these five steps. Or write and
-                we start at the first one.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <ButtonLink href="/projects">See the projects</ButtonLink>
-              <ButtonLink href={`mailto:${email}`} variant="secondary">
-                <MailIcon slot="icon" />
-                {email}
-              </ButtonLink>
-            </div>
-          </div>
-        </section>
+<Page title="Process" indexable={false}>
+  {/* The title sheet: what it is beside the ring, then the steps as
+      an index that jumps to each sheet below: a row a step on
+      phones, five across from `sm` */}
+  <Sheet as="header" first section="process" measure={`${steps.length} steps`}>
+    <div class="grid divide-y md:grid-cols-[1fr_minmax(0,24rem)] md:divide-x md:divide-y-0">
+      <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+        <h1 class="type-display">Process</h1>
+        <p class="max-w-lead type-lead text-muted-foreground">
+          Five steps on a loop, the same for a digital product and a
+          physical one. The last step starts the first again.
+        </p>
       </div>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+      {/* Decoration: the index below says the same in words */}
+      <div class="flex items-center px-inset py-8">
+        <ProcessRing class="mx-auto w-full max-w-sm" />
+      </div>
+    </div>
+    <ol class="grid gap-px border-t bg-border sm:grid-cols-5">
+      {
+        steps.map((step, index) => (
+          <li class="bg-background">
+            <a
+              href={`#${anchor(step.name)}`}
+              class="flex h-full items-baseline gap-4 px-inset py-4 hover:bg-card sm:flex-col sm:gap-2 sm:px-4 sm:py-5"
+            >
+              <span class="type-label text-muted-foreground">
+                {twoDigits(index + 1)}
+              </span>
+              <span class="type-title">{step.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  {
+    steps.map((step, index) => (
+      <Sheet
+        id={anchor(step.name)}
+        section="process"
+        part={twoDigits(index + 1)}
+        measure={`${index + 1} of ${steps.length}`}
+        heading={step.name}
+        split
+        note={step.description}
+      >
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-3">
+            <h3 class="type-label text-muted-foreground">
+              The question it answers
+            </h3>
+            <p class="type-title text-pretty">{step.question}</p>
+          </div>
+          <div class="grid gap-8 sm:grid-cols-2">
+            <div class="flex flex-col gap-3">
+              <h3 class="type-label text-muted-foreground">What gets done</h3>
+              <ul class="flex flex-col gap-1.5">
+                {step.activities.map((line) => <li class="list-dash">{line}</li>)}
+              </ul>
+            </div>
+            <div class="flex flex-col gap-3">
+              <h3 class="type-label text-muted-foreground">What comes out</h3>
+              <ul class="flex flex-col gap-1.5">
+                {step.outputs.map((line) => <li class="list-dash">{line}</li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </Sheet>
+    ))
+  }
+
+  <Sheet
+    id="principles"
+    section="process"
+    part="Principles"
+    measure={`${principles.length} rules`}
+    heading="What it's held to"
+  >
+    <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
+      {
+        principles.map((principle, index) => (
+          <li class="flex flex-col gap-4 bg-background px-inset py-8">
+            <p class="type-label text-muted-foreground">{twoDigits(index + 1)}</p>
+            <div class="flex flex-col gap-1">
+              <h3 class="type-title">{principle.title}</h3>
+              <p class="text-pretty text-muted-foreground">{principle.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  <Ask
+    section="process"
+    heading="Want to see it in use?"
+    text="Every case study walks through these five steps. Or write and we start at the first one."
+  >
+    <ButtonLink href="/projects">See the projects</ButtonLink>
+    <ButtonLink href={`mailto:${email}`} variant="secondary">
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+  </Ask>
+</Page>

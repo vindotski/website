@@ -13,9 +13,11 @@ The site belongs to someone who builds things, digital and physical. It should l
 
 ## Decision
 
-- **Four type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a section's heading and `type-title` for one item's title.
+- **Five type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a sheet's heading, `type-title` for one item's title and `type-lead` for a paragraph a size up.
+- **Four text widths,** also defined once: for a display heading, a note beside a heading, the line under a title, and body text.
+- **One spacing rule each** for a heading row, a block of content and a cell's side padding, written down in `docs/development.md`.
 - **A framed page.** From tablet width the page sits between two side rails. The nav, the first screen, every section and the footer are boxes in that frame.
-- **One section layout.** Every section is the `Section` component: a line across the top with a crosshair on each corner, a label bar and a heading. Its label and number come from `src/config/sections.ts`, which the nav reads too.
+- **One sheet layout.** Every page is a stack of sheets, each the `Sheet` component: a line across the top with a crosshair on each corner, a label bar and, usually, a heading. A home page section is a sheet. Its label and number come from `src/config/sections.ts`, which the nav reads too.
 - **Ruled cells, not floating cards.** Inside a section, content runs from rail to rail and is divided by hairlines: rows for projects, jobs and credentials, cells for services, posts and the title block.
 - **The look borrows from a drawing set:**
   - Sections are numbered like sheets: `01 / Projects`.
@@ -35,7 +37,7 @@ The site belongs to someone who builds things, digital and physical. It should l
 
 ## Consequences
 
-- A new section is the `Section` component and an entry in `sections.ts`; it gets its number, label, frame and nav link from there.
+- A new section is the `Section` component and an entry in `sections.ts`; it gets its number, label, frame and nav link from there. A new page is the `Page` layout with a `PageHeader` and `Sheet`s in it.
 - Reordering `sections.ts` renumbers the sheets and reorders the nav, but not the page: the order of the components in `index.astro` has to be changed to match.
 - What goes in a section sets its own side padding and draws its own lines, since it runs from rail to rail.
 - A section says what it holds through its `measure`, counted from its own data, so the count can't go stale.

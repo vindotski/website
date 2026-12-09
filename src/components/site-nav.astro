@@ -1,5 +1,6 @@
 ---
 import { sections } from "@/config/sections";
+import { twoDigits } from "@/lib/format";
 
 // The bar along the top: the name, which goes home (to the top, when
 // already there), and a link to each section's own page. It stays in view
@@ -93,8 +94,8 @@ const current = (id: string) =>
               aria-current={current(section.id)}
               class="flex items-baseline gap-4 py-4 type-title"
             >
-              <span class="font-mono text-xs font-medium tracking-wider text-muted-foreground">
-                {String(index + 1).padStart(2, "0")}
+              <span class="type-label text-muted-foreground">
+                {twoDigits(index + 1)}
               </span>
               {section.name}
             </a>

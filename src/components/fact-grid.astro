@@ -1,0 +1,59 @@
+---
+import { linkTarget } from "@/lib/format";
+
+// A row of facts as ruled cells, a label over each value: the block under
+// a page's title, and the footer's title block. The lines between the
+// cells are the gaps: the grid's colour shows through them, and each cell
+// paints over it.
+export interface Fact {
+  label: string;
+  value: string;
+  // Makes the value a link
+  href?: string;
+}
+
+type Props = {
+  facts: Fact[];
+  // How many cells across on a wide screen. Four and six pair up on
+  // phones; three stack
+  columns?: 3 | 4 | 6;
+  // No line above it, for a grid that sits straight under a label bar
+  flush?: boolean;
+};
+
+const { facts, columns = 4, flush = false } = Astro.props;
+
+const grid = {
+  3: "sm:grid-cols-3",
+  4: "grid-cols-2 lg:grid-cols-4",
+  6: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6",
+}[columns];
+---
+
+<dl class:list={["grid gap-px bg-border", !flush && "border-t", grid]}>
+  {
+    facts.map((fact) => (
+      <div
+        class:list={[
+          "flex flex-col gap-1 bg-background px-inset py-4",
+          columns !== 3 && "lg:px-4",
+        ]}
+      >
+        <dt class="type-label text-muted-foreground">{fact.label}</dt>
+        <dd class="text-sm">
+          {fact.href ? (
+            <a
+              href={fact.href}
+              class="underline-offset-4 hover:underline"
+              {...linkTarget(fact.href)}
+            >
+              {fact.value}
+            </a>
+          ) : (
+            fact.value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>

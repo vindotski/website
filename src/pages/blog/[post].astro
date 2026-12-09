@@ -1,10 +1,12 @@
 ---
-import Base from "@/layouts/base.astro";
-import CornerMarks from "@/components/corner-marks.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
+import Page from "@/layouts/page.astro";
+import FactGrid from "@/components/fact-grid.astro";
+import PageHeader from "@/components/page-header.astro";
+import Pager from "@/components/pager.astro";
+import Placeholder from "@/components/placeholder.astro";
+import Sheet from "@/components/sheet.astro";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
+import { twoDigits } from "@/lib/format";
 
 // A post's own page, at /blog/<slug>: a title sheet with its facts and
 // image, then the text in a reading column beside a list of its parts,
@@ -23,7 +25,6 @@ type Props = { post: Post; index: number };
 
 const { post, index } = Astro.props;
 
-const sheet = (number: number) => String(number).padStart(2, "0");
 
 const facts = [
   { label: "Published", value: shownDate(post) },
@@ -44,7 +45,7 @@ const parts = [
 const newer = index > 0 ? posts[index - 1] : undefined;
 const older = posts[index + 1];
 
-const paragraph = "max-w-[65ch] text-pretty text-muted-foreground";
+const paragraph = "max-w-text text-pretty text-muted-foreground";
 // scroll-mt-16 keeps a heading clear of the nav bar when jumped to
 const heading = "type-heading scroll-mt-16 pt-6";
 const example = `// A block of code, set in the mono face
@@ -52,175 +53,119 @@ const answer = measure(before, after);`;
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title={post.title} description={post.summary} indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <article class="sm:border-x">
-        {/* The title sheet: what it's about, its image and its facts */}
-        <header class="relative">
-          <CornerMarks />
-          <SectionBar
-            section="blog"
-            part={sheet(index + 1)}
-            measure={`${index + 1} of ${posts.length}`}
-          />
-          <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-            <h1 class="type-display max-w-[20ch] text-balance">{post.title}</h1>
-            <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
-              {post.summary}
-            </p>
-          </div>
-          {/* Where the post's image goes. Hatched until there is one */}
-          <div class="hatch aspect-video border-t bg-card md:aspect-21/9" aria-hidden="true"></div>
-          <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-            {
-              facts.map((fact) => (
-                <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-                  <dt class="type-label text-muted-foreground">{fact.label}</dt>
-                  <dd class="text-sm">{fact.value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </header>
+<Page title={post.title} description={post.summary} indexable={false} as="article">
+  {/* The title sheet: what it's about, its image and its facts */}
+  <PageHeader
+    section="blog"
+    part={twoDigits(index + 1)}
+    measure={`${index + 1} of ${posts.length}`}
+    title={post.title}
+    titleClass="max-w-headline text-balance"
+    lead={post.summary}
+  >
+    {/* Where the post's image goes. Hatched until there is one */}
+    <Placeholder class="aspect-video border-t md:aspect-21/9" />
+    <FactGrid facts={facts} />
+  </PageHeader>
 
-        {/* The text. From `md` the list of parts sits beside it and stays in
-            view while the text scrolls; on phones it's a strip above. The
-            text's column may shrink below its widest line (the code block
-            scrolls sideways instead of widening the page) */}
-        <div class="relative grid grid-cols-[minmax(0,1fr)] border-t md:grid-cols-[14rem_minmax(0,1fr)]">
-          <CornerMarks />
-          <nav
-            class="border-b px-inset py-6 md:border-r md:border-b-0 md:py-12"
-            aria-label="In this post"
-          >
-            <div class="flex flex-col gap-3 md:sticky md:top-20">
-              <p class="type-label text-muted-foreground">In this post</p>
-              <ol class="flex flex-col gap-1.5 text-sm">
-                {
-                  parts.map((part, number) => (
-                    <li>
-                      <a
-                        href={`#${part.id}`}
-                        class="flex gap-3 text-muted-foreground hover:text-foreground"
-                      >
-                        <span class="font-mono text-xs leading-5">{sheet(number + 1)}</span>
-                        {part.title}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ol>
-            </div>
-          </nav>
-
-          <div class="flex min-w-0 flex-col gap-5 px-inset py-12 md:py-16">
-            <p class="max-w-[60ch] text-lg text-pretty">
-              An opening paragraph that says what the post is about and why
-              it was worth writing, before any heading.
-            </p>
-
-            <h2 id="question" class={heading}>The question</h2>
-            <p class={paragraph}>
-              A paragraph that sets out the question: what was unclear, who it
-              mattered to and what would count as an answer. Text runs to
-              about sixty-five characters a line, which is as wide as it reads
-              comfortably.
-            </p>
-            <p class={paragraph}>
-              A second paragraph, with <a href="/projects" class="text-foreground underline underline-offset-4">a link to something related</a> and
-              a term in <code class="font-mono text-sm text-foreground">code</code>.
-            </p>
-
-            <h2 id="tried" class={heading}>What I tried</h2>
-            <p class={paragraph}>A line that introduces a list of steps:</p>
-            <ol class="max-w-[65ch] divide-y border-y">
-              {
-                ["The first thing tried", "The second, after the first fell short", "The one that held"].map(
-                  (line, number) => (
-                    <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
-                      <span class="type-label pt-1 text-muted-foreground">
-                        {sheet(number + 1)}
-                      </span>
-                      {line}
-                    </li>
-                  ),
-                )
-              }
-            </ol>
-            {/* A figure: a photo, a drawing or a chart, with its caption.
-                Hatched until there is one */}
-            <figure class="my-3 flex flex-col border">
-              <div class="hatch aspect-video bg-card" aria-hidden="true"></div>
-              <figcaption class="type-label flex gap-4 border-t px-4 py-3 text-muted-foreground">
-                <span>Fig. 1</span>
-                <span class="text-foreground">What the figure shows</span>
-              </figcaption>
-            </figure>
-            <pre class="overflow-x-auto border bg-card px-4 py-4 font-mono text-sm leading-relaxed"><code>{example}</code></pre>
-
-            <h2 id="found" class={heading}>What I found</h2>
-            <p class={paragraph}>
-              A paragraph on the result, in numbers where there are any.
-            </p>
-            <blockquote class="max-w-[60ch] border-l-2 border-foreground py-1 pl-5 text-lg text-pretty">
-              A sentence worth pulling out, or something someone said.
-            </blockquote>
-            <p class={paragraph}>
-              A paragraph on what the result means and where it doesn't hold.
-            </p>
-
-            <h2 id="next" class={heading}>What's next</h2>
-            <p class={paragraph}>
-              A closing paragraph: what's kept, what changes, and the question
-              the next post picks up.
-            </p>
-          </div>
-        </div>
-
-        {/* On to another post, or back to the list. A post at either end of
-            the list has nothing on that side */}
-        <nav class="relative border-t" aria-label="More posts">
-          <CornerMarks />
-          <div class="grid gap-px bg-border sm:grid-cols-3">
-            {
-              newer ? (
+  {/* The text. From `md` the list of parts sits beside it and stays in
+      view while the text scrolls; on phones it's a strip above. The
+      text's column may shrink below its widest line (the code block
+      scrolls sideways instead of widening the page) */}
+  <Sheet as="div" class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[14rem_minmax(0,1fr)]">
+    <nav
+      class="border-b px-inset py-6 md:border-r md:border-b-0 md:py-12"
+      aria-label="In this post"
+    >
+      <div class="flex flex-col gap-3 md:sticky md:top-20">
+        <p class="type-label text-muted-foreground">In this post</p>
+        <ol class="flex flex-col gap-1.5 text-sm">
+          {
+            parts.map((part, number) => (
+              <li>
                 <a
-                  href={postPath(newer)}
-                  class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card"
+                  href={`#${part.id}`}
+                  class="flex gap-3 text-muted-foreground hover:text-foreground"
                 >
-                  <span class="type-label text-muted-foreground">Newer</span>
-                  <span class="type-title">{newer.title}</span>
+                  <span class="type-label leading-5">{twoDigits(number + 1)}</span>
+                  {part.title}
                 </a>
-              ) : (
-                <div class="bg-background max-sm:hidden" />
-              )
-            }
-            <a
-              href="/blog"
-              class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-center"
-            >
-              <span class="type-label text-muted-foreground">Index</span>
-              <span class="type-title">All posts</span>
-            </a>
-            {
-              older ? (
-                <a
-                  href={postPath(older)}
-                  class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-end"
-                >
-                  <span class="type-label text-muted-foreground">Older</span>
-                  <span class="type-title">{older.title}</span>
-                </a>
-              ) : (
-                <div class="bg-background max-sm:hidden" />
-              )
-            }
-          </div>
-        </nav>
-      </article>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    <div class="flex min-w-0 flex-col gap-5 px-inset py-12 md:py-16">
+      <p class="max-w-text type-lead">
+        An opening paragraph that says what the post is about and why
+        it was worth writing, before any heading.
+      </p>
+
+      <h2 id="question" class={heading}>The question</h2>
+      <p class={paragraph}>
+        A paragraph that sets out the question: what was unclear, who it
+        mattered to and what would count as an answer. Text runs to
+        about sixty-five characters a line, which is as wide as it reads
+        comfortably.
+      </p>
+      <p class={paragraph}>
+        A second paragraph, with <a href="/projects" class="text-foreground underline underline-offset-4">a link to something related</a> and
+        a term in <code class="font-mono text-sm text-foreground">code</code>.
+      </p>
+
+      <h2 id="tried" class={heading}>What I tried</h2>
+      <p class={paragraph}>A line that introduces a list of steps:</p>
+      <ol class="max-w-text divide-y border-y">
+        {
+          ["The first thing tried", "The second, after the first fell short", "The one that held"].map(
+            (line, number) => (
+              <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
+                <span class="type-label pt-1 text-muted-foreground">
+                  {twoDigits(number + 1)}
+                </span>
+                {line}
+              </li>
+            ),
+          )
+        }
+      </ol>
+      {/* A figure: a photo, a drawing or a chart, with its caption.
+          Hatched until there is one */}
+      <figure class="my-3 flex flex-col border">
+        <Placeholder class="aspect-video" />
+        <figcaption class="type-label flex gap-4 border-t px-4 py-3 text-muted-foreground">
+          <span>Fig. 1</span>
+          <span class="text-foreground">What the figure shows</span>
+        </figcaption>
+      </figure>
+      <pre class="overflow-x-auto border bg-card px-4 py-4 font-mono text-sm leading-relaxed"><code>{example}</code></pre>
+
+      <h2 id="found" class={heading}>What I found</h2>
+      <p class={paragraph}>
+        A paragraph on the result, in numbers where there are any.
+      </p>
+      <blockquote class="max-w-text border-l-2 border-foreground py-1 pl-5 type-lead">
+        A sentence worth pulling out, or something someone said.
+      </blockquote>
+      <p class={paragraph}>
+        A paragraph on what the result means and where it doesn't hold.
+      </p>
+
+      <h2 id="next" class={heading}>What's next</h2>
+      <p class={paragraph}>
+        A closing paragraph: what's kept, what changes, and the question
+        the next post picks up.
+      </p>
+    </div>
+  </Sheet>
+
+  {/* On to another post, or back to the list */}
+  <Pager
+    label="More posts"
+    before={newer && { label: "Newer", title: newer.title, href: postPath(newer) }}
+    index={{ label: "Index", title: "All posts", href: "/blog" }}
+    after={older && { label: "Older", title: older.title, href: postPath(older) }}
+  />
+</Page>

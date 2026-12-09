@@ -45,6 +45,11 @@
 @utility type-title {
   @apply text-xl font-medium tracking-tight;
 }
+/* A paragraph a size up from body text: the line under a title, the
+   sentence that opens a sheet */
+@utility type-lead {
+  @apply text-lg text-pretty;
+}
 
 /* Diagonal hatching, as drawings fill a cut surface: marks where an image
    will go */
@@ -54,6 +59,18 @@
     transparent 0 11px,
     var(--border) 11px 12px
   );
+}
+
+/* A line of a list with a short dash before it, drawn so it isn't read
+   out */
+@utility list-dash {
+  @apply flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground;
+}
+
+/* A link whose ::after covers its nearest positioned parent, so the whole
+   card or row is the link. The parent has to be `relative` */
+@utility link-cover {
+  @apply after:absolute after:inset-0;
 }
 
 /* A small plus sign, in the text colour: two crossing hairlines. Marks the
@@ -148,6 +165,13 @@
   --spacing-gutter: var(--gutter);
   --spacing-inset: var(--inset);
   --container-content: var(--content-width);
+  /* How wide text runs, in its own characters: max-w-headline for a
+     display heading, max-w-note for a line beside a heading, max-w-lead for
+     the line under a title, max-w-text for body text */
+  --container-headline: 18ch;
+  --container-note: 32ch;
+  --container-lead: 50ch;
+  --container-text: 60ch;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

@@ -1,0 +1,10 @@
+---
+// Where an image goes: a hatched panel until there is one. Its shape and
+// its lines come from `class` (an aspect ratio, a border). Decoration, so
+// it's hidden from screen readers.
+type Props = { class?: string };
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={["hatch bg-card", className]} aria-hidden="true"></div>

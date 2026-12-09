@@ -1,0 +1,43 @@
+---
+import Base from "@/layouts/base.astro";
+import SiteFooter from "@/components/site-footer.astro";
+import SiteNav from "@/components/site-nav.astro";
+
+// Every page's shell: the dark theme, the nav bar, the main area between
+// the frame's side rails, and the footer. A page puts its sheets in the
+// slot; each draws its own top line, and the rails are drawn once, here.
+// One background sits under the main area and the footer, so no seam shows
+// between them.
+type Props = {
+  // Passed on to the base layout
+  title?: string;
+  description?: string;
+  indexable?: boolean;
+  // The element that holds the page's sheets: an article for a page that
+  // is one piece of writing
+  as?: "div" | "article";
+  // For a page with one box that should fill the screen (the 404 page)
+  fill?: boolean;
+  // An id on the shell, for a link back to the top
+  id?: string;
+};
+
+const { as: Frame = "div", fill = false, id, ...base } = Astro.props;
+---
+
+<Base {...base}>
+  <div id={id} class="dark flex flex-1 flex-col bg-background text-foreground">
+    <SiteNav />
+    <main
+      class:list={[
+        "mx-auto w-full max-w-content flex-1 sm:px-gutter",
+        fill && "flex flex-col",
+      ]}
+    >
+      <Frame class:list={["sm:border-x", fill && "flex flex-1 flex-col"]}>
+        <slot />
+      </Frame>
+    </main>
+    <SiteFooter />
+  </div>
+</Base>

@@ -3,6 +3,8 @@ import { sections } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
 import { commit, version } from "@/config/version";
+import FactGrid, { type Fact } from "@/components/fact-grid.astro";
+import { linkTarget } from "@/lib/format";
 
 // The foot of every page: a sitemap in columns (who, the site's pages, the
 // services, the places elsewhere), then a title block, the ruled panel in
@@ -42,7 +44,7 @@ const columns: { name: string; links: Link[]; wide?: boolean }[] = [
 
 const repository = "https://github.com/vindotski/website";
 
-const block: { label: string; value: string; href?: string }[] = [
+const block: Fact[] = [
   { label: "Made by", value: "Ivan Vinski" },
   // The version is the commit the site was built from, shown short and
   // linked by its full hash. A build that couldn't tell its commit has
@@ -56,10 +58,6 @@ const block: { label: string; value: string; href?: string }[] = [
   { label: "Copyright", value: `© ${year}` },
 ];
 
-// A link to another site opens in a new tab; one on this site, or an
-// email, doesn't
-const outside = (href: string) =>
-  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
 {/* Like the nav bar at the other end: its top line runs the full width of
@@ -104,7 +102,7 @@ const outside = (href: string) =>
                     <a
                       href={link.href}
                       class="text-muted-foreground hover:text-foreground"
-                      {...outside(link.href)}
+                      {...linkTarget(link.href)}
                     >
                       {link.label}
                     </a>
@@ -116,28 +114,7 @@ const outside = (href: string) =>
         ))
       }
     </div>
-    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-      {
-        block.map((cell) => (
-          <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-            <dt class="type-label text-muted-foreground">{cell.label}</dt>
-            <dd class="text-sm">
-              {cell.href ? (
-                <a
-                  href={cell.href}
-                  class="underline-offset-4 hover:underline"
-                  {...outside(cell.href)}
-                >
-                  {cell.value}
-                </a>
-              ) : (
-                cell.value
-              )}
-            </dd>
-          </div>
-        ))
-      }
-    </dl>
+    <FactGrid facts={block} />
   </div>
   </div>
 </footer>
