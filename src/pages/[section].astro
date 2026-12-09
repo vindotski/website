@@ -6,12 +6,12 @@ import SiteNav from "@/components/site-nav.astro";
 import { sections, type SectionId } from "@/config/sections";
 
 // A page for each section in sections.ts that has no file of its own in
-// this folder yet: /process, /blog and so on. The nav links here.
+// this folder yet: /blog and /contact. The nav links here.
 // Each one is a stub in the page's frame that points back at its section
 // of the home page.
 export function getStaticPaths() {
   // Astro lifts this function out of the file, so the list sits inside it
-  const written: SectionId[] = ["projects", "services", "about"];
+  const written: SectionId[] = ["projects", "services", "about", "process"];
   return sections
     .filter((section) => !written.includes(section.id))
     .map((section) => ({
