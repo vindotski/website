@@ -3,9 +3,12 @@ import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import Related from "@/components/related.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
+import { categories, categoryName } from "@/config/categories";
+import { counted, inCategory, projectItem, projectsOf, writtenAbout } from "@/config/links";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 
@@ -21,11 +24,15 @@ for (const post of earlier) {
   years.set(yearOf(post), [...(years.get(yearOf(post)) ?? []), post]);
 }
 
-// The topics, each with how many posts file under it
-const topics = new Map<string, number>();
-for (const post of posts) {
-  topics.set(post.topic, (topics.get(post.topic) ?? 0) + 1);
-}
+// The projects with writing behind them, the three written about latest
+const studies = writtenAbout();
+
+// The categories, each with how many posts and projects file under it
+const counts = categories.map((category) => ({
+  name: category.name,
+  postCount: inCategory(category.id).posts.length,
+  projectCount: inCategory(category.id).projects.length,
+}));
 ---
 
 {/* Kept out of search results while it holds placeholders */}
@@ -36,13 +43,17 @@ for (const post of posts) {
     title="Blog"
     lead="A sentence on what gets written about here and how often."
   >
-    {/* What the posts are about, a cell a topic with its count */}
-    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+    {/* What the posts are about, a cell a category with its posts and
+        the projects filed under the same one. Five
+        of them: the odd one out runs the full width on phones */}
+    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-5">
       {
-        [...topics].map(([topic, count]) => (
-          <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 lg:px-4">
-            <dt class="text-sm">{topic}</dt>
-            <dd class="type-label text-muted-foreground">{count}</dd>
+        counts.map(({ name, postCount, projectCount }) => (
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-background px-inset py-4 max-lg:last:col-span-2 lg:px-4">
+            <dt class="text-sm">{name}</dt>
+            <dd class="type-label text-muted-foreground">
+              {counted(postCount, "post")}, {counted(projectCount, "project")}
+            </dd>
           </div>
         ))
       }
@@ -58,7 +69,7 @@ for (const post of posts) {
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between gap-4 text-muted-foreground">
               <time datetime={latest.date}>{shownDate(latest)}</time>
-              <span>{latest.topic}</span>
+              <span>{categoryName(latest.category)}</span>
             </p>
             <div class="flex flex-col gap-3">
               <h2 id="latest-heading" class="type-heading">
@@ -95,7 +106,7 @@ for (const post of posts) {
         <h2 id={`year-${year}-heading`} class="sr-only">
           Posts from {year}
         </h2>
-        {/* Date, title and summary, then the topic and the reading
+        {/* Date, title and summary, then the category and the reading
             time at the far end. On phones those sit under the text */}
         <ol class="divide-y">
           {
@@ -111,9 +122,16 @@ for (const post of posts) {
                     </a>
                   </h3>
                   <p class="text-pretty text-muted-foreground">{post.summary}</p>
+                  {/* The projects it's about, by name: the row is one
+                      link, so these aren't links themselves */}
+                  {projectsOf(post).length > 0 && (
+                    <p class="type-label pt-1 text-muted-foreground">
+                      On {projectsOf(post).map((project) => project.title).join(", ")}
+                    </p>
+                  )}
                 </div>
                 <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
-                  <span>{post.topic}</span>
+                  <span>{categoryName(post.category)}</span>
                   <span>{post.minutes} min read</span>
                 </p>
               </li>
@@ -123,6 +141,15 @@ for (const post of posts) {
       </Sheet>
     ))
   }
+
+  {/* The case studies the posts are about, so the writing leads to the
+      work */}
+  <Related
+    section="blog"
+    heading="Case studies"
+    groups={[{ label: "Case studies", items: studies.slice(0, 3).map(projectItem), images: true }]}
+    more={{ label: "All projects", href: "/projects" }}
+  />
 
   {/* The posts are the thinking: on to what was made with it */}
   <Ask

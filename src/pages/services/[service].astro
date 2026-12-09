@@ -6,10 +6,11 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
-import Placeholder from "@/components/placeholder.astro";
+import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
+import { categoryName } from "@/config/categories";
+import { postItem, postsAbout, projectItem, projectsFor } from "@/config/links";
 import { processSteps } from "@/config/process";
-import { projectPath, projects } from "@/config/projects";
 import { servicePath, services, type Service } from "@/config/services";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -31,15 +32,11 @@ const { service, index } = Astro.props;
 
 
 const facts = [
+  { label: "Category", value: categoryName(service.category) },
   { label: "Engagement", value: service.engagement },
   { label: "Duration", value: service.duration },
   { label: "Starts with", value: service.startsWith },
 ];
-
-// The projects where this was done, in the order the service names them
-const related = service.related.flatMap(
-  (slug) => projects.find((project) => project.slug === slug) ?? [],
-);
 
 // The services either side of this one in the list, wrapping at the ends
 const previous = services.at(index - 1)!;
@@ -58,7 +55,7 @@ const next = services[(index + 1) % services.length]!;
     titleClass="text-balance"
     lead={service.summary}
   >
-    <FactGrid facts={facts} columns={3} />
+    <FactGrid facts={facts} />
   </PageHeader>
 
   <Sheet id="problem" section="services" part="Problem" heading="The problem" split>
@@ -160,37 +157,14 @@ const next = services[(index + 1) % services.length]!;
     </ul>
   </Sheet>
 
-  {
-    related.length > 0 && (
-      <Sheet
-        id="related"
-        section="services"
-        part="Projects"
-        measure={`${related.length} projects`}
-        heading="Where it's been done"
-      >
-        {/* A cell a project, the whole of it opening the case study */}
-        <ul class="grid gap-px border-t bg-border sm:grid-cols-3">
-          {
-            related.map((project) => (
-              <li class="group relative flex flex-col bg-background">
-                <Placeholder class="aspect-4/3 border-b group-hover:bg-muted" />
-                <div class="flex flex-col gap-1 px-inset py-5">
-                  <p class="type-label text-muted-foreground">{project.kind}</p>
-                  <h3 class="type-title">
-                    <a href={projectPath(project)} class="link-cover">
-                      {project.title}
-                    </a>
-                  </h3>
-                  <p class="text-sm text-muted-foreground">{project.summary}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </Sheet>
-    )
-  }
+  <Related
+    section="services"
+    heading="Where it's been done"
+    groups={[
+      { label: "Projects", items: projectsFor(service).map(projectItem), images: true },
+      { label: "Posts", items: postsAbout(service).map(postItem) },
+    ]}
+  />
 
   <Ask
     section="services"

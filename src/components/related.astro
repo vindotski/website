@@ -1,0 +1,84 @@
+---
+import Placeholder from "@/components/placeholder.astro";
+import Sheet from "@/components/sheet.astro";
+import type { RelatedItem } from "@/config/links";
+import type { SectionId } from "@/config/sections";
+
+// The sheet that points on from a page to what it's related to: the
+// projects where a service was done, the services a project was done
+// under, the posts written about either. One or more groups, each a row of cells, a cell an item, the
+// whole of it the link. A group with nothing in it is left out, and with
+// no groups left the sheet isn't drawn. The links come from
+// src/config/links.ts.
+export interface RelatedGroup {
+  // What the items are: "Projects", "Posts"
+  label: string;
+  items: RelatedItem[];
+  // A panel above each cell where the item's image goes
+  images?: boolean;
+}
+
+type Props = {
+  section: SectionId;
+  heading: string;
+  groups: RelatedGroup[];
+  // A link beside the heading, to the full list
+  more?: { label: string; href: string };
+};
+
+const { section, heading, groups, more } = Astro.props;
+
+const shown = groups.filter((group) => group.items.length > 0);
+const count = shown.reduce((sum, group) => sum + group.items.length, 0);
+// With one group the sheet's own bar and heading say what it is. With
+// more, each group gets a bar
+const bars = shown.length > 1;
+// Empty cells that fill out the last row of three, so the grid's line
+// colour doesn't show as a grey block
+const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
+---
+
+{
+  shown.length > 0 && (
+    <Sheet
+      id="related"
+      section={section}
+      part="Related"
+      measure={bars ? `${count} links` : `${count} ${shown[0]!.label.toLowerCase()}`}
+      heading={heading}
+      more={more}
+    >
+      {shown.map((group) => (
+        <>
+          {bars && (
+            <div class="type-label flex items-center justify-between gap-4 border-t bg-card px-inset py-3 text-muted-foreground">
+              <h3 class="text-foreground">{group.label}</h3>
+              <p>{group.items.length}</p>
+            </div>
+          )}
+          <ul class="grid gap-px border-t bg-border sm:grid-cols-3">
+            {group.items.map((item) => (
+              <li class="group relative flex flex-col bg-background hover:bg-card">
+                {group.images && (
+                  <Placeholder class="aspect-4/3 border-b group-hover:bg-muted" />
+                )}
+                <div class="flex flex-col gap-1 px-inset py-5">
+                  <p class="type-label text-muted-foreground">{item.kind}</p>
+                  <p class="type-title">
+                    <a href={item.href} class="link-cover">
+                      {item.title}
+                    </a>
+                  </p>
+                  <p class="text-sm text-muted-foreground">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+            {Array.from({ length: fill(group.items) }, () => (
+              <li class="bg-background max-sm:hidden" aria-hidden="true" />
+            ))}
+          </ul>
+        </>
+      ))}
+    </Sheet>
+  )
+}

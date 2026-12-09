@@ -6,8 +6,18 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
+import Related from "@/components/related.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
+import { categoryName } from "@/config/categories";
+import {
+  projectItem,
+  projectsOf,
+  serviceItem,
+  servicesOf,
+  stepItem,
+  stepOf,
+} from "@/config/links";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -30,9 +40,12 @@ type Props = { post: Post; index: number };
 const { post, index } = Astro.props;
 
 
+// The process step it's about, where it's about one
+const step = stepOf(post);
+
 const facts = [
   { label: "Published", value: shownDate(post) },
-  { label: "Topic", value: post.topic },
+  { label: "Category", value: categoryName(post.category) },
   { label: "Reading time", value: `${post.minutes} min` },
   { label: "Tags", value: post.tags.join(", ") },
 ];
@@ -164,6 +177,18 @@ const answer = measure(before, after);`;
       </p>
     </div>
   </Sheet>
+
+  {/* What the post is about: its projects, the services behind them and
+      the step of the process */}
+  <Related
+    section="blog"
+    heading="What this is about"
+    groups={[
+      { label: "Projects", items: projectsOf(post).map(projectItem), images: true },
+      { label: "Services", items: servicesOf(post).map(serviceItem) },
+      { label: "Process", items: step ? [stepItem(step)] : [] },
+    ]}
+  />
 
   <Ask
     section="blog"

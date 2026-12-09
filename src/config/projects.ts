@@ -2,10 +2,7 @@
 // them all, the home page shows the first few, and each has a case study
 // at /projects/<slug>. Placeholders until the projects are written.
 
-/** The three kinds of work the case study has to fit: electrical jobs,
- * software built for an employer or client, and things engineered for
- * myself. */
-export type ProjectKind = "Electrical" | "Software" | "Engineering";
+import { tagsIn, type CategoryId, type Tag } from "@/config/categories";
 
 /** A number worth showing, with its unit: 230 V, 1.2 s, 40 users. */
 export interface Measurement {
@@ -47,7 +44,13 @@ export interface CaseStudy {
 export interface Project {
   slug: string;
   title: string;
-  kind: ProjectKind;
+  // The line of work it falls under, and the tools and techniques it used
+  // (src/config/categories.ts)
+  category: CategoryId;
+  tags: Tag[];
+  // The id of the job it was done in (src/config/about.ts), if it was done
+  // in one. Read through src/config/links.ts, which also reads it backwards
+  job?: string;
   year: string;
   summary: string;
   study: CaseStudy;
@@ -98,26 +101,28 @@ const placeholderStudy: CaseStudy = {
   ],
 };
 
-const stub = (number: string, kind: ProjectKind): Project => ({
+const stub = (number: string, category: CategoryId, job?: string): Project => ({
   slug: `project-${number}`,
   title: `Project ${number}`,
-  kind,
+  category,
+  tags: tagsIn(category).slice(0, 3),
+  job,
   year: "Year",
   summary: "A line about what it is and why it mattered.",
   study: placeholderStudy,
 });
 
 export const projects: Project[] = [
-  stub("one", "Software"),
-  stub("two", "Electrical"),
-  stub("three", "Engineering"),
-  stub("four", "Software"),
-  stub("five", "Electrical"),
-  stub("six", "Software"),
-  stub("seven", "Engineering"),
-  stub("eight", "Software"),
-  stub("nine", "Electrical"),
-  stub("ten", "Engineering"),
+  stub("one", "fullstack", "role-one"),
+  stub("two", "electrical", "role-five"),
+  stub("three", "workshop"),
+  stub("four", "frontend", "role-one"),
+  stub("five", "electrical", "role-five"),
+  stub("six", "fullstack", "role-two"),
+  stub("seven", "workshop"),
+  stub("eight", "frontend", "role-two"),
+  stub("nine", "electrical", "role-five"),
+  stub("ten", "product", "role-three"),
 ];
 
 /** How many the home page shows, from the top of the list. */

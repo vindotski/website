@@ -1,11 +1,15 @@
-// The background: who, the work history, formal education and what's in
-// the toolbox. The home page's About section shows the history and the
-// education in short; the About page (/about) shows all of it.
+// The background: who, the work history and formal education. The home
+// page's About section shows the history and the education in short; the
+// About page (/about) shows all of it, and adds the toolbox, which is the
+// list of categories and tags (src/config/categories.ts).
 // Placeholders until the real ones are written.
 
 /** A job. The home page shows its summary; the About page adds what was
  * done there. */
 export interface Job {
+  // What a project names it by, and its anchor on the About page
+  // (/about#<id>)
+  id: string;
   years: string;
   role: string;
   company: string;
@@ -26,12 +30,6 @@ export interface Thread {
   label: string;
   title: string;
   text: string;
-}
-
-/** A group of tools and skills. */
-export interface ToolGroup {
-  name: string;
-  items: string[];
 }
 
 /** A short fact for the block under the introduction. */
@@ -77,11 +75,11 @@ const highlights = [
 ];
 
 export const jobs: Job[] = [
-  { years: "2024 – Present", role: "Role one", company: "Company, City", summary, highlights },
-  { years: "2021 – 2024", role: "Role two", company: "Company, City", summary, highlights },
-  { years: "2018 – 2021", role: "Role three", company: "Company, City", summary, highlights },
-  { years: "2015 – 2018", role: "Role four", company: "Company, City", summary, highlights },
-  { years: "2011 – 2015", role: "Role five", company: "Company, City", summary, highlights },
+  { years: "2024 – Present", id: "role-one", role: "Role one", company: "Company, City", summary, highlights },
+  { years: "2021 – 2024", id: "role-two", role: "Role two", company: "Company, City", summary, highlights },
+  { years: "2018 – 2021", id: "role-three", role: "Role three", company: "Company, City", summary, highlights },
+  { years: "2015 – 2018", id: "role-four", role: "Role four", company: "Company, City", summary, highlights },
+  { years: "2011 – 2015", id: "role-five", role: "Role five", company: "Company, City", summary, highlights },
 ];
 
 export const credentials: Credential[] = [
@@ -90,13 +88,4 @@ export const credentials: Credential[] = [
   { year: "2015", title: "Programme or degree", issuer: "School, City", type: "Education" },
   { year: "2011", title: "Trade qualification", issuer: "Issuing body, City", type: "Trade" },
   { year: "2010", title: "School programme", issuer: "School, City", type: "Education" },
-];
-
-const items = ["Tool or skill", "Tool or skill", "Tool or skill", "Tool or skill"];
-
-export const toolbox: ToolGroup[] = [
-  { name: "Software", items },
-  { name: "Product", items },
-  { name: "Electrical", items },
-  { name: "Workshop", items },
 ];

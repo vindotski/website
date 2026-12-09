@@ -71,6 +71,13 @@ export const steps: Step[] = [
 /** The steps' names, in order. */
 export const processSteps = steps.map((step) => step.name);
 
+/** A step's id: on the Process page its sheet, and with "step-" before it
+ * its row in a case study. */
+export const stepAnchor = (name: string) => name.toLowerCase();
+
+/** Where a step is explained: its sheet on the Process page. */
+export const stepPath = (name: string) => `/process#${stepAnchor(name)}`;
+
 const text = "A sentence on what this rule means in practice and what it rules out.";
 
 export const principles: Principle[] = [

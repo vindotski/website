@@ -1,0 +1,14 @@
+---
+// A row of tags, each set as a comment: "// React". Labels for now, not
+// links: there's no page per tag yet.
+type Props = {
+  tags: readonly string[];
+  class?: string;
+};
+
+const { tags, class: className } = Astro.props;
+---
+
+<ul class:list={["type-label flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground", className]}>
+  {tags.map((tag) => <li>// {tag}</li>)}
+</ul>

@@ -6,15 +6,26 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
+import Related from "@/components/related.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
-import { processSteps } from "@/config/process";
+import TagList from "@/components/tag-list.astro";
+import { categoryName } from "@/config/categories";
+import { processSteps, stepAnchor, stepPath } from "@/config/process";
 import {
   projectPath,
   projects,
   type Project,
 } from "@/config/projects";
-import { servicePath, servicesFor } from "@/config/services";
+import {
+  jobItem,
+  jobOf,
+  jobPath,
+  postItem,
+  postsFor,
+  serviceItem,
+  servicesFor,
+} from "@/config/links";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
@@ -36,18 +47,27 @@ const { project, index } = Astro.props;
 const { study } = project;
 
 
-// The facts under the title, as a drawing's title block
+// The job it was done in, where there was one
+const job = jobOf(project);
+
+// The facts under the title, as a drawing's title block. The role leads
+// to the job's row in the work history
 const facts = [
-  { label: "Kind", value: project.kind },
-  { label: "Role", value: study.role },
+  { label: "Category", value: categoryName(project.category) },
+  { label: "Role", value: study.role, href: job && jobPath(job) },
   { label: "For", value: study.client },
   { label: "Year", value: project.year },
   { label: "Duration", value: study.duration },
   { label: "Status", value: study.status },
 ];
 
-// The services this was done under, for whoever wants the same
-const offered = servicesFor(project.slug);
+// Where the page points on to: the services this was done under, the
+// posts written about it and the job it was done in
+const related = [
+  { label: "Services", items: servicesFor(project).map(serviceItem) },
+  { label: "Posts", items: postsFor(project).map(postItem) },
+  { label: "Work history", items: job ? [jobItem(job)] : [] },
+];
 
 // The projects either side of this one in the list, wrapping at the ends
 const previous = projects.at(index - 1)!;
@@ -67,6 +87,8 @@ const [mainFigure, ...otherFigures] = study.figures;
     titleClass="text-balance"
     lead={project.summary}
   >
+    {/* The tools and techniques it used */}
+    <TagList slot="actions" tags={project.tags} />
     {/* Where the project's main image goes. Hatched until there is one */}
     <Placeholder class="aspect-video border-t md:aspect-21/9" />
     <FactGrid facts={facts} columns={6} />
@@ -157,11 +179,20 @@ const [mainFigure, ...otherFigures] = study.figures;
     <ol class="divide-y border-y">
       {
         processSteps.map((step, number) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2.5rem_8rem_1fr]">
+          // A row has its step's id, so the Process page can link to it,
+          // and its name leads back to the step there
+          <li
+            id={`step-${stepAnchor(step)}`}
+            class="grid scroll-mt-12 grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 target:bg-card sm:grid-cols-[2.5rem_8rem_1fr]"
+          >
             <span class="type-label pt-1 text-muted-foreground">
               {twoDigits(number + 1)}
             </span>
-            <h3 class="type-title">{step}</h3>
+            <h3 class="type-title">
+              <a href={stepPath(step)} class="underline-offset-4 hover:underline">
+                {step}
+              </a>
+            </h3>
             <p class="text-pretty text-muted-foreground max-sm:col-start-2">
               {study.process[number]}
             </p>
@@ -255,6 +286,8 @@ const [mainFigure, ...otherFigures] = study.figures;
     </div>
   </Sheet>
 
+  <Related section="projects" heading="Related" groups={related} />
+
   <Ask
     section="projects"
     heading="Have something like this?"
@@ -264,13 +297,6 @@ const [mainFigure, ...otherFigures] = study.figures;
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
-    {
-      offered.map((service) => (
-        <ButtonLink href={servicePath(service)} variant="secondary">
-          {service.title}
-        </ButtonLink>
-      ))
-    }
   </Ask>
 
   {/* On to another project, or back to the list */}

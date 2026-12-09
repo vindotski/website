@@ -5,6 +5,9 @@ import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
+import TagList from "@/components/tag-list.astro";
+import { categoryName } from "@/config/categories";
+import { postsFor } from "@/config/links";
 import { projectPath, projects } from "@/config/projects";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -20,9 +23,9 @@ import { twoDigits } from "@/lib/format";
   <ol class="divide-y border-t">
     {
       projects.map((project, index) => (
-        // Number, image, name and what it is, then its kind and year
+        // Number, image, name and what it is, then its category and year
         // at the far end. On phones the image runs across the top and
-        // the kind and year sit under the text
+        // the category and year sit under the text
         <li class="relative grid hover:bg-card grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 px-inset py-6 md:grid-cols-[2.5rem_10rem_1fr_2fr_9rem] md:items-center md:gap-x-8">
           <span class="type-label text-muted-foreground max-md:order-1">
             {twoDigits(index + 1)}
@@ -35,12 +38,18 @@ import { twoDigits } from "@/lib/format";
               {project.title}
             </a>
           </h2>
-          <p class="text-muted-foreground max-md:order-1 max-md:col-start-2">
-            {project.summary}
-          </p>
-          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:justify-end">
-            <span>{project.kind}</span>
+          <div class="flex flex-col gap-2 max-md:order-1 max-md:col-start-2">
+            <p class="text-muted-foreground">{project.summary}</p>
+            <TagList tags={project.tags} />
+          </div>
+          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
+            <span>{categoryName(project.category)}</span>
             <span>{project.year}</span>
+            {postsFor(project).length > 0 && (
+              <span>
+                {postsFor(project).length} {postsFor(project).length === 1 ? "post" : "posts"}
+              </span>
+            )}
           </p>
         </li>
       ))

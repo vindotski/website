@@ -8,7 +8,10 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import Sheet from "@/components/sheet.astro";
 import SocialIcon from "@/components/social-icon.astro";
-import { bio, credentials, facts, jobs, threads, toolbox } from "@/config/about";
+import { bio, credentials, facts, jobs, threads } from "@/config/about";
+import { categories, tagsIn } from "@/config/categories";
+import { counted, inCategory, projectsAt, taggedWith } from "@/config/links";
+import { projectPath } from "@/config/projects";
 import { cvPath, email } from "@/config/site";
 
 // The About page: who, in a few paragraphs beside the portrait; the three
@@ -86,11 +89,13 @@ import { cvPath, email } from "@/config/site";
     measure={`${jobs.length} roles`}
     heading="Work history"
   >
-    {/* The home page's rows, with what was done there added */}
+    {/* The home page's rows, with what was done there added, and the
+        projects done in each job. A row has its job's id, so a project
+        can link to it */}
     <ol class="divide-y border-t">
       {
         jobs.map((job) => (
-          <li class="grid gap-3 px-inset py-8 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
+          <li id={job.id} class="grid scroll-mt-12 gap-3 px-inset py-8 target:bg-card md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
             <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
             <div>
               <h3 class="type-title">{job.role}</h3>
@@ -101,6 +106,19 @@ import { cvPath, email } from "@/config/site";
               <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
                 {job.highlights.map((line) => <li class="list-dash">{line}</li>)}
               </ul>
+              {projectsAt(job).length > 0 && (
+                <p class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-sm">
+                  <span class="type-label pt-0.5 text-muted-foreground">Projects</span>
+                  {projectsAt(job).map((project) => (
+                    <a
+                      href={projectPath(project)}
+                      class="underline underline-offset-4 hover:text-muted-foreground"
+                    >
+                      {project.title}
+                    </a>
+                  ))}
+                </p>
+              )}
             </div>
           </li>
         ))
@@ -135,17 +153,40 @@ import { cvPath, email } from "@/config/site";
     id="toolbox"
     section="about"
     part="Toolbox"
-    measure={`${toolbox.length} trays`}
+    measure={`${categories.length} trays`}
     heading="The toolbox"
   >
-    {/* A cell a group, like the trays of a toolbox */}
-    <div class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+    {/* A tray a category, holding its tags: the same two lists the
+        projects and posts are filed under, so each tray says how many
+        of each it holds and each tag how many things carry it. Five
+        trays: the odd one out runs the full width on phones */}
+    <div class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-5">
       {
-        toolbox.map((group) => (
-          <div class="flex flex-col gap-4 bg-background px-inset py-8 lg:px-4">
-            <h3 class="type-label text-muted-foreground">{group.name}</h3>
+        categories.map((category) => (
+          <div class="flex flex-col gap-4 bg-background px-inset py-8 max-lg:last:col-span-2 lg:px-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="type-label">{category.name}</h3>
+              <p class="type-label text-muted-foreground">
+                {counted(inCategory(category.id).projects.length, "project")},{" "}
+                {counted(inCategory(category.id).posts.length, "post")}
+              </p>
+            </div>
             <ul class="flex flex-col gap-1.5 text-sm">
-              {group.items.map((item) => <li>{item}</li>)}
+              {tagsIn(category.id).map((tag) => {
+                const uses = taggedWith(tag);
+                const count = uses.projects.length + uses.posts.length;
+                return (
+                  <li class="flex items-baseline justify-between gap-3">
+                    {tag}
+                    {count > 0 && (
+                      <span class="type-label text-muted-foreground">
+                        <span class="sr-only">used in </span>
+                        {count}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))
