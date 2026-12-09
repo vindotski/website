@@ -8,7 +8,7 @@ import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { categories, categoryName } from "@/config/categories";
-import { projectItem, projectsOf, writtenAbout } from "@/config/links";
+import { counted, inCategory, projectItem, projectsOf, writtenAbout } from "@/config/links";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 
@@ -27,10 +27,11 @@ for (const post of earlier) {
 // The projects with writing behind them, the three written about latest
 const studies = writtenAbout();
 
-// The categories, each with how many posts file under it
+// The categories, each with how many posts and projects file under it
 const counts = categories.map((category) => ({
   name: category.name,
-  count: posts.filter((post) => post.category === category.id).length,
+  postCount: inCategory(category.id).posts.length,
+  projectCount: inCategory(category.id).projects.length,
 }));
 ---
 
@@ -42,14 +43,17 @@ const counts = categories.map((category) => ({
     title="Blog"
     lead="A sentence on what gets written about here and how often."
   >
-    {/* What the posts are about, a cell a category with its count. Five
+    {/* What the posts are about, a cell a category with its posts and
+        the projects filed under the same one. Five
         of them: the odd one out runs the full width on phones */}
     <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-5">
       {
-        counts.map(({ name, count }) => (
-          <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 max-lg:last:col-span-2 lg:px-4">
+        counts.map(({ name, postCount, projectCount }) => (
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-background px-inset py-4 max-lg:last:col-span-2 lg:px-4">
             <dt class="text-sm">{name}</dt>
-            <dd class="type-label text-muted-foreground">{count}</dd>
+            <dd class="type-label text-muted-foreground">
+              {counted(postCount, "post")}, {counted(projectCount, "project")}
+            </dd>
           </div>
         ))
       }

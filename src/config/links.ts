@@ -1,5 +1,5 @@
 import { jobs, type Job } from "@/config/about";
-import { categoryName } from "@/config/categories";
+import { categoryName, type CategoryId, type Tag } from "@/config/categories";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { stepPath, steps, type Step } from "@/config/process";
 import { projectPath, projects, type Project } from "@/config/projects";
@@ -114,6 +114,26 @@ export const stepOf = (post: Post): Step | undefined => stepByPost.get(post.slug
 
 /** The posts about a process step, newest first. */
 export const postsOn = (step: Step): Post[] => posts.filter((post) => stepOf(post) === step);
+
+// Category and tags aren't links from one thing to another: they're labels
+// a thing carries. These say what carries a given one. There's no page per
+// category or tag yet, so for now they're only counted.
+
+/** The projects and posts filed under a category. */
+export const inCategory = (id: CategoryId) => ({
+  projects: projects.filter((project) => project.category === id),
+  posts: posts.filter((post) => post.category === id),
+});
+
+/** The projects and posts that carry a tag. */
+export const taggedWith = (tag: Tag) => ({
+  projects: projects.filter((project) => project.tags.includes(tag)),
+  posts: posts.filter((post) => post.tags.includes(tag)),
+});
+
+/** "1 post", "3 posts": a count with its noun. */
+export const counted = (count: number, noun: string) =>
+  `${count} ${noun}${count === 1 ? "" : "s"}`;
 
 // What the Related sheet (related.astro) draws: one cell of it
 export interface RelatedItem {
