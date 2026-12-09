@@ -1,10 +1,16 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 // shadcn's Button look on a real link. The Button component itself always
 // says role="button", which hides that it's a link, so shadcn recommends
 // its classes on an <a> instead. The icon goes in the "icon" slot, shown
-// before the text, or alone when there is no text
+// before the text, or alone when there is no text.
+//
+// The classes go through cn, as in the Button itself: the base style sets
+// a transparent border and a variant sets its own colour, and without the
+// merge the transparent one wins in the light theme, leaving the outlined
+// button with no outline
 type Props = {
   href: string;
   // Primary is filled; secondary is outlined, for a second action
@@ -24,10 +30,12 @@ const { href, variant = "primary", label, newTab = false } = Astro.props;
 
 <a
   href={href}
-  class={buttonVariants({
-    variant: variants[variant],
-    size: Astro.slots.has("default") ? "lg" : "icon-lg",
-  })}
+  class={cn(
+    buttonVariants({
+      variant: variants[variant],
+      size: Astro.slots.has("default") ? "lg" : "icon-lg",
+    }),
+  )}
   aria-label={label}
   {...newTab && { target: "_blank", rel: "noopener noreferrer" }}
 >
