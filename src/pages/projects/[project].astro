@@ -6,6 +6,7 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
+import Related from "@/components/related.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import TagList from "@/components/tag-list.astro";
@@ -16,7 +17,7 @@ import {
   projects,
   type Project,
 } from "@/config/projects";
-import { servicePath, servicesFor } from "@/config/services";
+import { serviceItem, servicesFor } from "@/config/links";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
@@ -48,8 +49,8 @@ const facts = [
   { label: "Status", value: study.status },
 ];
 
-// The services this was done under, for whoever wants the same
-const offered = servicesFor(project.slug);
+// Where the page points on to: the services this was done under
+const related = [{ label: "Services", items: servicesFor(project).map(serviceItem) }];
 
 // The projects either side of this one in the list, wrapping at the ends
 const previous = projects.at(index - 1)!;
@@ -259,6 +260,8 @@ const [mainFigure, ...otherFigures] = study.figures;
     </div>
   </Sheet>
 
+  <Related section="projects" heading="Related" groups={related} />
+
   <Ask
     section="projects"
     heading="Have something like this?"
@@ -268,13 +271,6 @@ const [mainFigure, ...otherFigures] = study.figures;
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
-    {
-      offered.map((service) => (
-        <ButtonLink href={servicePath(service)} variant="secondary">
-          {service.title}
-        </ButtonLink>
-      ))
-    }
   </Ask>
 
   {/* On to another project, or back to the list */}

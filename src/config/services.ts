@@ -24,7 +24,8 @@ export interface Service {
   process: string[];
   // The client's side of the work: access, people, decisions
   needs: string[];
-  // Slugs of the projects where this was done
+  // Slugs of the projects where this was done. Read through
+  // src/config/links.ts, which also reads it backwards
   related: string[];
   // How it's engaged and how long it tends to take
   engagement: string;
@@ -78,10 +79,6 @@ export const services: Service[] = [
   stub("three", "workshop", ["project-three", "project-seven", "project-ten"]),
   stub("four", "frontend", ["project-eight", "project-one", "project-two"]),
 ];
-
-/** The services a project was done under, in the order they're shown. */
-export const servicesFor = (projectSlug: string) =>
-  services.filter((service) => service.related.includes(projectSlug));
 
 /** Where a service's own page is. */
 export const servicePath = (service: Service) => `/services/${service.slug}`;
