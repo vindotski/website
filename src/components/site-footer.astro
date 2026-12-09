@@ -2,7 +2,7 @@
 import { sections } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
-import { version } from "@/config/version";
+import { commit, version } from "@/config/version";
 
 // The foot of every page: a sitemap in columns (who, the site's pages, the
 // services, the places elsewhere), then a title block, the ruled panel in
@@ -40,10 +40,19 @@ const columns: { name: string; links: Link[]; wide?: boolean }[] = [
   { name: "Elsewhere", links: elsewhere, wide: true },
 ];
 
+const repository = "https://github.com/vindotski/website";
+
 const block: { label: string; value: string; href?: string }[] = [
   { label: "Made by", value: "Ivan Vinski" },
-  { label: "Version", value: version },
-  { label: "Source", value: "vindotski/website", href: "https://github.com/vindotski/website" },
+  // The version is the commit the site was built from, shown short and
+  // linked by its full hash. A build that couldn't tell its commit has
+  // nothing to link to
+  {
+    label: "Version",
+    value: version,
+    href: commit === "unknown" ? undefined : `${repository}/commit/${commit}`,
+  },
+  { label: "Source", value: "vindotski/website", href: repository },
   { label: "Copyright", value: `© ${year}` },
 ];
 
