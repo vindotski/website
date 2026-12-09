@@ -1,9 +1,13 @@
 ---
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
+import ButtonLink from "@/components/button-link.astro";
+import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
+import { email } from "@/config/site";
 
 // The Blog page: every post, newest first. The latest gets a sheet of its
 // own with an image; the rest are rows, grouped by the year they were
@@ -119,4 +123,17 @@ for (const post of posts) {
       </Sheet>
     ))
   }
+
+  {/* The posts are the thinking: on to what was made with it */}
+  <Ask
+    section="blog"
+    heading="Rather see the work?"
+    text="The posts are how I think. The projects are what came of it."
+  >
+    <ButtonLink href="/projects">See the projects</ButtonLink>
+    <ButtonLink href={`mailto:${email}`} variant="secondary">
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+  </Ask>
 </Page>
