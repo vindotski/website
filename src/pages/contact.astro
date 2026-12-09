@@ -1,18 +1,27 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait-teaser.png";
 import Page from "@/layouts/page.astro";
 import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
-import PageHeader from "@/components/page-header.astro";
+import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
 import { facts } from "@/config/about";
+import { projects } from "@/config/projects";
+import { sectionLabel } from "@/config/sections";
 import { cvPath, email } from "@/config/site";
 import { linkTarget, twoDigits } from "@/lib/format";
 
-// The Contact page: the address, large, then the other places to reach
-// me, what helps to put in a first message, what happens after it's sent,
-// and a few facts. No form: nothing to send to and nothing to store, so
-// every way in is a link. Placeholders, apart from the addresses.
+// The Contact page, where every other page leads: the ask and the address
+// beside the portrait, the places to reach me, a way in for each reason
+// to write, what helps to put in a first message, what happens after
+// it's sent, a few facts, and the way back to the work for whoever isn't
+// ready. No form: nothing to send to and nothing to store, so every way
+// in is a link. Placeholders, apart from the addresses.
+
+/** An email link with its subject line filled in. */
+const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 
 interface Channel {
   name: string;
@@ -42,6 +51,36 @@ const channels: Channel[] = [
   },
 ];
 
+// Why someone writes, and the two links that serve each reason. An email
+// link here opens with its subject filled in, so the first message
+// arrives sorted
+const reasons = [
+  {
+    title: "You have a problem to solve",
+    text: "Say what it is. I'll say whether I can help, and which service it falls under.",
+    links: [
+      { label: "Write about a project", href: mailto("A project") },
+      { label: "See the services", href: "/services" },
+    ],
+  },
+  {
+    title: "You're hiring",
+    text: "The CV has the history in a page. Write if the role looks like a fit.",
+    links: [
+      { label: "Download CV (PDF)", href: cvPath },
+      { label: "Write about a role", href: mailto("A role") },
+    ],
+  },
+  {
+    title: "Something else",
+    text: "A question about a post, a project or this site, or just a hello.",
+    links: [
+      { label: "Write to me", href: mailto("Hello") },
+      { label: "Read the blog", href: "/blog" },
+    ],
+  },
+];
+
 const include = [
   "What the problem is, in a few lines",
   "Who it's for and what it costs to leave it",
@@ -54,27 +93,68 @@ const next = [
   { title: "A call", text: "A line on the first conversation: how long, and what it settles." },
   { title: "A proposal", text: "A line on what's sent after it: scope, time and cost." },
 ];
+
+// For whoever isn't ready to write: back to the work
+const onward = [
+  {
+    kind: sectionLabel("projects"),
+    title: "See the work",
+    summary: `${projects.length} case studies, each with its brief, its process and what came of it.`,
+    href: "/projects",
+  },
+  {
+    kind: sectionLabel("services"),
+    title: "See what can be hired",
+    summary: "What each service covers, what it leaves out and how it starts.",
+    href: "/services",
+  },
+  {
+    kind: sectionLabel("process"),
+    title: "See how it goes",
+    summary: "The five steps every piece of work walks through.",
+    href: "/process",
+  },
+];
 ---
 
 {/* Kept out of search results while it holds placeholders */}
 <Page title="Contact" indexable={false} contactBar={false}>
-  {/* The title sheet: the ask and the address, then the ways in */}
-  <PageHeader
-    section="contact"
-    measure={`${channels.length} ways in`}
-    title="Have a problem worth solving?"
-    titleClass="max-w-headline text-balance"
-    lead="Write to me. There's no form: an email is enough to start."
-  >
-    <Fragment slot="actions">
-    {/* Its text is the address, so it can be read and copied where a
-        mail app isn't set up */}
-    <ButtonLink href={`mailto:${email}`}>
-      <MailIcon slot="icon" />
-      {email}
-    </ButtonLink>
-    <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
-    </Fragment>
+  {/* The title sheet: the ask and the address beside the portrait, as on
+      every page's closing sheet, then the ways in */}
+  <Sheet as="header" first section="contact" measure={`${channels.length} ways in`}>
+    <div class="grid md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_300px]">
+      <div class="flex flex-col items-start justify-center gap-8 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+        <div class="flex flex-col items-start gap-4">
+          <h1 class="type-display max-w-headline text-balance md:max-lg:text-5xl!">
+            Have a problem worth solving?
+          </h1>
+          <p class="max-w-lead type-lead text-muted-foreground">
+            Write to me. There's no form: an email is enough to start.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          {/* Its text is the address, so it can be read and copied where
+              a mail app isn't set up */}
+          <ButtonLink href={`mailto:${email}`}>
+            <MailIcon slot="icon" />
+            {email}
+          </ButtonLink>
+          <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
+        </div>
+      </div>
+      {/* Standing on the line above the ways in. Under the text on
+          phones, smaller */}
+      <div class="flex items-end justify-center md:border-l">
+        <Image
+          src={portrait}
+          alt="Ivan Vinski"
+          widths={[240, 300, 500]}
+          sizes="(min-width: 1024px) 300px, (min-width: 768px) 240px, 192px"
+          loading="eager"
+          class="portrait-mask aspect-[4/5] w-full max-w-48 object-cover md:max-w-none"
+        />
+      </div>
+    </div>
     {/* A cell a channel, the whole of it the link */}
     <ul class="grid gap-px border-t bg-border md:grid-cols-3">
       {
@@ -97,7 +177,42 @@ const next = [
         ))
       }
     </ul>
-  </PageHeader>
+  </Sheet>
+
+  {/* A way in for each reason to write */}
+  <Sheet
+    id="reasons"
+    section="contact"
+    part="Reason"
+    measure={`${reasons.length} reasons`}
+    heading="What brings you here?"
+  >
+    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+      {
+        reasons.map((reason, number) => (
+          <li class="flex flex-col gap-10 bg-background px-inset py-8">
+            <p class="type-label text-muted-foreground">{twoDigits(number + 1)}</p>
+            <div class="flex flex-1 flex-col gap-2">
+              <h3 class="type-title">{reason.title}</h3>
+              <p class="text-pretty text-muted-foreground">{reason.text}</p>
+              <ul class="mt-auto flex flex-col items-start gap-1.5 pt-4 text-sm">
+                {reason.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="underline underline-offset-4 hover:text-muted-foreground"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
 
   <Sheet
     id="include"
@@ -127,6 +242,7 @@ const next = [
     part="After"
     measure={`${next.length} steps`}
     heading="What happens next"
+    more={{ label: "The full process", href: "/process" }}
   >
     <ol class="grid gap-px border-t bg-border md:grid-cols-3">
       {
@@ -148,4 +264,11 @@ const next = [
     <h2 id="facts-heading" class="sr-only">Where and when</h2>
     <FactGrid facts={facts} flush />
   </Sheet>
+
+  {/* The page every other one leads to still leads somewhere */}
+  <Related
+    section="contact"
+    heading="Not ready to write?"
+    groups={[{ label: "Pages", items: onward }]}
+  />
 </Page>
