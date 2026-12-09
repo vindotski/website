@@ -1,0 +1,90 @@
+---
+import CornerMarks from "@/components/corner-marks.astro";
+import SectionBar from "@/components/section-bar.astro";
+import type { SectionId } from "@/config/sections";
+
+// One sheet of a page: a box between the frame's rails with a line across
+// the top, a mark on each corner and, usually, a label bar. What goes in
+// the slot runs from rail to rail, so it sets its own side padding
+// (px-inset) and draws its own lines.
+//
+// With `heading`, the sheet draws its heading too: above the content, or
+// beside it with `split`, where `note` adds a line under the heading and
+// the "after" slot takes what runs full width below.
+type Props = {
+  as?: "section" | "header" | "nav" | "div";
+  // The label bar: the section it belongs to, its part and what it holds.
+  // No section, no bar
+  section?: SectionId;
+  part?: string;
+  measure?: string;
+  // Its id, for links to it. The heading's id is "<id>-heading", and the
+  // sheet is labelled by it when there's a heading here or `labelled` says
+  // the content brings one with that id
+  id?: string;
+  labelled?: boolean;
+  // An accessible name where there's no heading (a nav)
+  label?: string;
+  heading?: string;
+  note?: string;
+  split?: boolean;
+  // The first sheet on a page has the nav bar's line above it already
+  first?: boolean;
+  class?: string;
+};
+
+const {
+  as: Tag = "section",
+  section,
+  part,
+  measure,
+  id,
+  labelled = false,
+  label,
+  heading,
+  note,
+  split = false,
+  first = false,
+  class: className,
+} = Astro.props;
+
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+{/* scroll-mt-12 keeps it clear of the nav bar when jumped to */}
+<Tag
+  id={id}
+  class:list={["relative", !first && "border-t", id && "scroll-mt-12", className]}
+  aria-labelledby={heading || labelled ? headingId : undefined}
+  aria-label={label}
+>
+  <CornerMarks />
+  {section && <SectionBar section={section} part={part} measure={measure} />}
+  {
+    heading && split ? (
+      <>
+        <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+          <div class="flex flex-col gap-3">
+            <h2 id={headingId} class="type-heading">
+              {heading}
+            </h2>
+            {note && (
+              <p class="max-w-[32ch] text-pretty text-muted-foreground">{note}</p>
+            )}
+          </div>
+          <slot />
+        </div>
+        <slot name="after" />
+      </>
+    ) : (
+      <>
+        {heading && (
+          <h2 id={headingId} class="type-heading px-inset py-12 md:py-16">
+            {heading}
+          </h2>
+        )}
+        <slot />
+      </>
+    )
+  }
+</Tag>

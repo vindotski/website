@@ -1,0 +1,43 @@
+---
+import Sheet from "@/components/sheet.astro";
+import type { SectionId } from "@/config/sections";
+
+// The title sheet at the top of a page: the label bar, the page's heading
+// and a line under it. What goes in the default slot runs full width below
+// (an image, a row of facts). The "lead" slot replaces the line with
+// something else, and "actions" puts buttons under it.
+type Props = {
+  section: SectionId;
+  part?: string;
+  measure?: string;
+  title: string;
+  // Added to the heading's classes: a width, text-balance
+  titleClass?: string;
+  lead?: string;
+};
+
+const { section, part, measure, title, titleClass, lead } = Astro.props;
+---
+
+<Sheet as="header" first section={section} part={part} measure={measure}>
+  <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+    <h1 class:list={["type-display", titleClass]}>{title}</h1>
+    {
+      Astro.slots.has("lead") ? (
+        <slot name="lead" />
+      ) : (
+        lead && (
+          <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">{lead}</p>
+        )
+      )
+    }
+    {
+      Astro.slots.has("actions") && (
+        <div class="flex flex-wrap gap-3 pt-2">
+          <slot name="actions" />
+        </div>
+      )
+    }
+  </div>
+  <slot />
+</Sheet>

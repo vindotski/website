@@ -1,11 +1,9 @@
 ---
-import Base from "@/layouts/base.astro";
+import Page from "@/layouts/page.astro";
 import ButtonLink from "@/components/button-link.astro";
-import CornerMarks from "@/components/corner-marks.astro";
+import PageHeader from "@/components/page-header.astro";
+import Sheet from "@/components/sheet.astro";
 import MailIcon from "@/components/mail-icon.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
 
@@ -20,78 +18,64 @@ const dashed =
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="Services" indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <div class="sm:border-x">
-        <header class="relative">
-          <CornerMarks />
-          <SectionBar section="services" measure={`${services.length} services`} />
-          <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-            <h1 class="type-display">Services</h1>
-            <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
-              A sentence on what I can be hired for and how the work usually
-              starts.
-            </p>
-          </div>
-        </header>
+<Page title="Services" indexable={false}>
+  <PageHeader
+    section="services"
+    measure={`${services.length} services`}
+    title="Services"
+    lead="A sentence on what I can be hired for and how the work usually starts."
+  >
+  </PageHeader>
 
-        {/* A row a service: its number, what it is, what it covers and how
-            it's engaged. The whole row opens the service's own page */}
-        <ol class="divide-y border-t">
-          {
-            services.map((service, index) => (
-              <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-4 px-inset py-8 hover:bg-card md:grid-cols-[2.5rem_1.2fr_1fr_9rem] md:gap-x-8 md:py-10">
-                <span class="type-label pt-1.5 text-muted-foreground">
-                  {sheet(index + 1)}
-                </span>
-                <div class="flex flex-col gap-1">
-                  <h2 class="type-title">
-                    {/* The link's ::after covers the row, so all of it is the link */}
-                    <a href={servicePath(service)} class="after:absolute after:inset-0">
-                      {service.title}
-                    </a>
-                  </h2>
-                  <p class="text-muted-foreground">{service.summary}</p>
-                </div>
-                <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-md:col-start-2">
-                  {service.includes.map((line) => <li class={dashed}>{line}</li>)}
-                </ul>
-                <p class="type-label flex gap-4 text-muted-foreground max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
-                  <span>{service.engagement}</span>
-                  <span>{service.duration}</span>
-                </p>
-              </li>
-            ))
-          }
-        </ol>
-
-        {/* The way to ask, for whoever read this far */}
-        <section class="relative border-t" aria-labelledby="ask-heading">
-          <CornerMarks />
-          <SectionBar section="services" part="Ask" />
-          <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-            <div class="flex flex-col gap-3">
-              <h2 id="ask-heading" class="type-heading">Not sure which one fits?</h2>
-              <p class="max-w-[50ch] text-pretty text-muted-foreground">
-                Say what the problem is and I'll say which of these it is, or
-                that it's none of them.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <ButtonLink href={`mailto:${email}`}>
-                <MailIcon slot="icon" />
-                {email}
-              </ButtonLink>
-              <ButtonLink href="/process" variant="secondary">
-                See how I work
-              </ButtonLink>
-            </div>
+  {/* A row a service: its number, what it is, what it covers and how
+      it's engaged. The whole row opens the service's own page */}
+  <ol class="divide-y border-t">
+    {
+      services.map((service, index) => (
+        <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-4 px-inset py-8 hover:bg-card md:grid-cols-[2.5rem_1.2fr_1fr_9rem] md:gap-x-8 md:py-10">
+          <span class="type-label pt-1.5 text-muted-foreground">
+            {sheet(index + 1)}
+          </span>
+          <div class="flex flex-col gap-1">
+            <h2 class="type-title">
+              {/* The link's ::after covers the row, so all of it is the link */}
+              <a href={servicePath(service)} class="after:absolute after:inset-0">
+                {service.title}
+              </a>
+            </h2>
+            <p class="text-muted-foreground">{service.summary}</p>
           </div>
-        </section>
+          <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-md:col-start-2">
+            {service.includes.map((line) => <li class={dashed}>{line}</li>)}
+          </ul>
+          <p class="type-label flex gap-4 text-muted-foreground max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
+            <span>{service.engagement}</span>
+            <span>{service.duration}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+
+  {/* The way to ask, for whoever read this far */}
+  <Sheet id="ask" section="services" part="Ask" labelled>
+    <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
+      <div class="flex flex-col gap-3">
+        <h2 id="ask-heading" class="type-heading">Not sure which one fits?</h2>
+        <p class="max-w-[50ch] text-pretty text-muted-foreground">
+          Say what the problem is and I'll say which of these it is, or
+          that it's none of them.
+        </p>
       </div>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+      <div class="flex flex-wrap gap-3">
+        <ButtonLink href={`mailto:${email}`}>
+          <MailIcon slot="icon" />
+          {email}
+        </ButtonLink>
+        <ButtonLink href="/process" variant="secondary">
+          See how I work
+        </ButtonLink>
+      </div>
+    </div>
+  </Sheet>
+</Page>

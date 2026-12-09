@@ -1,5 +1,5 @@
 ---
-import Base from "@/layouts/base.astro";
+import Page from "@/layouts/page.astro";
 import AboutSection from "@/components/about-section.astro";
 import ButtonLink from "@/components/button-link.astro";
 import ContactBand from "@/components/contact-band.astro";
@@ -7,61 +7,46 @@ import PostsGrid from "@/components/posts-grid.astro";
 import ProcessSteps from "@/components/process-steps.astro";
 import ProjectRows from "@/components/project-rows.astro";
 import ServicesList from "@/components/services-list.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
 
 // The home page: the nav bar, the introduction as the first screen, and a
 // short version of every section below it. Each section also has a page of
 // its own, which the nav links to. Indexable, so it has real text for search engines
 ---
 
-<Base>
-  {/* The dark theme, filling the screen. One background under the main
-      area and the footer, so no seam shows between them */}
-  <div
-    id="top"
-    class="dark flex flex-1 flex-col bg-background text-foreground"
+<Page id="top">
+  {/* The first screen. svh is the height with
+      the phone toolbars showing, so it never hides under them or jumps
+      on scroll */}
+  <section
+    class="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-6 px-inset py-12 text-center short-landscape:gap-3 short-landscape:py-4"
+    aria-label="Introduction"
   >
-    <SiteNav />
-    <main class="flex-1">
-      {/* The first screen, inside the frame's rails. svh is the height with
-          the phone toolbars showing, so it never hides under them or jumps
-          on scroll */}
-      <section
-        class="mx-auto w-full max-w-content sm:px-gutter"
-        aria-label="Introduction"
-      >
-        <div class="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-6 px-inset py-12 text-center sm:border-x short-landscape:gap-3 short-landscape:py-4">
-          {/* A status tag, as on a part: a mark, the name and the role */}
-          <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
-            <span class="size-1.5 bg-foreground" aria-hidden="true"></span>
-            Ivan Vinski
-            <span aria-hidden="true">/</span>
-            <span class="text-foreground">Product Person</span>
-          </p>
-          <h1 class="type-display max-w-[18ch] text-balance short-landscape:text-[min(2.25rem,9svh)]">
-            Electrician by trade, engineer by work, product by mindset.
-          </h1>
-          <p class="text-muted-foreground">
-            Frontend specialist with a generalist streak.
-          </p>
-          <div class="flex flex-wrap justify-center gap-3 pt-2">
-            {/* Both stay on this page: down to the projects, or to the
-                contact details at the foot */}
-            <ButtonLink href="#projects">See the projects</ButtonLink>
-            <ButtonLink href="#contact" variant="secondary">
-              Get in touch
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-      <ProjectRows />
-      <ServicesList />
-      <AboutSection />
-      <ProcessSteps />
-      <PostsGrid />
-      <ContactBand />
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+    {/* A status tag, as on a part: a mark, the name and the role */}
+    <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
+      <span class="size-1.5 bg-foreground" aria-hidden="true"></span>
+      Ivan Vinski
+      <span aria-hidden="true">/</span>
+      <span class="text-foreground">Product Person</span>
+    </p>
+    <h1 class="type-display max-w-[18ch] text-balance short-landscape:text-[min(2.25rem,9svh)]">
+      Electrician by trade, engineer by work, product by mindset.
+    </h1>
+    <p class="text-muted-foreground">
+      Frontend specialist with a generalist streak.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      {/* Both stay on this page: down to the projects, or to the
+          contact details at the foot */}
+      <ButtonLink href="#projects">See the projects</ButtonLink>
+      <ButtonLink href="#contact" variant="secondary">
+        Get in touch
+      </ButtonLink>
+    </div>
+  </section>
+  <ProjectRows />
+  <ServicesList />
+  <AboutSection />
+  <ProcessSteps />
+  <PostsGrid />
+  <ContactBand />
+</Page>

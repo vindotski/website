@@ -2,9 +2,8 @@
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import ButtonLink from "@/components/button-link.astro";
-import CornerMarks from "@/components/corner-marks.astro";
 import MailIcon from "@/components/mail-icon.astro";
-import SectionBar from "@/components/section-bar.astro";
+import Sheet from "@/components/sheet.astro";
 import { email } from "@/config/site";
 
 // The end of the page: the heading asks, the line under it offers, and the
@@ -17,55 +16,53 @@ import { email } from "@/config/site";
 // words and closes on the person to write to.
 ---
 
-<div id="contact" class="scroll-mt-12">
-  <div class="mx-auto w-full max-w-content sm:px-gutter">
-    {/* As tall as the first screen: the screen less the bar. The ask sits in
-        the middle of it */}
-    <div class="relative flex min-h-[calc(100svh-3rem)] flex-col border-t sm:border-x">
-      <CornerMarks />
-      <SectionBar section="contact" />
-      {/* Text beside the portrait from tablet width, or on a phone held
-          sideways. On phones the portrait sits on top of the text */}
-      <section
-        class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-10 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 lg:grid-cols-[1fr_380px] lg:gap-12"
-        aria-labelledby="contact-heading"
-      >
-        <div class="flex flex-col items-start gap-8 self-stretch split:self-auto">
-          <div class="flex flex-col items-start gap-4">
-            {/* A size down on tablets, where the portrait leaves the text a
-                narrow column and the full size breaks into four lines */}
-            <h2
-              id="contact-heading"
-              class="type-display max-w-[16ch] text-balance md:max-lg:text-5xl!"
-            >
-              Have a problem worth solving?
-            </h2>
-            <p class="text-muted-foreground">
-              I'll help you find the smallest thing that proves it.
-            </p>
-          </div>
-          {/* The same button as on the first screen. Its text is the address,
-              so it can be read and copied where a mail app isn't set up */}
-          <ButtonLink href={`mailto:${email}`}>
-            <MailIcon slot="icon" />
-            {email}
-          </ButtonLink>
-        </div>
-        {/* Phones: on top of the text, taking the height the text and the
-            title block leave, as a size container for the photo. From
-            `split` the wrapper steps aside */}
-        <div class="order-first -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
-          {/* At the end of the page, so it loads when it's near. The file is
-              500px wide, so that's the largest size offered */}
-          <Image
-            src={portrait}
-            alt="Ivan Vinski"
-            widths={[280, 380, 500]}
-            sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
-            class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
-          />
-        </div>
-      </section>
+{/* As tall as the first screen: the screen less the bar. The ask sits in
+    the middle of it */}
+<Sheet
+  id="contact"
+  section="contact"
+  labelled
+  class="flex min-h-[calc(100svh-3rem)] flex-col"
+>
+  {/* Text beside the portrait from tablet width, or on a phone held
+      sideways. On phones the portrait sits on top of the text */}
+  <div
+    class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-10 split:grid split:items-center short-landscape:grid-cols-[1fr_200px] short-landscape:gap-8 md:grid-cols-[1fr_280px] md:gap-8 lg:grid-cols-[1fr_380px] lg:gap-12"
+  >
+    <div class="flex flex-col items-start gap-8 self-stretch split:self-auto">
+      <div class="flex flex-col items-start gap-4">
+        {/* A size down on tablets, where the portrait leaves the text a
+            narrow column and the full size breaks into four lines */}
+        <h2
+          id="contact-heading"
+          class="type-display max-w-[16ch] text-balance md:max-lg:text-5xl!"
+        >
+          Have a problem worth solving?
+        </h2>
+        <p class="text-muted-foreground">
+          I'll help you find the smallest thing that proves it.
+        </p>
+      </div>
+      {/* The same button as on the first screen. Its text is the address,
+          so it can be read and copied where a mail app isn't set up */}
+      <ButtonLink href={`mailto:${email}`}>
+        <MailIcon slot="icon" />
+        {email}
+      </ButtonLink>
+    </div>
+    {/* Phones: on top of the text, taking the height the text and the
+        title block leave, as a size container for the photo. From
+        `split` the wrapper steps aside */}
+    <div class="order-first -mb-6 flex min-h-40 flex-[1_1_0] items-end justify-center self-stretch [container-type:size] split:contents">
+      {/* At the end of the page, so it loads when it's near. The file is
+          500px wide, so that's the largest size offered */}
+      <Image
+        src={portrait}
+        alt="Ivan Vinski"
+        widths={[280, 380, 500]}
+        sizes="(min-width: 1024px) 380px, (min-width: 768px) 280px, 100vw"
+        class="portrait-mask size-[min(100cqw,100cqh,480px)] object-cover grayscale split:aspect-[4/5] split:h-auto split:w-full split:grayscale-0 short-landscape:max-h-[calc(100svh-112px)]"
+      />
     </div>
   </div>
-</div>
+</Sheet>

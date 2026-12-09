@@ -1,9 +1,6 @@
 ---
-import Base from "@/layouts/base.astro";
-import CornerMarks from "@/components/corner-marks.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
+import Page from "@/layouts/page.astro";
+import PageHeader from "@/components/page-header.astro";
 import { projectPath, projects } from "@/config/projects";
 
 // The Projects page: every project as one row of a list, with its image, in the page's frame.
@@ -12,50 +9,38 @@ import { projectPath, projects } from "@/config/projects";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="Projects" indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <div class="relative sm:border-x">
-        <CornerMarks />
-        <SectionBar section="projects" measure={`${projects.length} projects`} />
-        <h1 class="type-display px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-          Projects
-        </h1>
-        <ol class="divide-y border-t">
-          {
-            projects.map((project, index) => (
-              // Number, image, name and what it is, then its kind and year
-              // at the far end. On phones the image runs across the top and
-              // the kind and year sit under the text
-              <li class="relative grid hover:bg-card grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 px-inset py-6 md:grid-cols-[2.5rem_10rem_1fr_2fr_9rem] md:items-center md:gap-x-8">
-                <span class="type-label text-muted-foreground max-md:order-1">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {/* Where the project's image goes. Hatched until there is one */}
-                <div
-                  class="hatch aspect-video border bg-card max-md:col-span-2 max-md:mb-3 md:aspect-4/3"
-                  aria-hidden="true"
-                ></div>
-                <h2 class="type-title max-md:order-1">
-                  {/* The link's ::after covers the row, so all of it is the link */}
-                  <a href={projectPath(project)} class="after:absolute after:inset-0">
-                    {project.title}
-                  </a>
-                </h2>
-                <p class="text-muted-foreground max-md:order-1 max-md:col-start-2">
-                  {project.summary}
-                </p>
-                <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:justify-end">
-                  <span>{project.kind}</span>
-                  <span>{project.year}</span>
-                </p>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+<Page title="Projects" indexable={false}>
+  <PageHeader section="projects" measure={`${projects.length} projects`} title="Projects" />
+  <ol class="divide-y border-t">
+    {
+      projects.map((project, index) => (
+        // Number, image, name and what it is, then its kind and year
+        // at the far end. On phones the image runs across the top and
+        // the kind and year sit under the text
+        <li class="relative grid hover:bg-card grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 px-inset py-6 md:grid-cols-[2.5rem_10rem_1fr_2fr_9rem] md:items-center md:gap-x-8">
+          <span class="type-label text-muted-foreground max-md:order-1">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          {/* Where the project's image goes. Hatched until there is one */}
+          <div
+            class="hatch aspect-video border bg-card max-md:col-span-2 max-md:mb-3 md:aspect-4/3"
+            aria-hidden="true"
+          ></div>
+          <h2 class="type-title max-md:order-1">
+            {/* The link's ::after covers the row, so all of it is the link */}
+            <a href={projectPath(project)} class="after:absolute after:inset-0">
+              {project.title}
+            </a>
+          </h2>
+          <p class="text-muted-foreground max-md:order-1 max-md:col-start-2">
+            {project.summary}
+          </p>
+          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:justify-end">
+            <span>{project.kind}</span>
+            <span>{project.year}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</Page>

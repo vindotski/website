@@ -1,13 +1,9 @@
 ---
-import CornerMarks from "@/components/corner-marks.astro";
-import SectionBar from "@/components/section-bar.astro";
+import Sheet from "@/components/sheet.astro";
 import type { SectionId } from "@/config/sections";
 
-// One section of the page, as a box in the page's frame: side rails, a
-// line across the top with a mark on each corner, a label bar and the
-// heading. What goes in the slot runs from rail to rail, so it sets its
-// own side padding (px-inset) and draws its own lines.
-// scroll-mt-12 keeps it clear of the nav bar when jumped to.
+// One section of the home page: a sheet with the section's label bar and
+// its heading, a little tighter under the heading than a sheet's own.
 type Props = {
   id: SectionId;
   heading: string;
@@ -18,17 +14,9 @@ type Props = {
 const { id, heading, measure } = Astro.props;
 ---
 
-<section
-  id={id}
-  class="mx-auto w-full max-w-content scroll-mt-12 sm:px-gutter"
-  aria-labelledby={`${id}-heading`}
->
-  <div class="relative border-t sm:border-x">
-    <CornerMarks />
-    <SectionBar section={id} measure={measure} />
-    <h2 id={`${id}-heading`} class="type-heading px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-      {heading}
-    </h2>
-    <slot />
-  </div>
-</section>
+<Sheet id={id} section={id} measure={measure} labelled>
+  <h2 id={`${id}-heading`} class="type-heading px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+    {heading}
+  </h2>
+  <slot />
+</Sheet>

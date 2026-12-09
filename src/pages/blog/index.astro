@@ -1,9 +1,7 @@
 ---
-import Base from "@/layouts/base.astro";
-import CornerMarks from "@/components/corner-marks.astro";
-import SectionBar from "@/components/section-bar.astro";
-import SiteFooter from "@/components/site-footer.astro";
-import SiteNav from "@/components/site-nav.astro";
+import Page from "@/layouts/page.astro";
+import PageHeader from "@/components/page-header.astro";
+import Sheet from "@/components/sheet.astro";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 
 // The Blog page: every post, newest first. The latest gets a sheet of its
@@ -26,110 +24,101 @@ for (const post of posts) {
 ---
 
 {/* Kept out of search results while it holds placeholders */}
-<Base title="Blog" indexable={false}>
-  <div class="dark flex flex-1 flex-col bg-background text-foreground">
-    <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
-      <div class="sm:border-x">
-        <header class="relative">
-          <CornerMarks />
-          <SectionBar section="blog" measure={`${posts.length} posts`} />
-          <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-            <h1 class="type-display">Blog</h1>
-            <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
-              A sentence on what gets written about here and how often.
-            </p>
+<Page title="Blog" indexable={false}>
+  <PageHeader
+    section="blog"
+    measure={`${posts.length} posts`}
+    title="Blog"
+    lead="A sentence on what gets written about here and how often."
+  >
+    {/* What the posts are about, a cell a topic with its count */}
+    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+      {
+        [...topics].map(([topic, count]) => (
+          <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 lg:px-4">
+            <dt class="text-sm">{topic}</dt>
+            <dd class="type-label text-muted-foreground">{count}</dd>
           </div>
-          {/* What the posts are about, a cell a topic with its count */}
-          <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-            {
-              [...topics].map(([topic, count]) => (
-                <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 lg:px-4">
-                  <dt class="text-sm">{topic}</dt>
-                  <dd class="type-label text-muted-foreground">{count}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </header>
+        ))
+      }
+    </dl>
+  </PageHeader>
 
-        {/* The latest post, large: text on the left, its image on the right
-            (under the text on phones) */}
-        {
-          latest && (
-            <section class="relative border-t" aria-labelledby="latest-heading">
-              <CornerMarks />
-              <SectionBar section="blog" part="Latest" />
-              <article class="group relative grid md:grid-cols-2">
-                <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
-                  <p class="type-label flex justify-between gap-4 text-muted-foreground">
-                    <time datetime={latest.date}>{shownDate(latest)}</time>
-                    <span>{latest.topic}</span>
-                  </p>
-                  <div class="flex flex-col gap-3">
-                    <h2 id="latest-heading" class="type-heading">
-                      {/* The link's ::after covers the sheet, so all of it is the link */}
-                      <a href={postPath(latest)} class="after:absolute after:inset-0">
-                        {latest.title}
-                      </a>
-                    </h2>
-                    <p class="max-w-[44ch] text-pretty text-muted-foreground">
-                      {latest.summary}
-                    </p>
-                    <p class="type-label pt-2 text-muted-foreground">
-                      {latest.minutes} min read
-                    </p>
-                  </div>
-                </div>
-                {/* Where the post's image goes. Hatched until there is one */}
-                <div
-                  class="hatch min-h-48 border-t bg-card group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l"
-                  aria-hidden="true"
-                />
-              </article>
-            </section>
-          )
-        }
-
-        {/* The rest, a sheet a year */}
-        {
-          [...years].map(([year, list]) => (
-            <section class="relative border-t" aria-labelledby={`year-${year}`}>
-              <CornerMarks />
-              <SectionBar section="blog" part={year} measure={`${list.length} posts`} />
-              <h2 id={`year-${year}`} class="sr-only">
-                Posts from {year}
+  {/* The latest post, large: text on the left, its image on the right
+      (under the text on phones) */}
+  {
+    latest && (
+      <Sheet id="latest" section="blog" part="Latest" labelled>
+        <article class="group relative grid md:grid-cols-2">
+          <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
+            <p class="type-label flex justify-between gap-4 text-muted-foreground">
+              <time datetime={latest.date}>{shownDate(latest)}</time>
+              <span>{latest.topic}</span>
+            </p>
+            <div class="flex flex-col gap-3">
+              <h2 id="latest-heading" class="type-heading">
+                {/* The link's ::after covers the sheet, so all of it is the link */}
+                <a href={postPath(latest)} class="after:absolute after:inset-0">
+                  {latest.title}
+                </a>
               </h2>
-              {/* Date, title and summary, then the topic and the reading
-                  time at the far end. On phones those sit under the text */}
-              <ol class="divide-y">
-                {
-                  list.map((post) => (
-                    <li class="relative grid gap-x-8 gap-y-2 px-inset py-6 hover:bg-card md:grid-cols-[8rem_1fr_9rem] md:items-baseline">
-                      <p class="type-label text-muted-foreground">
-                        <time datetime={post.date}>{shownDate(post)}</time>
-                      </p>
-                      <div class="flex flex-col gap-1">
-                        <h3 class="type-title">
-                          <a href={postPath(post)} class="after:absolute after:inset-0">
-                            {post.title}
-                          </a>
-                        </h3>
-                        <p class="text-pretty text-muted-foreground">{post.summary}</p>
-                      </div>
-                      <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
-                        <span>{post.topic}</span>
-                        <span>{post.minutes} min read</span>
-                      </p>
-                    </li>
-                  ))
-                }
-              </ol>
-            </section>
-          ))
-        }
-      </div>
-    </main>
-    <SiteFooter />
-  </div>
-</Base>
+              <p class="max-w-[44ch] text-pretty text-muted-foreground">
+                {latest.summary}
+              </p>
+              <p class="type-label pt-2 text-muted-foreground">
+                {latest.minutes} min read
+              </p>
+            </div>
+          </div>
+          {/* Where the post's image goes. Hatched until there is one */}
+          <div
+            class="hatch min-h-48 border-t bg-card group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l"
+            aria-hidden="true"
+          />
+        </article>
+      </Sheet>
+    )
+  }
+
+  {/* The rest, a sheet a year */}
+  {
+    [...years].map(([year, list]) => (
+      <Sheet
+        id={`year-${year}`}
+        section="blog"
+        part={year}
+        measure={`${list.length} posts`}
+        labelled
+      >
+        <h2 id={`year-${year}-heading`} class="sr-only">
+          Posts from {year}
+        </h2>
+        {/* Date, title and summary, then the topic and the reading
+            time at the far end. On phones those sit under the text */}
+        <ol class="divide-y">
+          {
+            list.map((post) => (
+              <li class="relative grid gap-x-8 gap-y-2 px-inset py-6 hover:bg-card md:grid-cols-[8rem_1fr_9rem] md:items-baseline">
+                <p class="type-label text-muted-foreground">
+                  <time datetime={post.date}>{shownDate(post)}</time>
+                </p>
+                <div class="flex flex-col gap-1">
+                  <h3 class="type-title">
+                    <a href={postPath(post)} class="after:absolute after:inset-0">
+                      {post.title}
+                    </a>
+                  </h3>
+                  <p class="text-pretty text-muted-foreground">{post.summary}</p>
+                </div>
+                <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
+                  <span>{post.topic}</span>
+                  <span>{post.minutes} min read</span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </Sheet>
+    ))
+  }
+</Page>
