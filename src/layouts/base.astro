@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 import { isProduction } from "@/config/site";
+import { themeScript } from "@/config/theme-script";
 import "@/styles/global.css";
 
 type Props = {
@@ -29,6 +30,9 @@ const fullTitle = title
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Light or dark, whichever the visitor's system asks for */}
     <meta name="color-scheme" content="light dark" />
+    {/* The site's one script: it applies a theme the visitor picked, before
+        the page is drawn. Written in as it is, not bundled */}
+    <script is:inline set:html={themeScript} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta

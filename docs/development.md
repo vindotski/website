@@ -65,7 +65,7 @@ src/
   config/site.ts      The site's address and the production check
   lib/utils.ts        cn
 public/               The icons, served as they are
-scripts/check.ts      Checks the built pages: no scripts, no outside requests, no broken links
+scripts/check.ts      Checks the built pages: no script but the theme switch, no outside requests, no broken links
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
 docs/                 These docs, the roadmap and the decision records
 .github/              CI, Dependabot, issue and pull request templates
@@ -77,7 +77,7 @@ The root holds more than the site, so three tools are told where the site is: `t
 ## Astro
 
 - **Static.** `pnpm build` writes every page to `dist/` as HTML. There's no server, and nothing is decided per request.
-- **`.astro` files** make the pages and components. They run while the site is built and send no JavaScript to the browser; the teaser has none.
+- **`.astro` files** make the pages and components. They run while the site is built and send no JavaScript to the browser. The site's one script, the theme switch, is written into the page by hand (decision 12).
 - **React** ([`@astrojs/react`](https://docs.astro.build/en/guides/integrations-guide/react/)) is for shadcn's components. One runs in the browser only where a page gives it a `client:` directive, such as `client:load`. Until then, React adds nothing to a page.
 - **Fonts.** Geist and Geist Mono are set up in [`astro.config.ts`](../astro.config.ts) (`fonts`). Astro downloads them when it builds and serves them from the site, as the CSS variables `--font-geist` and `--font-geist-mono`.
 - **Images** in `src/assets/` go through Astro's `<Image>`, which converts them to WebP at the widths asked for. The portrait is 500px wide, so that's the largest it's offered at.
@@ -113,7 +113,7 @@ There's no gate, no content and no analytics (decision 4). The full site that ha
 
 Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles/global.css). Tailwind runs as a Vite plugin (`@tailwindcss/vite`). There are no CSS Modules.
 
-- **Look.** shadcn's semantic tokens (`bg-background`, `text-muted-foreground`, …) from the `base-nova` preset: neutral, Geist, square corners. The theme follows the visitor's system: the tokens are light by default and take their dark values under `prefers-color-scheme: dark`, in `global.css`, and Tailwind's `dark:` variant follows the same query. There's no class and no switch, since a switch that remembers its setting needs JavaScript. In the light theme `--card` and `--muted` are a step off the background, as in the dark one, so a hatched panel and a hovered row show against the page.
+- **Look.** shadcn's semantic tokens (`bg-background`, `text-muted-foreground`, …) from the `base-nova` preset: neutral, Geist, square corners. The theme follows the visitor's system unless they pick one with the switch in the nav bar (decision 12). Each colour token in `global.css` is one `light-dark(light, dark)` value, which follows `color-scheme`: `light dark` by default, and `light` or `dark` when `<html>` carries `data-theme`. The switch steps through Auto, Light and Dark; the script that works it ([`src/config/theme-script.ts`](../src/config/theme-script.ts)) keeps the pick in `localStorage` and applies it before the page is drawn. Tailwind's `dark:` variant follows the same rule. In the light theme `--card` and `--muted` are a step off the background, as in the dark one, so a hatched panel and a hovered row show against the page.
 - **Components.** shadcn's `button` is in [`src/components/ui/`](../src/components/ui). Add more with `pnpm dlx shadcn@latest add`, run at the repository root; [`components.json`](../components.json) tells it where things are.
 - **Type.** Five styles, defined as utilities in `global.css`: `type-label` (annotations: dates, numbers, section labels), `type-display` (a full-screen headline), `type-heading` (a sheet's heading), `type-title` (one item's title) and `type-lead` (a paragraph a size up: the line under a title, the sentence that opens a sheet). Body text is the default size, and `text-sm` is for secondary lines. Text is given one of four widths, in its own characters: `max-w-headline` (18) for a display heading, `max-w-note` (32) for a line beside a heading, `max-w-lead` (50) for the line under a title, and `max-w-text` (60) for body text.
 - **The frame.** Every page is [`layouts/page.astro`](../src/layouts/page.astro): the nav bar, the main area and the footer. From `sm` the main area sits between two side rails at the content's edges, drawn once by the layout (`sm:border-x` inside `max-w-content sm:px-gutter`); the nav and the footer draw their own part, so the lines join up. Phones have no rails.
