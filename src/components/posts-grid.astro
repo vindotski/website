@@ -1,11 +1,10 @@
 ---
 import Section from "@/components/section.astro";
-import { latestCount, posts, shownDate } from "@/config/posts";
+import { latestCount, postPath, posts, shownDate } from "@/config/posts";
 
 // The latest posts as an even grid of text cards, all one size, ruled
-// like cells in a table. The Blog page lists every post. Placeholders
-// until the posts are written; a card isn't a link yet, since there's no
-// page to open.
+// like cells in a table. The whole card opens the post's page, and the
+// Blog page lists every post. Placeholders until the posts are written.
 const latest = posts.slice(0, latestCount);
 ---
 
@@ -15,12 +14,17 @@ const latest = posts.slice(0, latestCount);
   <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
     {
       latest.map((post) => (
-        <li class="flex min-h-56 flex-col gap-6 bg-background px-inset py-8">
+        <li class="relative flex min-h-56 flex-col gap-6 bg-background px-inset py-8 hover:bg-card">
           <p class="type-label text-muted-foreground">
             <time datetime={post.date}>{shownDate(post)}</time>
           </p>
           <div class="flex flex-col gap-1">
-            <h3 class="type-title">{post.title}</h3>
+            <h3 class="type-title">
+              {/* The link's ::after covers the card, so all of it is the link */}
+              <a href={postPath(post)} class="after:absolute after:inset-0">
+                {post.title}
+              </a>
+            </h3>
             <p class="text-sm text-muted-foreground">{post.summary}</p>
           </div>
           {/* Pushed to the bottom edge, so the tags line up across a row */}

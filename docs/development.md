@@ -46,7 +46,9 @@ src/
       [service].astro A service's own page: /services/<slug>
     about.astro       The About page
     process.astro     The Process page: a sheet for each step
-    blog.astro        The Blog page: every post, by year
+    blog/
+      index.astro     The Blog page: every post, by year
+      [post].astro    A post's own page: /blog/<slug>
     [section].astro   A stub page for the section left: /contact
     404.astro         Every other path
     robots.txt.ts sitemap.xml.ts
@@ -94,7 +96,7 @@ Every project has a case study at `/projects/<slug>`, built from [`projects/[pro
 
 [`process.astro`](../src/pages/process.astro) is the Process page: the ring ([`process-ring.astro`](../src/components/process-ring.astro), shared with the home page) and an index of the five steps, a sheet for each step with the question it answers, what gets done and what comes out, four placeholder principles, and a closing part. The steps live in [`process.ts`](../src/config/process.ts), which the home page, the case studies and the service pages read too.
 
-[`blog.astro`](../src/pages/blog.astro) is the Blog page: the topics with their counts, the latest post as a sheet of its own with an image, and the earlier posts as rows grouped by year. It reads the twelve placeholder posts in [`posts.ts`](../src/config/posts.ts), which the home page takes its six latest from. A post isn't a link yet, since there's no post page to open.
+[`blog/index.astro`](../src/pages/blog/index.astro) is the Blog page: the topics with their counts, the latest post as a sheet of its own with an image, and the earlier posts as rows grouped by year. It reads the twelve placeholder posts in [`posts.ts`](../src/config/posts.ts), which the home page takes its six latest from. Each post, there and on the home page, opens its own page at `/blog/<slug>`, built from [`blog/[post].astro`](../src/pages/blog/[post].astro): a title sheet with the image and the post's facts, the text in a reading column beside a list of its parts that stays in view, and links to the newer and older post. The text is a placeholder written in the template, showing what a post can hold (headings, paragraphs, a list, a quote, a figure, a block of code), until posts are read from files.
 
 That leaves `/contact`, built from [`[section].astro`](../src/pages/[section].astro), which makes a stub for each section in [`sections.ts`](../src/config/sections.ts) with no file of its own: the section's name, a line saying it's being written and a button back to that section of the home page. Every other path gets [`404.astro`](../src/pages/404.astro).
 
@@ -120,7 +122,7 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 ## Search engines
 
 - **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when the build runs with `SITE_ENV=production`, which only the build that goes live should set. It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Every other build says `noindex` and `Disallow: /`.
-- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, the Projects page, the case studies, the Services page, the service pages, the About page, the Process page, the Blog page and the Contact stub never are.
+- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, the Projects page, the case studies, the Services page, the service pages, the About page, the Process page, the Blog page, the posts and the Contact stub never are.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
 
 ## Linting

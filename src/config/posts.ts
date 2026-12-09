@@ -1,5 +1,5 @@
-// The posts, newest first. The Blog page (/blog) lists them all; the home
-// page shows the latest few. Placeholders until the posts are written.
+// The posts, newest first. The Blog page (/blog) lists them all, the home
+// page shows the latest few, and each has a page at /blog/<slug>. Placeholders until the posts are written.
 export interface Post {
   slug: string;
   // The day it was published, as YYYY-MM-DD
@@ -52,6 +52,9 @@ const dayFormat = new Intl.DateTimeFormat("en-GB", {
 
 /** A post's date as it's shown: "1 Dec 2026". */
 export const shownDate = (post: Post) => dayFormat.format(new Date(post.date));
+
+/** Where a post's own page is. */
+export const postPath = (post: Post) => `/blog/${post.slug}`;
 
 /** The year a post was published, for grouping. */
 export const yearOf = (post: Post) => post.date.slice(0, 4);

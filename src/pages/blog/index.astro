@@ -3,12 +3,12 @@ import Base from "@/layouts/base.astro";
 import CornerMarks from "@/components/corner-marks.astro";
 import SectionBar from "@/components/section-bar.astro";
 import SiteNav from "@/components/site-nav.astro";
-import { posts, shownDate, yearOf, type Post } from "@/config/posts";
+import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 
 // The Blog page: every post, newest first. The latest gets a sheet of its
 // own with an image; the rest are rows, grouped by the year they were
-// published. Placeholders until the posts are written; nothing is a link
-// yet, since there's no post page to open.
+// published. Each opens the post's own page. Placeholders until the posts
+// are written.
 const [latest, ...earlier] = posts;
 
 // The earlier posts by year, in the order they come (newest year first)
@@ -59,14 +59,19 @@ for (const post of posts) {
             <section class="relative border-t" aria-labelledby="latest-heading">
               <CornerMarks />
               <SectionBar section="blog" part="Latest" />
-              <article class="grid md:grid-cols-2">
+              <article class="group relative grid md:grid-cols-2">
                 <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
                   <p class="type-label flex justify-between gap-4 text-muted-foreground">
                     <time datetime={latest.date}>{shownDate(latest)}</time>
                     <span>{latest.topic}</span>
                   </p>
                   <div class="flex flex-col gap-3">
-                    <h2 id="latest-heading" class="type-heading">{latest.title}</h2>
+                    <h2 id="latest-heading" class="type-heading">
+                      {/* The link's ::after covers the sheet, so all of it is the link */}
+                      <a href={postPath(latest)} class="after:absolute after:inset-0">
+                        {latest.title}
+                      </a>
+                    </h2>
                     <p class="max-w-[44ch] text-pretty text-muted-foreground">
                       {latest.summary}
                     </p>
@@ -77,7 +82,7 @@ for (const post of posts) {
                 </div>
                 {/* Where the post's image goes. Hatched until there is one */}
                 <div
-                  class="hatch min-h-48 border-t bg-card md:min-h-80 md:border-t-0 md:border-l"
+                  class="hatch min-h-48 border-t bg-card group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l"
                   aria-hidden="true"
                 />
               </article>
@@ -99,12 +104,16 @@ for (const post of posts) {
               <ol class="divide-y">
                 {
                   list.map((post) => (
-                    <li class="grid gap-x-8 gap-y-2 px-inset py-6 md:grid-cols-[8rem_1fr_9rem] md:items-baseline">
+                    <li class="relative grid gap-x-8 gap-y-2 px-inset py-6 hover:bg-card md:grid-cols-[8rem_1fr_9rem] md:items-baseline">
                       <p class="type-label text-muted-foreground">
                         <time datetime={post.date}>{shownDate(post)}</time>
                       </p>
                       <div class="flex flex-col gap-1">
-                        <h3 class="type-title">{post.title}</h3>
+                        <h3 class="type-title">
+                          <a href={postPath(post)} class="after:absolute after:inset-0">
+                            {post.title}
+                          </a>
+                        </h3>
                         <p class="text-pretty text-muted-foreground">{post.summary}</p>
                       </div>
                       <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
