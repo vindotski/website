@@ -17,6 +17,14 @@ const isHome = here === "/";
 // study under Projects)
 const current = (id: string) =>
   here === `/${id}` ? "page" : here.startsWith(`/${id}/`) ? "true" : undefined;
+
+// The themes, as the settings drawer lists them. The values are the ones
+// the theme script knows (src/config/theme-script.ts)
+const themes = [
+  { value: "system", name: "Auto", note: "Follows your system" },
+  { value: "light", name: "Light", note: "Dark text on white" },
+  { value: "dark", name: "Dark", note: "Light text on black" },
+];
 ---
 
 {/* 3rem tall: the home page's sections keep that much clear above them
@@ -24,8 +32,17 @@ const current = (id: string) =>
 <header class="sticky top-0 z-10 border-b bg-background/85 backdrop-blur">
   {/* Inside the frame's rails, like everything under it */}
   <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Site">
-    <div class="flex h-12 items-center justify-between gap-6 px-inset sm:border-x">
-    <a href={isHome ? "#top" : "/"} class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
+    {/* Phones: three columns, Theme on the left, the name in the middle and
+        Menu on the right. Each has its column by name, so the name stays
+        centred while Theme is still hidden. From `md`: a
+        row, the name first, then the links and the switch at the far end */}
+    <div class="grid h-12 grid-cols-[1fr_auto_1fr] items-center px-inset sm:border-x md:flex md:gap-6">
+    <a
+      href={isHome ? "#top" : "/"}
+      class="col-start-2 row-start-1 shrink-0 font-semibold tracking-tight"
+    >
+      Ivan Vinski
+    </a>
     <ul class="ml-auto hidden gap-5 type-label whitespace-nowrap md:flex">
       {
         sections.map((section) => (
@@ -41,34 +58,42 @@ const current = (id: string) =>
         ))
       }
     </ul>
-    {/* The theme switch and, on phones, the Menu link, kept together at the
-        bar's end, after the links (ml-auto pushes whichever comes first
-        over to the right). The switch is hidden until the script that works it runs,
-        which also sets its text to the theme in use */}
-    <div class="ml-auto flex items-center gap-2 md:ml-0 md:gap-0">
-      <button
-        type="button"
-        data-theme-switch
-        hidden
-        class="cursor-pointer px-2 py-2 type-label text-muted-foreground hover:text-foreground md:-mr-2"
-      >
-        Auto
-      </button>
-      <a
-        href="#menu"
-        class="-mr-2 px-2 py-2 type-label md:hidden"
-      >
-        Menu
-      </a>
-    </div>
+    {/* The theme. From `md`, a switch that steps through the three themes
+        and shows the one in use. On phones, a link to the settings drawer,
+        which lists them. Both are hidden until the script that works them
+        runs */}
+    <button
+      type="button"
+      data-theme-ui
+      data-theme-switch
+      hidden
+      class="-mr-2 cursor-pointer px-2 py-2 type-label text-muted-foreground hover:text-foreground max-md:hidden"
+    >
+      Auto
+    </button>
+    <a
+      href="#settings"
+      data-theme-ui
+      hidden
+      class="col-start-1 row-start-1 -ml-2 justify-self-start px-2 py-2 type-label md:hidden"
+    >
+      Theme
+    </a>
+    <a
+      href="#menu"
+      class="col-start-3 row-start-1 -mr-2 justify-self-end px-2 py-2 type-label md:hidden"
+    >
+      Menu
+    </a>
     </div>
   </nav>
 </header>
 
-{/* Where the Menu and close links point. Both are hidden: a browser can't
-    scroll to something that isn't drawn, so opening and closing the drawer
-    leave the page where it was */}
+{/* Where the Menu, Theme and close links point. All are hidden: a browser
+    can't scroll to something that isn't drawn, so opening and closing a
+    drawer leave the page where it was */}
 <span id="menu" hidden></span>
+<span id="settings" hidden></span>
 <span id="menu-closed" hidden></span>
 
 {/* The drawer. Outside the header, whose blur would otherwise hold it
@@ -118,4 +143,54 @@ const current = (id: string) =>
       }
     </ul>
   </nav>
+</div>
+
+{/* The settings drawer, from the left: the same drawer as the menu's,
+    mirrored, open while the address ends in #settings. It holds the theme,
+    as three choices; the one in use is marked (aria-pressed, set by the
+    theme script). Picking one leaves the drawer open, so the change shows */}
+<div class="invisible fixed inset-0 z-20 transition-[visibility] duration-200 md:hidden [html:has(#settings:target)_&]:visible">
+  <a
+    href="#menu-closed"
+    class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-200 motion-reduce:transition-none [html:has(#settings:target)_&]:opacity-100"
+    tabindex="-1"
+  >
+    <span class="sr-only">Close settings</span>
+  </a>
+  <section
+    class="absolute inset-y-0 left-0 flex w-72 max-w-[85vw] -translate-x-full flex-col border-r bg-background px-gutter transition-transform duration-200 motion-reduce:transition-none [html:has(#settings:target)_&]:translate-x-0"
+    aria-labelledby="settings-heading"
+  >
+    <div class="flex h-12 shrink-0 items-center justify-between">
+      <h2 id="settings-heading" class="type-label text-muted-foreground">Theme</h2>
+      <a href="#menu-closed" class="-mr-2 px-2 py-2 type-label">Close</a>
+    </div>
+    <ul class="flex flex-col divide-y border-y">
+      {
+        themes.map((theme, index) => (
+          <li>
+            <button
+              type="button"
+              data-theme-set={theme.value}
+              aria-pressed="false"
+              class="group flex w-full cursor-pointer items-baseline gap-4 py-4 text-left type-title"
+            >
+              <span class="type-label text-muted-foreground">{twoDigits(index + 1)}</span>
+              <span class="flex flex-col gap-0.5">
+                {theme.name}
+                <span class="text-sm font-normal tracking-normal text-muted-foreground">
+                  {theme.note}
+                </span>
+              </span>
+              {/* A mark on the one in use */}
+              <span
+                class="ml-auto size-2 self-center bg-foreground opacity-0 group-aria-pressed:opacity-100"
+                aria-hidden="true"
+              />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </div>
