@@ -2,6 +2,7 @@
 import Base from "@/layouts/base.astro";
 import CornerMarks from "@/components/corner-marks.astro";
 import SectionBar from "@/components/section-bar.astro";
+import SiteFooter from "@/components/site-footer.astro";
 import SiteNav from "@/components/site-nav.astro";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 
@@ -28,8 +29,8 @@ for (const post of posts) {
 <Base title="Blog" indexable={false}>
   <div class="dark flex flex-1 flex-col bg-background text-foreground">
     <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
-      <div class="border-b sm:border-x">
+    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
+      <div class="sm:border-x">
         <header class="relative">
           <CornerMarks />
           <SectionBar section="blog" measure={`${posts.length} posts`} />
@@ -129,5 +130,6 @@ for (const post of posts) {
         }
       </div>
     </main>
+    <SiteFooter />
   </div>
 </Base>

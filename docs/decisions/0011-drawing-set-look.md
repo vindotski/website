@@ -21,7 +21,7 @@ The site belongs to someone who builds things, digital and physical. It should l
   - Sections are numbered like sheets: `01 / Projects`.
   - Each label bar says what the section holds, counted from its data: "4 projects".
   - Corner marks sit where a section's top line meets the rails, like registration marks.
-  - The footer is a title block: ruled cells that say who made the page and how to reach them.
+  - The footer, on every page, ends in a title block: ruled cells that say who made the page, which version it is and where its source is. Above it is a sitemap in columns.
   - Hatching marks where an image will go.
 - **Black and white.** No accent colour, and one background throughout.
 - **Every mark means something.** The numbers are the sections' order, the counts are real, and the rails are the content's edges.
@@ -40,5 +40,5 @@ The site belongs to someone who builds things, digital and physical. It should l
 - What goes in a section sets its own side padding and draws its own lines, since it runs from rail to rail.
 - A section says what it holds through its `measure`, counted from its own data, so the count can't go stale.
 - The four type styles are the only ones to use. A fifth needs a reason.
-- The title block puts the email address in the footer as well as on the two buttons.
+- The footer puts the email address on every page, as well as on the buttons.
 - Phones have no rails or corner marks, only the horizontal lines.

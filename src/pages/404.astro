@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/base.astro";
 import ButtonLink from "@/components/button-link.astro";
+import SiteFooter from "@/components/site-footer.astro";
 import SiteNav from "@/components/site-nav.astro";
 ---
 
@@ -9,8 +10,8 @@ import SiteNav from "@/components/site-nav.astro";
       one box between the side rails that fills the screen */}
   <div class="dark flex flex-1 flex-col bg-background text-foreground">
     <SiteNav />
-    <main class="mx-auto flex w-full max-w-content flex-1 flex-col pb-gutter sm:px-gutter">
-      <div class="flex flex-1 flex-col border-b sm:border-x">
+    <main class="mx-auto flex w-full max-w-content flex-1 flex-col sm:px-gutter">
+      <div class="flex flex-1 flex-col sm:border-x">
         <p class="type-label border-b px-inset py-3 text-muted-foreground">
           404 / Not found
         </p>
@@ -22,5 +23,6 @@ import SiteNav from "@/components/site-nav.astro";
         </div>
       </div>
     </main>
+    <SiteFooter />
   </div>
 </Base>

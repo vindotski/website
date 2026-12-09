@@ -4,6 +4,7 @@ import ButtonLink from "@/components/button-link.astro";
 import CornerMarks from "@/components/corner-marks.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import SectionBar from "@/components/section-bar.astro";
+import SiteFooter from "@/components/site-footer.astro";
 import SiteNav from "@/components/site-nav.astro";
 import { facts } from "@/config/about";
 import { email } from "@/config/site";
@@ -60,8 +61,8 @@ const next = [
 <Base title="Contact" indexable={false}>
   <div class="dark flex flex-1 flex-col bg-background text-foreground">
     <SiteNav />
-    <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
-      <div class="border-b sm:border-x">
+    <main class="mx-auto w-full max-w-content flex-1 sm:px-gutter">
+      <div class="sm:border-x">
         {/* The title sheet: the ask and the address, then the ways in */}
         <header class="relative">
           <CornerMarks />
@@ -172,5 +173,6 @@ const next = [
         </section>
       </div>
     </main>
+    <SiteFooter />
   </div>
 </Base>

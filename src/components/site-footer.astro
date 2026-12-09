@@ -1,0 +1,130 @@
+---
+import CornerMarks from "@/components/corner-marks.astro";
+import { sections } from "@/config/sections";
+import { servicePath, services } from "@/config/services";
+import { email } from "@/config/site";
+import { version } from "@/config/version";
+
+// The foot of every page: a sitemap in columns (who, the site's pages, the
+// services, the places elsewhere), then a title block, the ruled panel in
+// the corner of a drawing that says what it is and who drew it. It closes
+// the page's frame, so the box above it leaves its bottom edge open.
+//
+// The lines between the cells are the gaps: the grid's colour shows
+// through them, and each cell paints over it.
+
+// The year the site was last built
+const year = new Date().getFullYear();
+
+interface Link {
+  label: string;
+  href: string;
+}
+
+const elsewhere: Link[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/vindotski" },
+  { label: "GitHub", href: "https://github.com/vindotski" },
+  { label: "Email", href: `mailto:${email}` },
+];
+
+const columns: { name: string; links: Link[]; wide?: boolean }[] = [
+  {
+    name: "Site",
+    links: sections.map((section) => ({ label: section.name, href: `/${section.id}` })),
+  },
+  {
+    name: "Services",
+    links: services.map((service) => ({ label: service.title, href: servicePath(service) })),
+  },
+  // Its three links run in a row on phones, where it has the full width
+  { name: "Elsewhere", links: elsewhere, wide: true },
+];
+
+const block: { label: string; value: string; href?: string }[] = [
+  { label: "Made by", value: "Ivan Vinski" },
+  { label: "Version", value: version },
+  { label: "Source", value: "vindotski/website", href: "https://github.com/vindotski/website" },
+  { label: "Copyright", value: `© ${year}` },
+];
+
+// A link to another site opens in a new tab; one on this site, or an
+// email, doesn't
+const outside = (href: string) =>
+  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<footer class="mx-auto w-full max-w-content pb-gutter sm:px-gutter">
+  <div class="relative border-y sm:border-x">
+    <CornerMarks />
+    {/* Phones: who across the top, Site and Services side by side, then
+        Elsewhere across the bottom. From `md`: four columns */}
+    <div class="grid grid-cols-2 gap-px bg-border md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+      <div class="col-span-2 flex flex-col gap-4 bg-background px-inset py-8 md:col-span-1">
+        <div>
+          <p class="font-semibold tracking-tight">
+            <a href="/">Ivan Vinski</a>
+          </p>
+          <p class="text-sm text-muted-foreground">Product Person</p>
+        </div>
+        <p class="text-sm">
+          <a href={`mailto:${email}`} class="underline-offset-4 hover:underline">{email}</a>
+        </p>
+      </div>
+      {
+        columns.map((column) => (
+          <nav
+            class:list={[
+              "flex flex-col gap-4 bg-background px-inset py-8 md:px-4",
+              column.wide && "col-span-2 md:col-span-1",
+            ]}
+            aria-label={column.name}
+          >
+            <p class="type-label text-muted-foreground">{column.name}</p>
+            <ul
+              class:list={[
+                "flex gap-x-6 gap-y-2 text-sm",
+                column.wide ? "flex-wrap md:flex-col" : "flex-col",
+              ]}
+            >
+              {
+                column.links.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      class="text-muted-foreground hover:text-foreground"
+                      {...outside(link.href)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+      {
+        block.map((cell) => (
+          <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
+            <dt class="type-label text-muted-foreground">{cell.label}</dt>
+            <dd class="text-sm">
+              {cell.href ? (
+                <a
+                  href={cell.href}
+                  class="underline-offset-4 hover:underline"
+                  {...outside(cell.href)}
+                >
+                  {cell.value}
+                </a>
+              ) : (
+                cell.value
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</footer>
