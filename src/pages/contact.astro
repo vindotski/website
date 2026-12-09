@@ -1,0 +1,176 @@
+---
+import Base from "@/layouts/base.astro";
+import ButtonLink from "@/components/button-link.astro";
+import CornerMarks from "@/components/corner-marks.astro";
+import MailIcon from "@/components/mail-icon.astro";
+import SectionBar from "@/components/section-bar.astro";
+import SiteNav from "@/components/site-nav.astro";
+import { facts } from "@/config/about";
+import { email } from "@/config/site";
+
+// The Contact page: the address, large, then the other places to reach
+// me, what helps to put in a first message, what happens after it's sent,
+// and a few facts. No form: nothing to send to and nothing to store, so
+// every way in is a link. Placeholders, apart from the addresses.
+const sheet = (number: number) => String(number).padStart(2, "0");
+
+interface Channel {
+  name: string;
+  value: string;
+  href: string;
+  use: string;
+}
+
+const channels: Channel[] = [
+  {
+    name: "Email",
+    value: email,
+    href: `mailto:${email}`,
+    use: "The best way in: for work, questions and anything else.",
+  },
+  {
+    name: "LinkedIn",
+    value: "in/vindotski",
+    href: "https://www.linkedin.com/in/vindotski",
+    use: "For roles and introductions, and the full work history.",
+  },
+  {
+    name: "GitHub",
+    value: "vindotski",
+    href: "https://github.com/vindotski",
+    use: "For the code, and issues with this site.",
+  },
+];
+
+const include = [
+  "What the problem is, in a few lines",
+  "Who it's for and what it costs to leave it",
+  "When it needs to be done by",
+  "Anything already tried",
+];
+
+const next = [
+  { title: "A reply", text: "A line on how soon I answer, and what the answer holds." },
+  { title: "A call", text: "A line on the first conversation: how long, and what it settles." },
+  { title: "A proposal", text: "A line on what's sent after it: scope, time and cost." },
+];
+---
+
+{/* Kept out of search results while it holds placeholders */}
+<Base title="Contact" indexable={false}>
+  <div class="dark flex flex-1 flex-col bg-background text-foreground">
+    <SiteNav />
+    <main class="mx-auto w-full max-w-content flex-1 pb-gutter sm:px-gutter">
+      <div class="border-b sm:border-x">
+        {/* The title sheet: the ask and the address, then the ways in */}
+        <header class="relative">
+          <CornerMarks />
+          <SectionBar section="contact" measure={`${channels.length} ways in`} />
+          <div class="flex flex-col items-start gap-6 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+            <div class="flex flex-col gap-4">
+              <h1 class="type-display max-w-[16ch] text-balance">
+                Have a problem worth solving?
+              </h1>
+              <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">
+                Write to me. There's no form: an email is enough to start.
+              </p>
+            </div>
+            {/* Its text is the address, so it can be read and copied where a
+                mail app isn't set up */}
+            <ButtonLink href={`mailto:${email}`}>
+              <MailIcon slot="icon" />
+              {email}
+            </ButtonLink>
+          </div>
+          {/* A cell a channel, the whole of it the link */}
+          <ul class="grid gap-px border-t bg-border md:grid-cols-3">
+            {
+              channels.map((channel) => (
+                <li class="relative flex flex-col gap-6 bg-background px-inset py-8 hover:bg-card lg:px-4">
+                  <p class="type-label text-muted-foreground">{channel.name}</p>
+                  <div class="flex flex-col gap-1">
+                    <h2 class="type-title">
+                      <a
+                        href={channel.href}
+                        class="after:absolute after:inset-0"
+                        {...(channel.href.startsWith("mailto:")
+                          ? {}
+                          : { target: "_blank", rel: "noopener noreferrer" })}
+                      >
+                        {channel.value}
+                      </a>
+                    </h2>
+                    <p class="text-pretty text-muted-foreground">{channel.use}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </header>
+
+        <section class="relative border-t" aria-labelledby="include-heading">
+          <CornerMarks />
+          <SectionBar section="contact" part="Message" />
+          <div class="grid gap-8 px-inset py-12 md:grid-cols-[1fr_2fr] md:py-16">
+            <div class="flex flex-col gap-3">
+              <h2 id="include-heading" class="type-heading">What to put in it</h2>
+              <p class="max-w-[32ch] text-pretty text-muted-foreground">
+                None of it is required. It just gets to a useful answer sooner.
+              </p>
+            </div>
+            <ol class="divide-y border-y">
+              {
+                include.map((line, number) => (
+                  <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
+                    <span class="type-label pt-1 text-muted-foreground">
+                      {sheet(number + 1)}
+                    </span>
+                    {line}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+
+        <section class="relative border-t" aria-labelledby="next-heading">
+          <CornerMarks />
+          <SectionBar section="contact" part="After" measure={`${next.length} steps`} />
+          <h2 id="next-heading" class="type-heading px-inset py-12 md:py-16">
+            What happens next
+          </h2>
+          <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+            {
+              next.map((step, number) => (
+                <li class="flex flex-col gap-10 bg-background px-inset py-8 lg:px-4">
+                  <p class="type-label text-muted-foreground">{sheet(number + 1)}</p>
+                  <div class="flex flex-col gap-2">
+                    <h3 class="type-title">{step.title}</h3>
+                    <p class="text-pretty text-muted-foreground">{step.text}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        {/* The same facts as the About page: where, how and when */}
+        <section class="relative border-t" aria-labelledby="facts-heading">
+          <CornerMarks />
+          <SectionBar section="contact" part="Facts" />
+          <h2 id="facts-heading" class="sr-only">Where and when</h2>
+          <dl class="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
+            {
+              facts.map((fact) => (
+                <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
+                  <dt class="type-label text-muted-foreground">{fact.label}</dt>
+                  <dd class="text-sm">{fact.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+      </div>
+    </main>
+  </div>
+</Base>
