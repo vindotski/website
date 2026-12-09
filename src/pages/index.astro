@@ -1,4 +1,7 @@
 ---
+import { getImage } from "astro:assets";
+import heroTall from "@/assets/images/home/hero-tall.jpg";
+import heroWide from "@/assets/images/home/hero-wide.jpg";
 import Page from "@/layouts/page.astro";
 import AboutSection from "@/components/about-section.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -11,6 +14,13 @@ import ServicesList from "@/components/services-list.astro";
 // The home page: the nav bar, the introduction as the first screen, and a
 // short version of every section below it. Each section also has a page of
 // its own, which the nav links to. Indexable, so it has real text for search engines
+
+// The cover behind the first screen: the three things the headline names,
+// stood along the bottom edge. Two drawings of it, one for a screen
+// that's taller than it's wide and one for the rest, so the three sit
+// under the text on a phone and on a wide screen alike
+const tall = await getImage({ src: heroTall, widths: [640, 960, 1280], format: "webp" });
+const wide = await getImage({ src: heroWide, widths: [1200, 1800, 2400], format: "webp" });
 ---
 
 <Page id="top">
@@ -18,9 +28,26 @@ import ServicesList from "@/components/services-list.astro";
       the phone toolbars showing, so it never hides under them or jumps
       on scroll */}
   <section
-    class="flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-6 px-inset py-12 text-center short-landscape:gap-3 short-landscape:py-4"
+    class="relative isolate flex min-h-[calc(100svh-3rem)] flex-col items-center justify-center gap-6 overflow-hidden px-inset py-12 text-center short-landscape:gap-3 short-landscape:py-4"
     aria-label="Introduction"
   >
+    {/* The cover, behind the text. Decoration, so it has no alt text. It
+        fades out upwards, leaving the text on the plain background, and
+        keeps its bottom edge when cropped. The drawings are light on
+        dark: in the light theme they're inverted, to dark on light, and
+        fainter, since grey on white is louder than grey on black */}
+    <picture class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_top,black_20%,transparent_70%)]">
+      <source media="(min-aspect-ratio: 1/1)" srcset={wide.srcSet.attribute} sizes="100vw" />
+      <img
+        src={tall.src}
+        srcset={tall.srcSet.attribute}
+        sizes="100vw"
+        alt=""
+        width={tall.attributes.width}
+        height={tall.attributes.height}
+        class="size-full object-cover object-bottom opacity-40 grayscale invert dark:opacity-70 dark:invert-0"
+      />
+    </picture>
     {/* A status tag, as on a part: a mark, the name and the role */}
     <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
       <span class="size-1.5 bg-foreground" aria-hidden="true"></span>

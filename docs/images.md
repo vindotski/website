@@ -64,6 +64,18 @@ The files go in `src/assets/images/services/`. A service with a file there shows
 
 The four files there now are drawn, not photographed: simple shapes laid out to this recipe. They stand as the services' images until photographs replace them under the same names.
 
+## The cover on the home page
+
+The first screen has a cover behind its text: the three things the headline names (a desk lamp for the trade, a laptop for the work, a prototype for the mindset) stood along the bottom edge. It's the one image that isn't a single object, and the one that comes in two shapes, because it sits behind text and has to leave room for it.
+
+| File | Shape | Used when |
+|---|---|---|
+| `src/assets/images/home/hero-wide.jpg` | 3:2 | The screen is wider than it's tall |
+| `src/assets/images/home/hero-tall.jpg` | 2:3 | The screen is taller than it's wide |
+
+- The objects stay in the bottom fifth, and in the tall one within the middle 60% of the width, since a phone crops the sides.
+- The page keeps the image's bottom edge, fades it out upwards so the text sits on the plain background, and in the light theme inverts it to dark on light.
+
 ## The shape, and where the subject sits
 
 Make one master per item and let the site crop it. The same image appears wide on the item's own page, 4:3 on cards and square in lists, so the subject has to survive all three.
