@@ -25,7 +25,7 @@ If you have five minutes, these show how the work is done:
 ## How it's built
 
 - **Static.** Every page is built ahead of time into plain HTML. There's no server to run, and nothing is decided per visit.
-- **One small script, and no other.** The pages are HTML and CSS. The one script is the theme switch, under fifty lines written into the page; the build fails if any other appears. React is there for components that need to respond to the visitor, and loads only where one is used.
+- **One small script, and no other.** The pages are HTML and CSS. The one script is the theme switch, about fifty lines written into the page; the build fails if any other appears. React is there for components that need to respond to the visitor, and loads only where one is used.
 - **Light or dark.** The site follows your system's theme, and the switch in the nav bar overrides it.
 - **Nothing fetched from other sites.** The fonts, the portrait and the icons are served from the site itself.
 - **Accessible by default.** Real links and headings, a visible focus outline, text for screen readers where a button shows only an icon, and animation that respects the reduced-motion setting. Accessibility rules run with the linter.

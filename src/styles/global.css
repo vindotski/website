@@ -164,7 +164,7 @@
   }
 
   /* The page behind the open drawer stays put */
-  html:has(#menu:target) {
+  html:has(#menu:target, #settings:target) {
     overflow: hidden;
   }
 
