@@ -1,6 +1,8 @@
 ---
 import Placeholder from "@/components/placeholder.astro";
+import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
+import { categoryName } from "@/config/categories";
 import { featuredCount, projectPath, projects } from "@/config/projects";
 import { twoDigits } from "@/lib/format";
 
@@ -24,7 +26,7 @@ const featured = projects.slice(0, featuredCount);
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between text-muted-foreground">
               <span>{twoDigits(index + 1)}</span>
-              <span>{project.kind}</span>
+              <span>{categoryName(project.category)}</span>
             </p>
             <div class="flex flex-col gap-2">
               <h3 class="type-title">
@@ -34,6 +36,7 @@ const featured = projects.slice(0, featuredCount);
                 </a>
               </h3>
               <p class="text-muted-foreground">{project.summary}</p>
+              <TagList tags={project.tags} class="pt-2" />
             </div>
           </div>
           {/* Where the project's image goes. Hatched until there is one */}

@@ -8,6 +8,8 @@ import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
+import TagList from "@/components/tag-list.astro";
+import { categoryName } from "@/config/categories";
 import { processSteps } from "@/config/process";
 import {
   projectPath,
@@ -38,7 +40,7 @@ const { study } = project;
 
 // The facts under the title, as a drawing's title block
 const facts = [
-  { label: "Kind", value: project.kind },
+  { label: "Category", value: categoryName(project.category) },
   { label: "Role", value: study.role },
   { label: "For", value: study.client },
   { label: "Year", value: project.year },
@@ -67,6 +69,8 @@ const [mainFigure, ...otherFigures] = study.figures;
     titleClass="text-balance"
     lead={project.summary}
   >
+    {/* The tools and techniques it used */}
+    <TagList slot="actions" tags={project.tags} />
     {/* Where the project's main image goes. Hatched until there is one */}
     <Placeholder class="aspect-video border-t md:aspect-21/9" />
     <FactGrid facts={facts} columns={6} />

@@ -8,6 +8,7 @@ import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
+import { categoryName } from "@/config/categories";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -32,7 +33,7 @@ const { post, index } = Astro.props;
 
 const facts = [
   { label: "Published", value: shownDate(post) },
-  { label: "Topic", value: post.topic },
+  { label: "Category", value: categoryName(post.category) },
   { label: "Reading time", value: `${post.minutes} min` },
   { label: "Tags", value: post.tags.join(", ") },
 ];

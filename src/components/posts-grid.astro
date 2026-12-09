@@ -1,4 +1,5 @@
 ---
+import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
 import { latestCount, postPath, posts, shownDate } from "@/config/posts";
 
@@ -33,11 +34,7 @@ const latest = posts.slice(0, latestCount);
             <p class="text-sm text-muted-foreground">{post.summary}</p>
           </div>
           {/* Pushed to the bottom edge, so the tags line up across a row */}
-          <ul class="type-label mt-auto flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
-            {post.tags.map((tag) => (
-              <li>// {tag}</li>
-            ))}
-          </ul>
+          <TagList tags={post.tags} class="mt-auto" />
         </li>
       ))
     }

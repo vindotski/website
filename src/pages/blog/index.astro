@@ -6,6 +6,7 @@ import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
+import { categories, categoryName } from "@/config/categories";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 
@@ -21,11 +22,11 @@ for (const post of earlier) {
   years.set(yearOf(post), [...(years.get(yearOf(post)) ?? []), post]);
 }
 
-// The topics, each with how many posts file under it
-const topics = new Map<string, number>();
-for (const post of posts) {
-  topics.set(post.topic, (topics.get(post.topic) ?? 0) + 1);
-}
+// The categories, each with how many posts file under it
+const counts = categories.map((category) => ({
+  name: category.name,
+  count: posts.filter((post) => post.category === category.id).length,
+}));
 ---
 
 {/* Kept out of search results while it holds placeholders */}
@@ -36,12 +37,13 @@ for (const post of posts) {
     title="Blog"
     lead="A sentence on what gets written about here and how often."
   >
-    {/* What the posts are about, a cell a topic with its count */}
-    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
+    {/* What the posts are about, a cell a category with its count. Five
+        of them: the odd one out runs the full width on phones */}
+    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-5">
       {
-        [...topics].map(([topic, count]) => (
-          <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 lg:px-4">
-            <dt class="text-sm">{topic}</dt>
+        counts.map(({ name, count }) => (
+          <div class="flex items-baseline justify-between gap-4 bg-background px-inset py-4 max-lg:last:col-span-2 lg:px-4">
+            <dt class="text-sm">{name}</dt>
             <dd class="type-label text-muted-foreground">{count}</dd>
           </div>
         ))
@@ -58,7 +60,7 @@ for (const post of posts) {
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between gap-4 text-muted-foreground">
               <time datetime={latest.date}>{shownDate(latest)}</time>
-              <span>{latest.topic}</span>
+              <span>{categoryName(latest.category)}</span>
             </p>
             <div class="flex flex-col gap-3">
               <h2 id="latest-heading" class="type-heading">
@@ -95,7 +97,7 @@ for (const post of posts) {
         <h2 id={`year-${year}-heading`} class="sr-only">
           Posts from {year}
         </h2>
-        {/* Date, title and summary, then the topic and the reading
+        {/* Date, title and summary, then the category and the reading
             time at the far end. On phones those sit under the text */}
         <ol class="divide-y">
           {
@@ -113,7 +115,7 @@ for (const post of posts) {
                   <p class="text-pretty text-muted-foreground">{post.summary}</p>
                 </div>
                 <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
-                  <span>{post.topic}</span>
+                  <span>{categoryName(post.category)}</span>
                   <span>{post.minutes} min read</span>
                 </p>
               </li>

@@ -1,6 +1,7 @@
-// The background: who, the work history, formal education and what's in
-// the toolbox. The home page's About section shows the history and the
-// education in short; the About page (/about) shows all of it.
+// The background: who, the work history and formal education. The home
+// page's About section shows the history and the education in short; the
+// About page (/about) shows all of it, and adds the toolbox, which is the
+// list of categories and tags (src/config/categories.ts).
 // Placeholders until the real ones are written.
 
 /** A job. The home page shows its summary; the About page adds what was
@@ -26,12 +27,6 @@ export interface Thread {
   label: string;
   title: string;
   text: string;
-}
-
-/** A group of tools and skills. */
-export interface ToolGroup {
-  name: string;
-  items: string[];
 }
 
 /** A short fact for the block under the introduction. */
@@ -90,13 +85,4 @@ export const credentials: Credential[] = [
   { year: "2015", title: "Programme or degree", issuer: "School, City", type: "Education" },
   { year: "2011", title: "Trade qualification", issuer: "Issuing body, City", type: "Trade" },
   { year: "2010", title: "School programme", issuer: "School, City", type: "Education" },
-];
-
-const items = ["Tool or skill", "Tool or skill", "Tool or skill", "Tool or skill"];
-
-export const toolbox: ToolGroup[] = [
-  { name: "Software", items },
-  { name: "Product", items },
-  { name: "Electrical", items },
-  { name: "Workshop", items },
 ];

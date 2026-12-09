@@ -1,3 +1,5 @@
+import type { CategoryId } from "@/config/categories";
+
 // What can be hired, in the order it's shown. The home page and the
 // Services page (/services) show each service's short form; its own page
 // (/services/<slug>) shows all of it.
@@ -6,6 +8,8 @@ export interface Service {
   slug: string;
   title: string;
   summary: string;
+  // The line of work it falls under (src/config/categories.ts)
+  category: CategoryId;
   // The situation it's for, in the client's terms
   problem: string;
   // What the work covers, in a few short lines, and what it leaves out
@@ -28,10 +32,11 @@ export interface Service {
   startsWith: string;
 }
 
-const stub = (number: string, related: string[]): Service => ({
+const stub = (number: string, category: CategoryId, related: string[]): Service => ({
   slug: `service-${number}`,
   title: `Service ${number}`,
   summary: "One sentence on what this is and who it's for.",
+  category,
   problem:
     "The situation this is for, as the person in it would describe it. A few sentences on what's going wrong or missing, and what it costs to leave it.",
   includes: ["Something it includes", "Another thing", "A third thing"],
@@ -68,10 +73,10 @@ const stub = (number: string, related: string[]): Service => ({
 });
 
 export const services: Service[] = [
-  stub("one", ["project-one", "project-four", "project-six"]),
-  stub("two", ["project-two", "project-five", "project-nine"]),
-  stub("three", ["project-three", "project-seven", "project-ten"]),
-  stub("four", ["project-eight", "project-one", "project-two"]),
+  stub("one", "fullstack", ["project-one", "project-four", "project-six"]),
+  stub("two", "electrical", ["project-two", "project-five", "project-nine"]),
+  stub("three", "workshop", ["project-three", "project-seven", "project-ten"]),
+  stub("four", "frontend", ["project-eight", "project-one", "project-two"]),
 ];
 
 /** The services a project was done under, in the order they're shown. */
