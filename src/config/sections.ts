@@ -1,5 +1,5 @@
 // The home page's sections, in order. Each one also gets a page of its own
-// at /<id> (src/pages/[section].astro), which the nav links to, and takes
+// at /<id> (a file or folder in src/pages), which the nav links to, and takes
 // its label and its sheet number from here, so they can't drift apart.
 export const sections = [
   { id: "projects", name: "Projects" },

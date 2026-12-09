@@ -49,7 +49,7 @@ src/
     blog/
       index.astro     The Blog page: every post, by year
       [post].astro    A post's own page: /blog/<slug>
-    [section].astro   A stub page for the section left: /contact
+    contact.astro     The Contact page: the ways in, no form
     404.astro         Every other path
     robots.txt.ts sitemap.xml.ts
   layouts/
@@ -98,7 +98,9 @@ Every project has a case study at `/projects/<slug>`, built from [`projects/[pro
 
 [`blog/index.astro`](../src/pages/blog/index.astro) is the Blog page: the topics with their counts, the latest post as a sheet of its own with an image, and the earlier posts as rows grouped by year. It reads the twelve placeholder posts in [`posts.ts`](../src/config/posts.ts), which the home page takes its six latest from. Each post, there and on the home page, opens its own page at `/blog/<slug>`, built from [`blog/[post].astro`](../src/pages/blog/[post].astro): a title sheet with the image and the post's facts, the text in a reading column beside a list of its parts that stays in view, and links to the newer and older post. The text is a placeholder written in the template, showing what a post can hold (headings, paragraphs, a list, a quote, a figure, a block of code), until posts are read from files.
 
-That leaves `/contact`, built from [`[section].astro`](../src/pages/[section].astro), which makes a stub for each section in [`sections.ts`](../src/config/sections.ts) with no file of its own: the section's name, a line saying it's being written and a button back to that section of the home page. Every other path gets [`404.astro`](../src/pages/404.astro).
+[`contact.astro`](../src/pages/contact.astro) is the Contact page: the ask and the email button, a cell for each way in (email, LinkedIn, GitHub), what helps to put in a first message, what happens after it's sent, and the same facts as the About page. There's no form, so every way in is a link.
+
+That's a page for every section, so the stub route that stood in for them is gone. Every other path gets [`404.astro`](../src/pages/404.astro).
 
 The bar's links go to those pages, not down the home page, and the link to the page being read is marked (`aria-current`). The name goes home, or to the top when already there. The build's check fails if a link points at a page that isn't built or an id its page doesn't have. Below `md` the links move into a drawer that needs no JavaScript: it's open while the address ends in `#menu` (CSS `:target`). The Menu and close links point at hidden markers, so the page doesn't scroll, and a page link leaves for a page whose drawer is closed. Escape doesn't close it.
 
@@ -122,9 +124,9 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 ## Search engines
 
 - **Only production is indexable.** `isProduction` in [`src/config/site.ts`](../src/config/site.ts) is true when the build runs with `SITE_ENV=production`, which only the build that goes live should set. It drives the robots meta tag in the layout and the rules in [`robots.txt.ts`](../src/pages/robots.txt.ts). Every other build says `noindex` and `Disallow: /`.
-- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, the Projects page, the case studies, the Services page, the service pages, the About page, the Process page, the Blog page, the posts and the Contact stub never are.
+- **The teaser is indexable,** and [`sitemap.xml.ts`](../src/pages/sitemap.xml.ts) lists `/` alone. The 404 page, every section's page and the pages under them never are, while they hold placeholders.
 - **No site-wide canonical or `og:url`.** Once there are more pages, each would inherit it and point Google at `/`.
 
 ## Linting
 
-ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`, including its accessibility rules. File and folder names are kebab-case; `404.astro` and route files with a parameter in square brackets, like `[section].astro`, are the exceptions, since Astro needs those names.
+ESLint 10 with `typescript-eslint` and `eslint-plugin-astro`, including its accessibility rules. File and folder names are kebab-case; `404.astro` and route files with a parameter in square brackets, like `[project].astro`, are the exceptions, since Astro needs those names.
