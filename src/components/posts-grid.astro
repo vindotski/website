@@ -8,7 +8,12 @@ import { latestCount, postPath, posts, shownDate } from "@/config/posts";
 const latest = posts.slice(0, latestCount);
 ---
 
-<Section id="blog" heading="Latest posts" measure={`${latest.length} of ${posts.length} posts`}>
+<Section
+  id="blog"
+  heading="Latest posts"
+  measure={`${latest.length} of ${posts.length} posts`}
+  more={{ label: `All ${posts.length} posts`, href: "/blog" }}
+>
   {/* The lines between the cards are the gaps: the list's colour shows
       through them, and each card paints over it */}
   <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">

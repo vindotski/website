@@ -1,6 +1,9 @@
 ---
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
+import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
+import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
 import Placeholder from "@/components/placeholder.astro";
@@ -11,6 +14,8 @@ import {
   projects,
   type Project,
 } from "@/config/projects";
+import { servicePath, servicesFor } from "@/config/services";
+import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
 // A project's case study, at /projects/<slug>. One template for every kind of
@@ -40,6 +45,9 @@ const facts = [
   { label: "Duration", value: study.duration },
   { label: "Status", value: study.status },
 ];
+
+// The services this was done under, for whoever wants the same
+const offered = servicesFor(project.slug);
 
 // The projects either side of this one in the list, wrapping at the ends
 const previous = projects.at(index - 1)!;
@@ -246,6 +254,24 @@ const [mainFigure, ...otherFigures] = study.figures;
       </div>
     </div>
   </Sheet>
+
+  <Ask
+    section="projects"
+    heading="Have something like this?"
+    text="Say what it is in a few lines and I'll say whether I can help."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+    {
+      offered.map((service) => (
+        <ButtonLink href={servicePath(service)} variant="secondary">
+          {service.title}
+        </ButtonLink>
+      ))
+    }
+  </Ask>
 
   {/* On to another project, or back to the list */}
   <Pager

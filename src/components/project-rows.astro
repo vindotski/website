@@ -11,7 +11,12 @@ import { twoDigits } from "@/lib/format";
 const featured = projects.slice(0, featuredCount);
 ---
 
-<Section id="projects" heading="Featured projects" measure={`${featured.length} of ${projects.length} projects`}>
+<Section
+  id="projects"
+  heading="Featured projects"
+  measure={`${featured.length} of ${projects.length} projects`}
+  more={{ label: `All ${projects.length} projects`, href: "/projects" }}
+>
   <ol class="divide-y border-t">
     {
       featured.map((project, index) => (

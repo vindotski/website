@@ -28,7 +28,7 @@ export interface Service {
   startsWith: string;
 }
 
-const stub = (number: string): Service => ({
+const stub = (number: string, related: string[]): Service => ({
   slug: `service-${number}`,
   title: `Service ${number}`,
   summary: "One sentence on what this is and who it's for.",
@@ -61,18 +61,22 @@ const stub = (number: string): Service => ({
     "Someone who can answer questions and decide",
     "A decision that has to be made before the start",
   ],
-  related: ["project-one", "project-two", "project-three"],
+  related,
   engagement: "Engagement",
   duration: "Duration",
   startsWith: "First step",
 });
 
 export const services: Service[] = [
-  stub("one"),
-  stub("two"),
-  stub("three"),
-  stub("four"),
+  stub("one", ["project-one", "project-four", "project-six"]),
+  stub("two", ["project-two", "project-five", "project-nine"]),
+  stub("three", ["project-three", "project-seven", "project-ten"]),
+  stub("four", ["project-eight", "project-one", "project-two"]),
 ];
+
+/** The services a project was done under, in the order they're shown. */
+export const servicesFor = (projectSlug: string) =>
+  services.filter((service) => service.related.includes(projectSlug));
 
 /** Where a service's own page is. */
 export const servicePath = (service: Service) => `/services/${service.slug}`;
