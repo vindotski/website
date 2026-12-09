@@ -1,20 +1,17 @@
 ---
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
-import PageHeader from "@/components/page-header.astro";
-import Sheet from "@/components/sheet.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import PageHeader from "@/components/page-header.astro";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
+import { twoDigits } from "@/lib/format";
 
 // The Services page: what can be hired, a row a service, each opening
 // the service's own page, and a way to ask to close. Placeholders until
 // the real services are written.
-const sheet = (number: number) => String(number).padStart(2, "0");
 
-// A dash before each line of a list, drawn so it isn't read out
-const dashed =
-  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
@@ -34,19 +31,19 @@ const dashed =
       services.map((service, index) => (
         <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-4 px-inset py-8 hover:bg-card md:grid-cols-[2.5rem_1.2fr_1fr_9rem] md:gap-x-8 md:py-10">
           <span class="type-label pt-1.5 text-muted-foreground">
-            {sheet(index + 1)}
+            {twoDigits(index + 1)}
           </span>
           <div class="flex flex-col gap-1">
             <h2 class="type-title">
               {/* The link's ::after covers the row, so all of it is the link */}
-              <a href={servicePath(service)} class="after:absolute after:inset-0">
+              <a href={servicePath(service)} class="link-cover">
                 {service.title}
               </a>
             </h2>
             <p class="text-muted-foreground">{service.summary}</p>
           </div>
           <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-md:col-start-2">
-            {service.includes.map((line) => <li class={dashed}>{line}</li>)}
+            {service.includes.map((line) => <li class="list-dash">{line}</li>)}
           </ul>
           <p class="type-label flex gap-4 text-muted-foreground max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
             <span>{service.engagement}</span>
@@ -57,25 +54,17 @@ const dashed =
     }
   </ol>
 
-  {/* The way to ask, for whoever read this far */}
-  <Sheet id="ask" section="services" part="Ask" labelled>
-    <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-      <div class="flex flex-col gap-3">
-        <h2 id="ask-heading" class="type-heading">Not sure which one fits?</h2>
-        <p class="max-w-[50ch] text-pretty text-muted-foreground">
-          Say what the problem is and I'll say which of these it is, or
-          that it's none of them.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <ButtonLink href={`mailto:${email}`}>
-          <MailIcon slot="icon" />
-          {email}
-        </ButtonLink>
-        <ButtonLink href="/process" variant="secondary">
-          See how I work
-        </ButtonLink>
-      </div>
-    </div>
-  </Sheet>
+  <Ask
+    section="services"
+    heading="Not sure which one fits?"
+    text="Say what the problem is and I'll say which of these it is, or that it's none of them."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+    <ButtonLink href="/process" variant="secondary">
+      See how I work
+    </ButtonLink>
+  </Ask>
 </Page>

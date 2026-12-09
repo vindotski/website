@@ -21,7 +21,7 @@ const latest = posts.slice(0, latestCount);
           <div class="flex flex-col gap-1">
             <h3 class="type-title">
               {/* The link's ::after covers the card, so all of it is the link */}
-              <a href={postPath(post)} class="after:absolute after:inset-0">
+              <a href={postPath(post)} class="link-cover">
                 {post.title}
               </a>
             </h3>

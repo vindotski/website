@@ -1,7 +1,9 @@
 ---
 import Page from "@/layouts/page.astro";
 import PageHeader from "@/components/page-header.astro";
+import Placeholder from "@/components/placeholder.astro";
 import { projectPath, projects } from "@/config/projects";
+import { twoDigits } from "@/lib/format";
 
 // The Projects page: every project as one row of a list, with its image, in the page's frame.
 // The whole row opens the project's case study. Placeholders until the
@@ -19,16 +21,13 @@ import { projectPath, projects } from "@/config/projects";
         // the kind and year sit under the text
         <li class="relative grid hover:bg-card grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 px-inset py-6 md:grid-cols-[2.5rem_10rem_1fr_2fr_9rem] md:items-center md:gap-x-8">
           <span class="type-label text-muted-foreground max-md:order-1">
-            {String(index + 1).padStart(2, "0")}
+            {twoDigits(index + 1)}
           </span>
           {/* Where the project's image goes. Hatched until there is one */}
-          <div
-            class="hatch aspect-video border bg-card max-md:col-span-2 max-md:mb-3 md:aspect-4/3"
-            aria-hidden="true"
-          ></div>
+          <Placeholder class="aspect-video border max-md:col-span-2 max-md:mb-3 md:aspect-4/3" />
           <h2 class="type-title max-md:order-1">
             {/* The link's ::after covers the row, so all of it is the link */}
-            <a href={projectPath(project)} class="after:absolute after:inset-0">
+            <a href={projectPath(project)} class="link-cover">
               {project.title}
             </a>
           </h2>

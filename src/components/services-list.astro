@@ -1,6 +1,7 @@
 ---
 import Section from "@/components/section.astro";
 import { servicePath, services } from "@/config/services";
+import { twoDigits } from "@/lib/format";
 
 // What can be hired: a few services side by side, each with what it
 // includes. The whole cell opens the service's own page, which says
@@ -16,12 +17,12 @@ import { servicePath, services } from "@/config/services";
       services.map((service, index) => (
         <li class="relative flex flex-col gap-4 bg-background px-inset py-8 hover:bg-card md:py-10">
           <p class="type-label text-muted-foreground">
-            {String(index + 1).padStart(2, "0")}
+            {twoDigits(index + 1)}
           </p>
           <div class="flex flex-col gap-1">
             <h3 class="type-title">
               {/* The link's ::after covers the cell, so all of it is the link */}
-              <a href={servicePath(service)} class="after:absolute after:inset-0">
+              <a href={servicePath(service)} class="link-cover">
                 {service.title}
               </a>
             </h3>
@@ -30,7 +31,7 @@ import { servicePath, services } from "@/config/services";
           {/* A dash before each line, drawn so it isn't read out */}
           <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
             {service.includes.map((line) => (
-              <li class="flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground">
+              <li class="list-dash">
                 {line}
               </li>
             ))}

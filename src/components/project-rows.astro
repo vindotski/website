@@ -1,6 +1,8 @@
 ---
+import Placeholder from "@/components/placeholder.astro";
 import Section from "@/components/section.astro";
 import { featuredCount, projectPath, projects } from "@/config/projects";
+import { twoDigits } from "@/lib/format";
 
 // The first few projects as rows that run from rail to rail: what it is
 // on the left, its image on the right (under the text on phones). The
@@ -16,13 +18,13 @@ const featured = projects.slice(0, featuredCount);
         <li class="group relative grid md:grid-cols-2">
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between text-muted-foreground">
-              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span>{twoDigits(index + 1)}</span>
               <span>{project.kind}</span>
             </p>
             <div class="flex flex-col gap-2">
               <h3 class="type-title">
                 {/* The link's ::after covers the row, so all of it is the link */}
-                <a href={projectPath(project)} class="after:absolute after:inset-0">
+                <a href={projectPath(project)} class="link-cover">
                   {project.title}
                 </a>
               </h3>
@@ -30,10 +32,7 @@ const featured = projects.slice(0, featuredCount);
             </div>
           </div>
           {/* Where the project's image goes. Hatched until there is one */}
-          <div
-            class="hatch min-h-48 border-t bg-card group-hover:bg-muted md:min-h-72 md:border-t-0 md:border-l"
-            aria-hidden="true"
-          ></div>
+          <Placeholder class="min-h-48 border-t group-hover:bg-muted md:min-h-72 md:border-t-0 md:border-l" />
         </li>
       ))
     }

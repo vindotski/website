@@ -1,0 +1,26 @@
+---
+import Sheet from "@/components/sheet.astro";
+import type { SectionId } from "@/config/sections";
+
+// The sheet that closes a page, for whoever read this far: a question, a
+// line under it, and the buttons that answer it, which go in the slot.
+type Props = {
+  section: SectionId;
+  heading: string;
+  text: string;
+};
+
+const { section, heading, text } = Astro.props;
+---
+
+<Sheet id="ask" section={section} part="Ask" labelled>
+  <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
+    <div class="flex flex-col gap-3">
+      <h2 id="ask-heading" class="type-heading">{heading}</h2>
+      <p class="max-w-[50ch] text-pretty text-muted-foreground">{text}</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <slot />
+    </div>
+  </div>
+</Sheet>

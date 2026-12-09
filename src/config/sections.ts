@@ -1,3 +1,5 @@
+import { twoDigits } from "@/lib/format";
+
 // The home page's sections, in order. Each one also gets a page of its own
 // at /<id> (a file or folder in src/pages), which the nav links to, and takes
 // its label and its sheet number from here, so they can't drift apart.
@@ -16,5 +18,5 @@ export type SectionId = (typeof sections)[number]["id"];
  * drawings: "01 / Projects". The number is its place on the page. */
 export function sectionLabel(id: SectionId): string {
   const index = sections.findIndex((section) => section.id === id);
-  return `${String(index + 1).padStart(2, "0")} / ${sections[index]!.name}`;
+  return `${twoDigits(index + 1)} / ${sections[index]!.name}`;
 }

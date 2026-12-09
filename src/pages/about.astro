@@ -2,9 +2,11 @@
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
-import Sheet from "@/components/sheet.astro";
+import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import Sheet from "@/components/sheet.astro";
 import SocialIcon from "@/components/social-icon.astro";
 import { bio, credentials, facts, jobs, threads, toolbox } from "@/config/about";
 import { email } from "@/config/site";
@@ -14,9 +16,6 @@ import { email } from "@/config/site";
 // full; formal education; the toolbox; and a way to get in touch.
 // Placeholders until the real text is written.
 
-// A dash before each line of a list, drawn so it isn't read out
-const dashed =
-  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
@@ -44,16 +43,7 @@ const dashed =
         />
       </div>
     </div>
-    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-      {
-        facts.map((fact) => (
-          <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-            <dt class="type-label text-muted-foreground">{fact.label}</dt>
-            <dd class="text-sm">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <FactGrid facts={facts} />
   </Sheet>
 
   {/* The headline's three threads, a cell each */}
@@ -99,7 +89,7 @@ const dashed =
             <div class="flex flex-col gap-3">
               <p>{job.summary}</p>
               <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
-                {job.highlights.map((line) => <li class={dashed}>{line}</li>)}
+                {job.highlights.map((line) => <li class="list-dash">{line}</li>)}
               </ul>
             </div>
           </li>
@@ -153,30 +143,23 @@ const dashed =
     </div>
   </Sheet>
 
-  {/* The way to get in touch, for whoever read this far */}
-  <Sheet id="ask" section="about" part="Ask" labelled>
-    <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-      <div class="flex flex-col gap-3">
-        <h2 id="ask-heading" class="type-heading">Want the long version?</h2>
-        <p class="max-w-[50ch] text-pretty text-muted-foreground">
-          Write to me, or find the full history on LinkedIn.
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3">
-        <ButtonLink href={`mailto:${email}`}>
-          <MailIcon slot="icon" />
-          {email}
-        </ButtonLink>
-        <ButtonLink
-          href="https://www.linkedin.com/in/vindotski"
-          variant="secondary"
-          newTab
-        >
-          <SocialIcon slot="icon" name="LinkedIn" />
-          LinkedIn
-        </ButtonLink>
-        <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
-      </div>
-    </div>
-  </Sheet>
+  <Ask
+    section="about"
+    heading="Want the long version?"
+    text="Write to me, or find the full history on LinkedIn."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+    <ButtonLink
+      href="https://www.linkedin.com/in/vindotski"
+      variant="secondary"
+      newTab
+    >
+      <SocialIcon slot="icon" name="LinkedIn" />
+      LinkedIn
+    </ButtonLink>
+    <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
+  </Ask>
 </Page>

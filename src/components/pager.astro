@@ -1,0 +1,47 @@
+---
+import Sheet from "@/components/sheet.astro";
+
+// The last sheet of a page that's one of a list: on to the item before or
+// after it, or back to the list. An item at either end of a list that
+// doesn't wrap has nothing on that side.
+export interface PagerLink {
+  // The small line above: "Previous", "Newer"
+  label: string;
+  title: string;
+  href: string;
+}
+
+type Props = {
+  // What the links are, for screen readers: "More projects"
+  label: string;
+  before?: PagerLink;
+  index: PagerLink;
+  after?: PagerLink;
+};
+
+const { label, before, index, after } = Astro.props;
+
+const cell = "flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card";
+const cells = [
+  { link: before, align: "" },
+  { link: index, align: "sm:items-center" },
+  { link: after, align: "sm:items-end" },
+];
+---
+
+<Sheet as="nav" label={label}>
+  <div class="grid gap-px bg-border sm:grid-cols-3">
+    {
+      cells.map(({ link, align }) =>
+        link ? (
+          <a href={link.href} class:list={[cell, align]}>
+            <span class="type-label text-muted-foreground">{link.label}</span>
+            <span class="type-title">{link.title}</span>
+          </a>
+        ) : (
+          <div class="bg-background max-sm:hidden" />
+        ),
+      )
+    }
+  </div>
+</Sheet>

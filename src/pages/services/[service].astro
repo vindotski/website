@@ -1,13 +1,18 @@
 ---
 import Page from "@/layouts/page.astro";
+import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
-import PageHeader from "@/components/page-header.astro";
-import Sheet from "@/components/sheet.astro";
+import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import PageHeader from "@/components/page-header.astro";
+import Pager from "@/components/pager.astro";
+import Placeholder from "@/components/placeholder.astro";
+import Sheet from "@/components/sheet.astro";
 import { processSteps } from "@/config/process";
 import { projectPath, projects } from "@/config/projects";
 import { servicePath, services, type Service } from "@/config/services";
 import { email } from "@/config/site";
+import { twoDigits } from "@/lib/format";
 
 // A service's own page, at /services/<slug>, for someone deciding whether
 // to write: is this for me, what do I get, how does it go, what's my side
@@ -24,7 +29,6 @@ type Props = { service: Service; index: number };
 
 const { service, index } = Astro.props;
 
-const sheet = (number: number) => String(number).padStart(2, "0");
 
 const facts = [
   { label: "Engagement", value: service.engagement },
@@ -41,9 +45,6 @@ const related = service.related.flatMap(
 const previous = services.at(index - 1)!;
 const next = services[(index + 1) % services.length]!;
 
-// A dash before each line of a list, drawn so it isn't read out
-const dashed =
-  "flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground";
 ---
 
 {/* Kept out of search results while it holds placeholders */}
@@ -51,22 +52,13 @@ const dashed =
   {/* The title sheet: what it is and how it's engaged */}
   <PageHeader
     section="services"
-    part={sheet(index + 1)}
+    part={twoDigits(index + 1)}
     measure={`${index + 1} of ${services.length}`}
     title={service.title}
     titleClass="text-balance"
     lead={service.summary}
   >
-    <dl class="grid gap-px border-t bg-border sm:grid-cols-3">
-      {
-        facts.map((fact) => (
-          <div class="flex flex-col gap-1 bg-background px-inset py-4">
-            <dt class="type-label text-muted-foreground">{fact.label}</dt>
-            <dd class="text-sm">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <FactGrid facts={facts} columns={3} />
   </PageHeader>
 
   <Sheet id="problem" section="services" part="Problem" heading="The problem" split>
@@ -82,7 +74,7 @@ const dashed =
             <div class="flex flex-col gap-3 bg-background px-inset py-8">
               <h3 class="type-label text-muted-foreground">{list.label}</h3>
               <ul class="flex flex-col gap-1.5">
-                {list.lines.map((line) => <li class={dashed}>{line}</li>)}
+                {list.lines.map((line) => <li class="list-dash">{line}</li>)}
               </ul>
             </div>
           ))
@@ -118,7 +110,7 @@ const dashed =
         service.deliverables.map((line, item) => (
           <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
             <span class="type-label pt-1 text-muted-foreground">
-              {sheet(item + 1)}
+              {twoDigits(item + 1)}
             </span>
             {line}
           </li>
@@ -140,7 +132,7 @@ const dashed =
         processSteps.map((step, number) => (
           <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2.5rem_8rem_1fr]">
             <span class="type-label pt-1 text-muted-foreground">
-              {sheet(number + 1)}
+              {twoDigits(number + 1)}
             </span>
             <h3 class="type-title">{step}</h3>
             <p class="text-pretty text-muted-foreground max-sm:col-start-2">
@@ -182,14 +174,11 @@ const dashed =
           {
             related.map((project) => (
               <li class="group relative flex flex-col bg-background">
-                <div
-                  class="hatch aspect-4/3 border-b bg-card group-hover:bg-muted"
-                  aria-hidden="true"
-                />
+                <Placeholder class="aspect-4/3 border-b group-hover:bg-muted" />
                 <div class="flex flex-col gap-1 px-inset py-5 lg:px-4">
                   <p class="type-label text-muted-foreground">{project.kind}</p>
                   <h3 class="type-title">
-                    <a href={projectPath(project)} class="after:absolute after:inset-0">
+                    <a href={projectPath(project)} class="link-cover">
                       {project.title}
                     </a>
                   </h3>
@@ -203,46 +192,22 @@ const dashed =
     )
   }
 
-  {/* The way to ask, for whoever read this far */}
-  <Sheet id="ask" section="services" part="Ask" labelled>
-    <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-      <div class="flex flex-col gap-3">
-        <h2 id="ask-heading" class="type-heading">Sounds like your problem?</h2>
-        <p class="max-w-[50ch] text-pretty text-muted-foreground">
-          Say what it is in a few lines and I'll say whether this fits.
-        </p>
-      </div>
-      <ButtonLink href={`mailto:${email}`}>
-        <MailIcon slot="icon" />
-        {email}
-      </ButtonLink>
-    </div>
-  </Sheet>
+  <Ask
+    section="services"
+    heading="Sounds like your problem?"
+    text="Say what it is in a few lines and I'll say whether this fits."
+  >
+    <ButtonLink href={`mailto:${email}`}>
+      <MailIcon slot="icon" />
+      {email}
+    </ButtonLink>
+  </Ask>
 
   {/* On to another service, or back to the list */}
-  <Sheet as="nav" label="More services">
-    <div class="grid gap-px bg-border sm:grid-cols-3">
-      <a
-        href={servicePath(previous)}
-        class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card"
-      >
-        <span class="type-label text-muted-foreground">Previous</span>
-        <span class="type-title">{previous.title}</span>
-      </a>
-      <a
-        href="/services"
-        class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-center"
-      >
-        <span class="type-label text-muted-foreground">Index</span>
-        <span class="type-title">All services</span>
-      </a>
-      <a
-        href={servicePath(next)}
-        class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-end"
-      >
-        <span class="type-label text-muted-foreground">Next</span>
-        <span class="type-title">{next.title}</span>
-      </a>
-    </div>
-  </Sheet>
+  <Pager
+    label="More services"
+    before={{ label: "Previous", title: previous.title, href: servicePath(previous) }}
+    index={{ label: "Index", title: "All services", href: "/services" }}
+    after={{ label: "Next", title: next.title, href: servicePath(next) }}
+  />
 </Page>

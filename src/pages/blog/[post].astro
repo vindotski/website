@@ -1,8 +1,12 @@
 ---
 import Page from "@/layouts/page.astro";
+import FactGrid from "@/components/fact-grid.astro";
 import PageHeader from "@/components/page-header.astro";
+import Pager from "@/components/pager.astro";
+import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
+import { twoDigits } from "@/lib/format";
 
 // A post's own page, at /blog/<slug>: a title sheet with its facts and
 // image, then the text in a reading column beside a list of its parts,
@@ -21,7 +25,6 @@ type Props = { post: Post; index: number };
 
 const { post, index } = Astro.props;
 
-const sheet = (number: number) => String(number).padStart(2, "0");
 
 const facts = [
   { label: "Published", value: shownDate(post) },
@@ -54,24 +57,15 @@ const answer = measure(before, after);`;
   {/* The title sheet: what it's about, its image and its facts */}
   <PageHeader
     section="blog"
-    part={sheet(index + 1)}
+    part={twoDigits(index + 1)}
     measure={`${index + 1} of ${posts.length}`}
     title={post.title}
     titleClass="max-w-[20ch] text-balance"
     lead={post.summary}
   >
     {/* Where the post's image goes. Hatched until there is one */}
-    <div class="hatch aspect-video border-t bg-card md:aspect-21/9" aria-hidden="true"></div>
-    <dl class="grid grid-cols-2 gap-px border-t bg-border lg:grid-cols-4">
-      {
-        facts.map((fact) => (
-          <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-            <dt class="type-label text-muted-foreground">{fact.label}</dt>
-            <dd class="text-sm">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <Placeholder class="aspect-video border-t md:aspect-21/9" />
+    <FactGrid facts={facts} />
   </PageHeader>
 
   {/* The text. From `md` the list of parts sits beside it and stays in
@@ -93,7 +87,7 @@ const answer = measure(before, after);`;
                   href={`#${part.id}`}
                   class="flex gap-3 text-muted-foreground hover:text-foreground"
                 >
-                  <span class="font-mono text-xs leading-5">{sheet(number + 1)}</span>
+                  <span class="font-mono text-xs leading-5">{twoDigits(number + 1)}</span>
                   {part.title}
                 </a>
               </li>
@@ -129,7 +123,7 @@ const answer = measure(before, after);`;
             (line, number) => (
               <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
                 <span class="type-label pt-1 text-muted-foreground">
-                  {sheet(number + 1)}
+                  {twoDigits(number + 1)}
                 </span>
                 {line}
               </li>
@@ -140,7 +134,7 @@ const answer = measure(before, after);`;
       {/* A figure: a photo, a drawing or a chart, with its caption.
           Hatched until there is one */}
       <figure class="my-3 flex flex-col border">
-        <div class="hatch aspect-video bg-card" aria-hidden="true"></div>
+        <Placeholder class="aspect-video" />
         <figcaption class="type-label flex gap-4 border-t px-4 py-3 text-muted-foreground">
           <span>Fig. 1</span>
           <span class="text-foreground">What the figure shows</span>
@@ -167,43 +161,11 @@ const answer = measure(before, after);`;
     </div>
   </Sheet>
 
-  {/* On to another post, or back to the list. A post at either end of
-      the list has nothing on that side */}
-  <Sheet as="nav" label="More posts">
-    <div class="grid gap-px bg-border sm:grid-cols-3">
-      {
-        newer ? (
-          <a
-            href={postPath(newer)}
-            class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card"
-          >
-            <span class="type-label text-muted-foreground">Newer</span>
-            <span class="type-title">{newer.title}</span>
-          </a>
-        ) : (
-          <div class="bg-background max-sm:hidden" />
-        )
-      }
-      <a
-        href="/blog"
-        class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-center"
-      >
-        <span class="type-label text-muted-foreground">Index</span>
-        <span class="type-title">All posts</span>
-      </a>
-      {
-        older ? (
-          <a
-            href={postPath(older)}
-            class="flex flex-col gap-2 bg-background px-inset py-6 hover:bg-card sm:items-end"
-          >
-            <span class="type-label text-muted-foreground">Older</span>
-            <span class="type-title">{older.title}</span>
-          </a>
-        ) : (
-          <div class="bg-background max-sm:hidden" />
-        )
-      }
-    </div>
-  </Sheet>
+  {/* On to another post, or back to the list */}
+  <Pager
+    label="More posts"
+    before={newer && { label: "Newer", title: newer.title, href: postPath(newer) }}
+    index={{ label: "Index", title: "All posts", href: "/blog" }}
+    after={older && { label: "Older", title: older.title, href: postPath(older) }}
+  />
 </Page>

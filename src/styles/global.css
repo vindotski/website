@@ -56,6 +56,18 @@
   );
 }
 
+/* A line of a list with a short dash before it, drawn so it isn't read
+   out */
+@utility list-dash {
+  @apply flex gap-3 before:mt-[0.7em] before:h-px before:w-3 before:shrink-0 before:bg-muted-foreground;
+}
+
+/* A link whose ::after covers its nearest positioned parent, so the whole
+   card or row is the link. The parent has to be `relative` */
+@utility link-cover {
+  @apply after:absolute after:inset-0;
+}
+
 /* A small plus sign, in the text colour: two crossing hairlines. Marks the
    corners of a section, like registration marks on a drawing sheet */
 @utility crosshair {

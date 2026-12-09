@@ -1,6 +1,7 @@
 ---
 import Page from "@/layouts/page.astro";
 import PageHeader from "@/components/page-header.astro";
+import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 
@@ -58,7 +59,7 @@ for (const post of posts) {
             <div class="flex flex-col gap-3">
               <h2 id="latest-heading" class="type-heading">
                 {/* The link's ::after covers the sheet, so all of it is the link */}
-                <a href={postPath(latest)} class="after:absolute after:inset-0">
+                <a href={postPath(latest)} class="link-cover">
                   {latest.title}
                 </a>
               </h2>
@@ -71,10 +72,7 @@ for (const post of posts) {
             </div>
           </div>
           {/* Where the post's image goes. Hatched until there is one */}
-          <div
-            class="hatch min-h-48 border-t bg-card group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l"
-            aria-hidden="true"
-          />
+          <Placeholder class="min-h-48 border-t group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l" />
         </article>
       </Sheet>
     )
@@ -104,7 +102,7 @@ for (const post of posts) {
                 </p>
                 <div class="flex flex-col gap-1">
                   <h3 class="type-title">
-                    <a href={postPath(post)} class="after:absolute after:inset-0">
+                    <a href={postPath(post)} class="link-cover">
                       {post.title}
                     </a>
                   </h3>

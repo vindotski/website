@@ -1,17 +1,18 @@
 ---
 import Page from "@/layouts/page.astro";
 import ButtonLink from "@/components/button-link.astro";
+import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Sheet from "@/components/sheet.astro";
 import { facts } from "@/config/about";
 import { email } from "@/config/site";
+import { linkTarget, twoDigits } from "@/lib/format";
 
 // The Contact page: the address, large, then the other places to reach
 // me, what helps to put in a first message, what happens after it's sent,
 // and a few facts. No form: nothing to send to and nothing to store, so
 // every way in is a link. Placeholders, apart from the addresses.
-const sheet = (number: number) => String(number).padStart(2, "0");
 
 interface Channel {
   name: string;
@@ -83,10 +84,8 @@ const next = [
               <h2 class="type-title">
                 <a
                   href={channel.href}
-                  class="after:absolute after:inset-0"
-                  {...(channel.href.startsWith("mailto:")
-                    ? {}
-                    : { target: "_blank", rel: "noopener noreferrer" })}
+                  class="link-cover"
+                  {...linkTarget(channel.href)}
                 >
                   {channel.value}
                 </a>
@@ -112,7 +111,7 @@ const next = [
         include.map((line, number) => (
           <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
             <span class="type-label pt-1 text-muted-foreground">
-              {sheet(number + 1)}
+              {twoDigits(number + 1)}
             </span>
             {line}
           </li>
@@ -132,7 +131,7 @@ const next = [
       {
         next.map((step, number) => (
           <li class="flex flex-col gap-10 bg-background px-inset py-8 lg:px-4">
-            <p class="type-label text-muted-foreground">{sheet(number + 1)}</p>
+            <p class="type-label text-muted-foreground">{twoDigits(number + 1)}</p>
             <div class="flex flex-col gap-2">
               <h3 class="type-title">{step.title}</h3>
               <p class="text-pretty text-muted-foreground">{step.text}</p>
@@ -146,15 +145,6 @@ const next = [
   {/* The same facts as the About page: where, how and when */}
   <Sheet id="facts" section="contact" part="Facts" labelled>
     <h2 id="facts-heading" class="sr-only">Where and when</h2>
-    <dl class="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
-      {
-        facts.map((fact) => (
-          <div class="flex flex-col gap-1 bg-background px-inset py-4 lg:px-4">
-            <dt class="type-label text-muted-foreground">{fact.label}</dt>
-            <dd class="text-sm">{fact.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
+    <FactGrid facts={facts} flush />
   </Sheet>
 </Page>
