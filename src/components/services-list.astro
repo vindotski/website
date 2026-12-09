@@ -1,9 +1,10 @@
 ---
+import ItemImage from "@/components/item-image.astro";
 import Section from "@/components/section.astro";
 import { servicePath, services } from "@/config/services";
 import { twoDigits } from "@/lib/format";
 
-// What can be hired: a few services side by side, each with what it
+// What can be hired: the services, each with its picture and what it
 // includes. The whole cell opens the service's own page, which says
 // more. Placeholders until the real ones are written.
 ---
@@ -14,33 +15,46 @@ import { twoDigits } from "@/lib/format";
   measure={`${services.length} services`}
   more={{ label: "All services", href: "/services" }}
 >
-  {/* Two by two from small tablets up, stacked on phones. The lines
-      between the cells are the gaps: the list's colour shows through, and
-      each cell paints over it */}
-  <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
+  {/* On phones a list: a small picture beside the name and its line.
+      From small tablets a grid two by two: the picture on top, then what
+      it includes. The lines between the cells are the gaps: the list's
+      colour shows through, and each cell paints over it */}
+  <ol class="divide-y border-t sm:grid sm:grid-cols-2 sm:gap-px sm:divide-y-0 sm:bg-border">
     {
       services.map((service, index) => (
-        <li class="relative flex flex-col gap-4 bg-background px-inset py-8 hover:bg-card md:py-10">
-          <p class="type-label text-muted-foreground">
-            {twoDigits(index + 1)}
-          </p>
-          <div class="flex flex-col gap-1">
-            <h3 class="type-title">
-              {/* The link's ::after covers the cell, so all of it is the link */}
-              <a href={servicePath(service)} class="link-cover">
-                {service.title}
-              </a>
-            </h3>
-            <p class="text-muted-foreground">{service.summary}</p>
+        <li class="group relative grid grid-cols-[5rem_1fr] gap-x-4 bg-background px-inset py-6 hover:bg-card sm:flex sm:flex-col sm:p-0">
+          {/* The service's picture, or a hatched panel until there is
+              one. Decoration beside the name, so it has no alt text */}
+          <ItemImage
+            kind="services"
+            slug={service.slug}
+            alt=""
+            sizes="(min-width: 640px) 50vw, 80px"
+            class="aspect-square self-start border group-hover:bg-muted sm:aspect-video sm:self-auto sm:border-0 sm:border-b"
+          />
+          <div class="flex flex-col gap-3 sm:gap-4 sm:px-inset sm:py-8">
+            <p class="type-label text-muted-foreground">
+              {twoDigits(index + 1)}
+            </p>
+            <div class="flex flex-col gap-1">
+              <h3 class="type-title">
+                {/* The link's ::after covers the cell, so all of it is the link */}
+                <a href={servicePath(service)} class="link-cover">
+                  {service.title}
+                </a>
+              </h3>
+              <p class="text-muted-foreground">{service.summary}</p>
+            </div>
+            {/* A dash before each line, drawn so it isn't read out. On
+                the grid, not in the list, which stays short */}
+            <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-sm:hidden">
+              {service.includes.map((line) => (
+                <li class="list-dash">
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
-          {/* A dash before each line, drawn so it isn't read out */}
-          <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
-            {service.includes.map((line) => (
-              <li class="list-dash">
-                {line}
-              </li>
-            ))}
-          </ul>
         </li>
       ))
     }

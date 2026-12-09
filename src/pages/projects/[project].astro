@@ -64,7 +64,7 @@ const facts = [
 // Where the page points on to: the services this was done under, the
 // posts written about it and the job it was done in
 const related = [
-  { label: "Services", items: servicesFor(project).map(serviceItem) },
+  { label: "Services", items: servicesFor(project).map(serviceItem), images: true },
   { label: "Posts", items: postsFor(project).map(postItem) },
   { label: "Work history", items: job ? [jobItem(job)] : [] },
 ];

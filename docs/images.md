@@ -60,7 +60,7 @@ The four subjects for the services. Each goes in front of the style clause, unch
 | Products | `products.jpg` | A hand-built cardboard prototype of a small handheld device |
 | Repairs | `repairs.jpg` | A metal desk lamp, switched off, its cable and plug coiled beside it |
 
-The files go in `src/assets/images/services/`. A service with a file there shows it on the Services page; one without keeps its hatched panel.
+The files go in `src/assets/images/services/`. A service with a file there shows it wherever the service appears with a picture: the Services page, the home page's services, the top of its own page, and its cell in another page's Related sheet. One without keeps its hatched panel.
 
 The four files there now are drawn, not photographed: simple shapes laid out to this recipe. They stand as the services' images until photographs replace them under the same names.
 
@@ -110,5 +110,5 @@ Check each one before it goes in. If any answer is no, make it again.
 
 ## Not decided yet
 
-- **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. Only the Services page uses it so far; projects, posts and the rest still show placeholders.
+- **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. The services use it everywhere they're shown. A project's cell in a Related sheet looks for `projects/<slug>` too, but there are no project files yet, and the projects' and posts' own slots still show placeholders.
 - **The light theme.** A dark photograph on a white page reads as a dark panel. That may be what's wanted, as with printed photographs; it hasn't been looked at with real images.
