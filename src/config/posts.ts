@@ -12,32 +12,41 @@ export interface Post {
   // touches (src/config/categories.ts)
   category: CategoryId;
   tags: Tag[];
+  // Slugs of the projects it's about, if any. Read through
+  // src/config/links.ts, which also reads it backwards
+  projects: string[];
   // How long it takes to read, in minutes
   minutes: number;
 }
 
-const stub = (number: string, date: string, category: CategoryId): Post => ({
+const stub = (
+  number: string,
+  date: string,
+  category: CategoryId,
+  projects: string[] = [],
+): Post => ({
   slug: `post-${number}`,
   date,
   title: `Post ${number}`,
   summary: "Two lines on the question the post asks and what it found.",
   category,
   tags: tagsIn(category).slice(0, 2),
+  projects,
   minutes: 5,
 });
 
 export const posts: Post[] = [
-  stub("one", "2026-12-01", "product"),
-  stub("two", "2026-11-24", "frontend"),
-  stub("three", "2026-11-17", "electrical"),
-  stub("four", "2026-11-10", "workshop"),
+  stub("one", "2026-12-01", "product", ["project-one"]),
+  stub("two", "2026-11-24", "frontend", ["project-four"]),
+  stub("three", "2026-11-17", "electrical", ["project-two"]),
+  stub("four", "2026-11-10", "workshop", ["project-three"]),
   stub("five", "2026-11-03", "product"),
-  stub("six", "2026-10-27", "fullstack"),
-  stub("seven", "2026-09-15", "electrical"),
+  stub("six", "2026-10-27", "fullstack", ["project-one", "project-six"]),
+  stub("seven", "2026-09-15", "electrical", ["project-five"]),
   stub("eight", "2026-06-02", "workshop"),
-  stub("nine", "2026-02-10", "product"),
-  stub("ten", "2025-11-18", "frontend"),
-  stub("eleven", "2025-08-05", "electrical"),
+  stub("nine", "2026-02-10", "product", ["project-ten"]),
+  stub("ten", "2025-11-18", "frontend", ["project-eight"]),
+  stub("eleven", "2025-08-05", "electrical", ["project-two"]),
   stub("twelve", "2025-03-11", "workshop"),
 ];
 

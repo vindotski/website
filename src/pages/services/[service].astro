@@ -9,7 +9,7 @@ import Pager from "@/components/pager.astro";
 import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
 import { categoryName } from "@/config/categories";
-import { projectItem, projectsFor } from "@/config/links";
+import { postItem, postsAbout, projectItem, projectsFor } from "@/config/links";
 import { processSteps } from "@/config/process";
 import { servicePath, services, type Service } from "@/config/services";
 import { email } from "@/config/site";
@@ -160,7 +160,10 @@ const next = services[(index + 1) % services.length]!;
   <Related
     section="services"
     heading="Where it's been done"
-    groups={[{ label: "Projects", items: projectsFor(service).map(projectItem), images: true }]}
+    groups={[
+      { label: "Projects", items: projectsFor(service).map(projectItem), images: true },
+      { label: "Posts", items: postsAbout(service).map(postItem) },
+    ]}
   />
 
   <Ask

@@ -1,4 +1,5 @@
 import { categoryName } from "@/config/categories";
+import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { projectPath, projects, type Project } from "@/config/projects";
 import { servicePath, services, type Service } from "@/config/services";
 
@@ -40,6 +41,38 @@ export const projectsFor = (service: Service): Project[] =>
 export const servicesFor = (project: Project): Service[] =>
   services.filter((service) => projectsFor(service).includes(project));
 
+const projectsByPost = new Map(
+  posts.map((post) => [
+    post.slug,
+    post.projects.map((slug) => find(projects, slug, `Post "${post.slug}" (projects)`)),
+  ]),
+);
+
+/** The projects a post is about, in the order it names them. */
+export const projectsOf = (post: Post): Project[] => projectsByPost.get(post.slug) ?? [];
+
+/** The posts written about a project, newest first. */
+export const postsFor = (project: Project): Post[] =>
+  posts.filter((post) => projectsOf(post).includes(project));
+
+/** The posts about any of a service's projects, newest first, each once. */
+export const postsAbout = (service: Service): Post[] =>
+  posts.filter((post) =>
+    projectsOf(post).some((project) => projectsFor(service).includes(project)),
+  );
+
+/** The services behind the projects a post is about, each once. */
+export const servicesOf = (post: Post): Service[] =>
+  services.filter((service) =>
+    projectsOf(post).some((project) => projectsFor(service).includes(project)),
+  );
+
+/** The projects that have writing behind them, the latest written about
+ * first. */
+export const writtenAbout = (): Project[] => [
+  ...new Set(posts.flatMap((post) => projectsOf(post))),
+];
+
 // What the Related sheet (related.astro) draws: one cell of it
 export interface RelatedItem {
   // The small line above the title: a category, a date
@@ -61,4 +94,11 @@ export const serviceItem = (service: Service): RelatedItem => ({
   title: service.title,
   summary: service.summary,
   href: servicePath(service),
+});
+
+export const postItem = (post: Post): RelatedItem => ({
+  kind: shownDate(post),
+  title: post.title,
+  summary: post.summary,
+  href: postPath(post),
 });

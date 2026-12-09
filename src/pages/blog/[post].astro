@@ -6,9 +6,11 @@ import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
+import Related from "@/components/related.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { categoryName } from "@/config/categories";
+import { projectItem, projectsOf, serviceItem, servicesOf } from "@/config/links";
 import { postPath, posts, shownDate, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -165,6 +167,16 @@ const answer = measure(before, after);`;
       </p>
     </div>
   </Sheet>
+
+  {/* What the post is about: its projects, and the services behind them */}
+  <Related
+    section="blog"
+    heading="What this is about"
+    groups={[
+      { label: "Projects", items: projectsOf(post).map(projectItem), images: true },
+      { label: "Services", items: servicesOf(post).map(serviceItem) },
+    ]}
+  />
 
   <Ask
     section="blog"

@@ -17,7 +17,7 @@ import {
   projects,
   type Project,
 } from "@/config/projects";
-import { serviceItem, servicesFor } from "@/config/links";
+import { postItem, postsFor, serviceItem, servicesFor } from "@/config/links";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
@@ -49,8 +49,12 @@ const facts = [
   { label: "Status", value: study.status },
 ];
 
-// Where the page points on to: the services this was done under
-const related = [{ label: "Services", items: servicesFor(project).map(serviceItem) }];
+// Where the page points on to: the services this was done under and the
+// posts written about it
+const related = [
+  { label: "Services", items: servicesFor(project).map(serviceItem) },
+  { label: "Posts", items: postsFor(project).map(postItem) },
+];
 
 // The projects either side of this one in the list, wrapping at the ends
 const previous = projects.at(index - 1)!;

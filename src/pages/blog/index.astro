@@ -3,10 +3,12 @@ import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import Related from "@/components/related.astro";
 import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import Sheet from "@/components/sheet.astro";
 import { categories, categoryName } from "@/config/categories";
+import { projectItem, projectsOf, writtenAbout } from "@/config/links";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 import { email } from "@/config/site";
 
@@ -21,6 +23,9 @@ const years = new Map<string, Post[]>();
 for (const post of earlier) {
   years.set(yearOf(post), [...(years.get(yearOf(post)) ?? []), post]);
 }
+
+// The projects with writing behind them, the three written about latest
+const studies = writtenAbout();
 
 // The categories, each with how many posts file under it
 const counts = categories.map((category) => ({
@@ -113,6 +118,13 @@ const counts = categories.map((category) => ({
                     </a>
                   </h3>
                   <p class="text-pretty text-muted-foreground">{post.summary}</p>
+                  {/* The projects it's about, by name: the row is one
+                      link, so these aren't links themselves */}
+                  {projectsOf(post).length > 0 && (
+                    <p class="type-label pt-1 text-muted-foreground">
+                      On {projectsOf(post).map((project) => project.title).join(", ")}
+                    </p>
+                  )}
                 </div>
                 <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
                   <span>{categoryName(post.category)}</span>
@@ -125,6 +137,15 @@ const counts = categories.map((category) => ({
       </Sheet>
     ))
   }
+
+  {/* The case studies the posts are about, so the writing leads to the
+      work */}
+  <Related
+    section="blog"
+    heading="Case studies"
+    groups={[{ label: "Case studies", items: studies.slice(0, 3).map(projectItem), images: true }]}
+    more={{ label: "All projects", href: "/projects" }}
+  />
 
   {/* The posts are the thinking: on to what was made with it */}
   <Ask

@@ -6,7 +6,7 @@ import type { SectionId } from "@/config/sections";
 
 // The sheet that points on from a page to what it's related to: the
 // projects where a service was done, the services a project was done
-// under. One or more groups, each a row of cells, a cell an item, the
+// under, the posts written about either. One or more groups, each a row of cells, a cell an item, the
 // whole of it the link. A group with nothing in it is left out, and with
 // no groups left the sheet isn't drawn. The links come from
 // src/config/links.ts.
@@ -22,9 +22,11 @@ type Props = {
   section: SectionId;
   heading: string;
   groups: RelatedGroup[];
+  // A link beside the heading, to the full list
+  more?: { label: string; href: string };
 };
 
-const { section, heading, groups } = Astro.props;
+const { section, heading, groups, more } = Astro.props;
 
 const shown = groups.filter((group) => group.items.length > 0);
 const count = shown.reduce((sum, group) => sum + group.items.length, 0);
@@ -44,6 +46,7 @@ const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
       part="Related"
       measure={bars ? `${count} links` : `${count} ${shown[0]!.label.toLowerCase()}`}
       heading={heading}
+      more={more}
     >
       {shown.map((group) => (
         <>

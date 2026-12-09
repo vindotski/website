@@ -7,6 +7,7 @@ import PageHeader from "@/components/page-header.astro";
 import Placeholder from "@/components/placeholder.astro";
 import TagList from "@/components/tag-list.astro";
 import { categoryName } from "@/config/categories";
+import { postsFor } from "@/config/links";
 import { projectPath, projects } from "@/config/projects";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -41,9 +42,14 @@ import { twoDigits } from "@/lib/format";
             <p class="text-muted-foreground">{project.summary}</p>
             <TagList tags={project.tags} />
           </div>
-          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:justify-end">
+          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
             <span>{categoryName(project.category)}</span>
             <span>{project.year}</span>
+            {postsFor(project).length > 0 && (
+              <span>
+                {postsFor(project).length} {postsFor(project).length === 1 ? "post" : "posts"}
+              </span>
+            )}
           </p>
         </li>
       ))
