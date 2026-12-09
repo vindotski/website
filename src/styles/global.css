@@ -120,7 +120,10 @@
   --secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
   /* A step past the card, for a hovered panel */
   --muted: light-dark(oklch(0.94 0 0), oklch(0.269 0 0));
-  --muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.708 0 0));
+  /* The light value is darker than the preset's 0.556, where small grey
+     text fell under 4.5:1 on the card and muted backgrounds. 0.52 is the
+     lightest that passes on all three; 0.48 leaves room to spare */
+  --muted-foreground: light-dark(oklch(0.48 0 0), oklch(0.708 0 0));
   --accent: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
   --accent-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
   --destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
