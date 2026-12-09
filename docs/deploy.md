@@ -14,7 +14,7 @@ The site is Astro, built into static files in `dist/` (decision 2). Any host tha
 - **Serve:** the `dist/` folder, from the root of the domain.
 - **Missing pages:** `dist/404.html`, with status 404.
 - **Environment variables:** `SITE_ENV=production` on the build that goes live, and on no other. Without it the site says `noindex` and its `robots.txt` disallows everything, which is right for previews.
-- **The version in the footer** is the short hash of the commit that was built, read from git ([`src/config/version.ts`](../src/config/version.ts)). If the host's build has no git history, pass the commit as `SITE_VERSION`. With neither, the footer says `unknown` and the build still passes.
+- **The version in the footer** is the short hash of the commit that was built, read from git ([`src/config/version.ts`](../src/config/version.ts)), and links to that commit on GitHub by its full hash. If the host's build has no git history, pass the commit's full hash as `SITE_VERSION`; a short one still shows, but its link may not resolve. With neither, the footer says `unknown` and the build still passes.
 
 To look at a build before releasing it:
 
