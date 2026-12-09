@@ -25,6 +25,7 @@ The choices that shape vin.ski: what was decided, why, what else was considered,
 | [10](0010-one-branch-and-pull-requests.md) | `main` is the only long-lived branch, and every change reaches it through a checked pull request | Accepted |
 | [11](0011-drawing-set-look.md) | The page looks like a set of drawings, built from one type scale and one section layout | Accepted |
 | [12](0012-theme-switch.md) | The site follows the system's theme and has one script, for the switch | Accepted |
+| [13](0013-relations-stored-once.md) | Relations are stored once and read both ways, and a broken one stops the build | Accepted |
 
 Each record is laid out the same way:
 
