@@ -1,27 +1,63 @@
 ---
+import { Image } from "astro:assets";
+import portrait from "@/assets/portrait-teaser.png";
 import Sheet from "@/components/sheet.astro";
 import type { SectionId } from "@/config/sections";
 
 // The sheet that closes a page, for whoever read this far: a question, a
-// line under it, and the buttons that answer it, which go in the slot.
+// line under it, the buttons that answer it (which go in the slot), and
+// the portrait beside them. Every kind of page ends on the same sheet with
+// its own words, so each closes on the person to write to. The home
+// page's contact section is this sheet too (contact-band.astro).
 type Props = {
   section: SectionId;
   heading: string;
   text: string;
+  // "ask" on a section's own pages. The home page's is "contact", the
+  // section itself, so it has no part in its label
+  id?: string;
 };
 
-const { section, heading, text } = Astro.props;
+const { section, heading, text, id = "ask" } = Astro.props;
 ---
 
 {/* Drawn over the phones' contact bar, which leaves as this arrives */}
-<Sheet id="ask" section={section} part="Ask" labelled class="z-1 bg-background">
-  <div class="flex flex-col items-start gap-6 px-inset py-12 md:py-16">
-    <div class="flex flex-col gap-3">
-      <h2 id="ask-heading" class="type-heading">{heading}</h2>
-      <p class="max-w-lead text-pretty text-muted-foreground">{text}</p>
+<Sheet
+  id={id}
+  section={section}
+  part={id === "ask" ? "Ask" : undefined}
+  labelled
+  class="z-1 bg-background"
+>
+  {/* Text beside the portrait from tablet width. On phones the portrait
+      sits under the text, smaller */}
+  <div class="grid md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_300px]">
+    <div class="flex flex-col items-start justify-center gap-8 px-inset py-12 md:py-16">
+      <div class="flex flex-col items-start gap-4">
+        {/* A size down on tablets, where the portrait leaves the text a
+            narrow column and the full size breaks into four lines */}
+        <h2
+          id={`${id}-heading`}
+          class="type-display max-w-headline text-balance md:max-lg:text-5xl!"
+        >
+          {heading}
+        </h2>
+        <p class="max-w-lead text-pretty text-muted-foreground">{text}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <slot />
+      </div>
     </div>
-    <div class="flex flex-wrap gap-3">
-      <slot />
+    {/* Standing on the sheet's bottom line. At the end of the page, so it
+        loads when it's near */}
+    <div class="flex items-end justify-center md:border-l">
+      <Image
+        src={portrait}
+        alt="Ivan Vinski"
+        widths={[240, 300, 500]}
+        sizes="(min-width: 1024px) 300px, (min-width: 768px) 240px, 192px"
+        class="portrait-mask aspect-[4/5] w-full max-w-48 object-cover md:max-w-none"
+      />
     </div>
   </div>
 </Sheet>
