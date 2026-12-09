@@ -18,7 +18,7 @@ The README also makes two claims nothing enforced: the page sends no JavaScript,
 - **A pull request merges with a merge commit** once `verify` and `branch-name` pass, which keeps its commits.
 - **Commits follow Conventional Commits,** with a lowercase subject, and each makes sense alone.
 - **`pnpm verify` is the one check:** lint, type check and build. CI's `verify` job runs the same steps.
-- **The build checks its own output** (`scripts/check.ts`): no `<script>` in a page, nothing loaded from another origin, and every link and file resolves.
+- **The build checks its own output** (`scripts/check.ts`): no `<script>` in a page (since 12, none but the theme switch), nothing loaded from another origin, and every link and file resolves.
 - **Dependabot** proposes dependency and action updates weekly, grouped.
 
 ## Alternatives

@@ -25,7 +25,7 @@ The site belongs to someone who builds things, digital and physical. It should l
   - Corner marks sit where a section's top line meets the rails, like registration marks.
   - The footer, on every page, ends in a title block: ruled cells that say who made the page, which version it is and where its source is. Above it is a sitemap in columns.
   - Hatching marks where an image will go.
-- **Black and white.** No accent colour, and one background throughout.
+- **Black and white.** No accent colour, and one background throughout: light or dark, whichever the visitor's system asks for.
 - **Every mark means something.** The numbers are the sections' order, the counts are real, and the rails are the content's edges.
 
 ## Alternatives

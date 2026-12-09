@@ -1,10 +1,11 @@
 // Checks the built site. Run after `astro build`; it fails the build if a
-// page contains a <script>, loads something from another origin, or has a
+// page contains a <script> other than the theme switch, loads something from another origin, or has a
 // link, anchor or asset that doesn't resolve to something in dist/.
 import { existsSync, statSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { siteUrl } from "../src/config/site.ts";
+import { themeScript } from "../src/config/theme-script.ts";
 
 const dist = path.resolve(import.meta.dirname, "../dist");
 
@@ -52,7 +53,15 @@ const problems: string[] = [];
 
 for (const [page, text] of html) {
   const name = path.relative(dist, page);
-  if (/<script[\s>]/i.test(text)) problems.push(`${name}: contains a <script>`);
+  // One script is allowed: the theme switch, inline and exactly as written
+  // in src/config/theme-script.ts. Anything else fails
+  for (const [, attributes = "", body = ""] of text.matchAll(
+    /<script\b([^>]*)>([\s\S]*?)<\/script>/gi,
+  )) {
+    if (attributes.trim() !== "" || body !== themeScript) {
+      problems.push(`${name}: contains a <script> that isn't the theme switch`);
+    }
+  }
 
   for (const [, tag = "", attributes = ""] of text.matchAll(
     /<([a-z][a-z0-9-]*)\b([^>]*)>/gi,
@@ -139,5 +148,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `Checked ${pages.length} page(s): no scripts, nothing from another origin, every link resolves.`,
+  `Checked ${pages.length} page(s): no script but the theme switch, nothing from another origin, every link resolves.`,
 );

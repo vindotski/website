@@ -16,8 +16,8 @@ If you have five minutes, these show how the work is done:
 
 | Where | What it shows |
 | --- | --- |
-| [The page itself](src/pages/index.astro) | One screen that works from a phone held sideways to a wide desktop, with no JavaScript sent to the browser. |
-| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Eleven short records. |
+| [The page itself](src/pages/index.astro) | One screen that works from a phone held sideways to a wide desktop, with no JavaScript beyond the theme switch. |
+| [Decision records](docs/decisions/README.md) | Every choice that shapes the project: what was decided, why, what else was considered, and what it cost. Twelve short records. |
 | [The move to Astro](docs/decisions/0002-astro.md) | A recent example: why a one-page static site left Next.js, and what was checked to make sure nothing changed for visitors. |
 | [Commit history](https://github.com/vindotski/website/commits/main) | Small commits that each stand alone, with messages that say why. |
 | [Roadmap](docs/roadmap.md) | What's done and what's next, in steps small enough to finish. |
@@ -25,7 +25,8 @@ If you have five minutes, these show how the work is done:
 ## How it's built
 
 - **Static.** Every page is built ahead of time into plain HTML. There's no server to run, and nothing is decided per visit.
-- **No JavaScript on the page.** The introduction is HTML and CSS. React is there for components that need to respond to the visitor, and loads only where one is used.
+- **One small script, and no other.** The pages are HTML and CSS. The one script is the theme switch, under fifty lines written into the page; the build fails if any other appears. React is there for components that need to respond to the visitor, and loads only where one is used.
+- **Light or dark.** The site follows your system's theme, and the switch in the nav bar overrides it.
 - **Nothing fetched from other sites.** The fonts, the portrait and the icons are served from the site itself.
 - **Accessible by default.** Real links and headings, a visible focus outline, text for screen readers where a button shows only an icon, and animation that respects the reduced-motion setting. Accessibility rules run with the linter.
 - **Only the live site is in search results.** Every other build marks itself as not for indexing.

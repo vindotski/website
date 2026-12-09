@@ -24,6 +24,7 @@ The choices that shape vin.ski: what was decided, why, what else was considered,
 | [9](0009-agent-skills.md) | Agent skills are few, chosen for the stack, and installed as copies in `.claude/skills` | Accepted |
 | [10](0010-one-branch-and-pull-requests.md) | `main` is the only long-lived branch, and every change reaches it through a checked pull request | Accepted |
 | [11](0011-drawing-set-look.md) | The page looks like a set of drawings, built from one type scale and one section layout | Accepted |
+| [12](0012-theme-switch.md) | The site follows the system's theme and has one script, for the switch | Accepted |
 
 Each record is laid out the same way:
 

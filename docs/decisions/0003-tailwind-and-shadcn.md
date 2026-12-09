@@ -13,7 +13,7 @@ The first wireframes were built with CSS Modules and hand-made tokens. Turning t
 
 - **Tailwind CSS v4,** configured in CSS (`src/styles/global.css`) and run as a Vite plugin. Layout tokens (`--content-width`, `--gutter`) are exposed as utilities.
 - **shadcn/ui, `base-nova` preset** (Base UI primitives), copied into `src/components/ui/` with its CLI and owned from then on.
-- **Semantic tokens** (`bg-background`, `text-muted-foreground`), so a dark section or a dark theme is a class, not new colors.
+- **Semantic tokens** (`bg-background`, `text-muted-foreground`), so a dark theme is another set of values for the same names, not new colors. The site takes the theme from the visitor's system.
 - **No CSS Modules,** and no `<style>` block where a utility class does the job.
 
 ## Alternatives

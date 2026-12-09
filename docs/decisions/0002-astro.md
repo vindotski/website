@@ -14,7 +14,7 @@ The site is the base that projects and writing come back onto: pages of text and
 ## Decision
 
 - **Astro,** with static output: `pnpm build` writes every page to `dist/` as HTML. No server and no adapter.
-- **Pages and components are `.astro` files.** They run while the site is built and send no JavaScript to the browser.
+- **Pages and components are `.astro` files.** They run while the site is built and send no JavaScript to the browser (the one script the site has is written in by hand: 12).
 - **React stays, for shadcn's components** (`@astrojs/react`). A component runs in the browser only where a page gives it a `client:` directive.
 - **The source is under `src/`:** `pages`, `layouts`, `components`, `styles`, `assets`, `config` and `lib`.
 - **Fonts, images and icons are served from the site itself.** Geist and Geist Mono come through Astro's fonts API, and images through its `<Image>`.

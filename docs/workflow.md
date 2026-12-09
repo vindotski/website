@@ -30,7 +30,7 @@ Names use lowercase letters, digits, dots and hyphens. CI's `branch-name` check 
 pnpm verify
 ```
 
-That's the linter, the type check and the build. The build ends with [`scripts/check.ts`](../scripts/check.ts), which fails if a built page contains a `<script>`, loads anything from another site, or has a link or file that doesn't resolve.
+That's the linter, the type check and the build. The build ends with [`scripts/check.ts`](../scripts/check.ts), which fails if a built page contains a `<script>` other than the theme switch, loads anything from another site, or has a link or file that doesn't resolve.
 
 The `verify` job in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs the same three steps on every pull request and on `main`. [`branch-name.yml`](../.github/workflows/branch-name.yml) checks the pull request's branch and target.
 

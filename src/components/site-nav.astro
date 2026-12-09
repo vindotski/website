@@ -26,7 +26,7 @@ const current = (id: string) =>
   <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Site">
     <div class="flex h-12 items-center justify-between gap-6 px-inset sm:border-x">
     <a href={isHome ? "#top" : "/"} class="shrink-0 font-semibold tracking-tight">Ivan Vinski</a>
-    <ul class="hidden gap-5 type-label whitespace-nowrap md:flex">
+    <ul class="ml-auto hidden gap-5 type-label whitespace-nowrap md:flex">
       {
         sections.map((section) => (
           <li>
@@ -41,12 +41,26 @@ const current = (id: string) =>
         ))
       }
     </ul>
-    <a
-      href="#menu"
-      class="-mr-2 px-2 py-2 type-label md:hidden"
-    >
-      Menu
-    </a>
+    {/* The theme switch and, on phones, the Menu link, kept together at the
+        bar's end, after the links (ml-auto pushes whichever comes first
+        over to the right). The switch is hidden until the script that works it runs,
+        which also sets its text to the theme in use */}
+    <div class="ml-auto flex items-center gap-2 md:ml-0 md:gap-0">
+      <button
+        type="button"
+        data-theme-switch
+        hidden
+        class="cursor-pointer px-2 py-2 type-label text-muted-foreground hover:text-foreground md:-mr-2"
+      >
+        Auto
+      </button>
+      <a
+        href="#menu"
+        class="-mr-2 px-2 py-2 type-label md:hidden"
+      >
+        Menu
+      </a>
+    </div>
     </div>
   </nav>
 </header>
