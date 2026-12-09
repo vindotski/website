@@ -41,17 +41,17 @@ const stub = (
 });
 
 export const posts: Post[] = [
-  stub("one", "2026-12-01", "product", ["project-one"], "Discover"),
-  stub("two", "2026-11-24", "frontend", ["project-four"], "Build"),
-  stub("three", "2026-11-17", "electrical", ["project-two"], "Measure"),
-  stub("four", "2026-11-10", "workshop", ["project-three"], "Build"),
+  stub("one", "2026-12-01", "product", ["plant-sensor"], "Discover"),
+  stub("two", "2026-11-24", "frontend", ["bakery-website"], "Build"),
+  stub("three", "2026-11-17", "electrical", ["kettle-repair"], "Measure"),
+  stub("four", "2026-11-10", "workshop", ["plant-sensor"], "Build"),
   stub("five", "2026-11-03", "product", [], "Define"),
-  stub("six", "2026-10-27", "fullstack", ["project-one", "project-six"], "Learn"),
+  stub("six", "2026-10-27", "fullstack", ["workshop-booking-app", "project-six"], "Learn"),
   stub("seven", "2026-09-15", "electrical", ["project-five"], "Discover"),
   stub("eight", "2026-06-02", "workshop"),
   stub("nine", "2026-02-10", "product", ["project-ten"], "Measure"),
   stub("ten", "2025-11-18", "frontend", ["project-eight"]),
-  stub("eleven", "2025-08-05", "electrical", ["project-two"]),
+  stub("eleven", "2025-08-05", "electrical", ["kettle-repair"]),
   stub("twelve", "2025-03-11", "workshop"),
 ];
 

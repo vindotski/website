@@ -89,7 +89,7 @@ export const services: Service[] = [
       "Fast on a phone and on a slow connection",
       "Usable with a keyboard and a screen reader",
     ],
-    related: ["project-four", "project-eight", "project-one"],
+    related: ["bakery-website", "project-eight", "workshop-booking-app"],
   }),
   service({
     slug: "apps",
@@ -101,7 +101,7 @@ export const services: Service[] = [
       "The server and the data behind them",
       "Sign-in, roles and hosting",
     ],
-    related: ["project-one", "project-six", "project-four"],
+    related: ["workshop-booking-app", "project-six", "bakery-website"],
   }),
   service({
     slug: "products",
@@ -113,7 +113,7 @@ export const services: Service[] = [
       "A first version, built to be tried",
       "Measuring whether it changed anything",
     ],
-    related: ["project-ten", "project-three", "project-seven"],
+    related: ["plant-sensor", "project-ten", "project-seven"],
   }),
   service({
     slug: "repairs",
@@ -125,7 +125,7 @@ export const services: Service[] = [
       "Small appliances that stopped working",
       "A straight answer when it isn't worth fixing",
     ],
-    related: ["project-two", "project-five", "project-nine"],
+    related: ["kettle-repair", "project-five", "project-nine"],
   }),
 ];
 

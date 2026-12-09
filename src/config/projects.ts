@@ -112,11 +112,49 @@ const stub = (number: string, category: CategoryId, job?: string): Project => ({
   study: placeholderStudy,
 });
 
+// The first four are mocked up, one for each service in the services'
+// order (Websites, Apps, Products, Repairs): a name, a line and a picture,
+// so the home page and the lists show what real projects would look
+// like. Their case studies are still the placeholder
+const mock = (
+  written: Pick<Project, "slug" | "title" | "summary" | "category" | "tags" | "year" | "job">,
+): Project => ({ ...written, study: placeholderStudy });
+
 export const projects: Project[] = [
-  stub("one", "fullstack", "role-one"),
-  stub("two", "electrical", "role-five"),
-  stub("three", "workshop"),
-  stub("four", "frontend", "role-one"),
+  mock({
+    slug: "bakery-website",
+    title: "A bakery's new website",
+    summary: "A neighbourhood bakery's site, rebuilt to load in a blink and take orders.",
+    category: "frontend",
+    tags: ["Astro", "TypeScript", "CSS"],
+    year: "2026",
+    job: "role-one",
+  }),
+  mock({
+    slug: "workshop-booking-app",
+    title: "A booking app for a workshop",
+    summary: "Customers book a slot themselves; the staff see the whole day at a glance.",
+    category: "fullstack",
+    tags: ["React", "Node.js", "PostgreSQL"],
+    year: "2025",
+    job: "role-two",
+  }),
+  mock({
+    slug: "plant-sensor",
+    title: "A plant sensor that asks for water",
+    summary: "From one dry fern to a working prototype that tells you before it's too late.",
+    category: "product",
+    tags: ["Prototyping", "Soldering", "3D printing"],
+    year: "2025",
+  }),
+  mock({
+    slug: "kettle-repair",
+    title: "A kettle that stopped heating",
+    summary: "A blown thermal fuse, found with a multimeter and replaced for the price of a coffee.",
+    category: "electrical",
+    tags: ["Multimeter", "Wiring", "Soldering"],
+    year: "2024",
+  }),
   stub("five", "electrical", "role-five"),
   stub("six", "fullstack", "role-two"),
   stub("seven", "workshop"),

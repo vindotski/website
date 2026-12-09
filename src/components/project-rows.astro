@@ -1,5 +1,5 @@
 ---
-import Placeholder from "@/components/placeholder.astro";
+import ItemImage from "@/components/item-image.astro";
 import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
 import { categoryName } from "@/config/categories";
@@ -39,8 +39,15 @@ const featured = projects.slice(0, featuredCount);
               <TagList tags={project.tags} class="pt-2" />
             </div>
           </div>
-          {/* Where the project's image goes. Hatched until there is one */}
-          <Placeholder class="min-h-48 border-t group-hover:bg-muted md:min-h-72 md:border-t-0 md:border-l" />
+          {/* The project's picture, or a hatched panel until there is one.
+              Decoration beside the name, so it has no alt text */}
+          <ItemImage
+            kind="projects"
+            slug={project.slug}
+            alt=""
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="h-full min-h-48 border-t group-hover:bg-muted max-md:aspect-video md:min-h-72 md:border-t-0 md:border-l"
+          />
         </li>
       ))
     }
