@@ -14,7 +14,8 @@ export interface RelatedGroup {
   // What the items are: "Projects", "Posts"
   label: string;
   items: RelatedItem[];
-  // A panel above each cell where the item's image goes
+  // A panel above each cell where the item's image goes. These cells sit
+  // two across on phones, so a few images don't fill several screens
   images?: boolean;
 }
 
@@ -56,7 +57,7 @@ const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
               <p>{group.items.length}</p>
             </div>
           )}
-          <ul class="grid gap-px border-t bg-border sm:grid-cols-3">
+          <ul class:list={["grid gap-px border-t bg-border sm:grid-cols-3", group.images && "grid-cols-2"]}>
             {group.items.map((item) => (
               <li class="group relative flex flex-col bg-background hover:bg-card">
                 {group.images && (
@@ -76,6 +77,10 @@ const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
             {Array.from({ length: fill(group.items) }, () => (
               <li class="bg-background max-sm:hidden" aria-hidden="true" />
             ))}
+            {/* And one for an odd last row of two on phones */}
+            {group.images && group.items.length % 2 === 1 && (
+              <li class="bg-background sm:hidden" aria-hidden="true" />
+            )}
           </ul>
         </>
       ))}
