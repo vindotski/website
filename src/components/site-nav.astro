@@ -1,10 +1,12 @@
 ---
+import { buttonVariants } from "@/components/ui/button";
 import { sections } from "@/config/sections";
 import { twoDigits } from "@/lib/format";
 
 // The bar along the top: the name, which goes home (to the top, when
-// already there), and a link to each section's own page. It stays in view
-// while the page scrolls, and marks the page being read. The build's check
+// already there), a link to each section's own page, and Contact as a
+// button at the end: it's where every page is meant to lead. It stays in
+// view while the page scrolls, and marks the page being read. The build's check
 // fails if a link points at a page that isn't built.
 //
 // Phones get a drawer, with no JavaScript. It's open while the page's
@@ -17,6 +19,10 @@ const isHome = here === "/";
 // study under Projects)
 const current = (id: string) =>
   here === `/${id}` ? "page" : here.startsWith(`/${id}/`) ? "true" : undefined;
+
+// From `md` Contact is the button, so the row of links leaves it out. The
+// phone's drawer lists every section
+const links = sections.filter((section) => section.id !== "contact");
 
 // The themes, as the settings drawer lists them. The values are the ones
 // the theme script knows (src/config/theme-script.ts)
@@ -33,7 +39,8 @@ const themes = [
   {/* Inside the frame's rails, like everything under it */}
   <nav class="mx-auto max-w-content sm:px-gutter" aria-label="Site">
     {/* Three columns at every size, the middle one centred. Phones: Theme,
-        the name, Menu. From `md`: the name, the links, the theme chooser.
+        the name, Menu. From `md`: the name, the links, then the theme chooser
+        and the Contact button.
         Each has its column by name, so the middle stays centred while the
         parts that need the theme script are still hidden */}
     <div class="grid h-12 grid-cols-[1fr_auto_1fr] items-center gap-x-6 px-inset sm:border-x">
@@ -45,7 +52,7 @@ const themes = [
     </a>
     <ul class="col-start-2 row-start-1 hidden gap-5 type-label whitespace-nowrap md:flex">
       {
-        sections.map((section) => (
+        links.map((section) => (
           <li>
             <a
               href={`/${section.id}`}
@@ -58,7 +65,10 @@ const themes = [
         ))
       }
     </ul>
-    {/* The theme chooser, from `md`: the theme in use, and a dropdown with
+    {/* The end of the bar, from `md`: the theme chooser and the Contact
+        button. The button is there with or without the script */}
+    <div class="col-start-3 row-start-1 flex items-center gap-4 justify-self-end max-md:hidden">
+    {/* The theme chooser: the theme in use, and a dropdown with
         the three to pick from. A <details>, so it opens with no script; the
         theme script closes it after a pick, a click outside or Escape. On
         phones the same choices are in the settings drawer, behind the Theme
@@ -67,9 +77,9 @@ const themes = [
       data-theme-ui
       data-theme-menu
       hidden
-      class="group relative col-start-3 row-start-1 justify-self-end max-md:hidden"
+      class="group relative"
     >
-      <summary class="-mr-2 flex cursor-pointer list-none items-center gap-2 px-2 py-2 type-label text-muted-foreground hover:text-foreground group-open:text-foreground [&::-webkit-details-marker]:hidden">
+      <summary class="flex cursor-pointer list-none items-center gap-2 px-2 py-2 type-label text-muted-foreground hover:text-foreground group-open:text-foreground [&::-webkit-details-marker]:hidden">
         <span class="sr-only">Theme:</span>
         <span data-theme-name>Auto</span>
         {/* A small chevron, drawn from two borders; it turns up when open */}
@@ -100,6 +110,14 @@ const themes = [
         }
       </ul>
     </details>
+    <a
+      href="/contact"
+      aria-current={current("contact")}
+      class={buttonVariants({ size: "sm" })}
+    >
+      Contact
+    </a>
+    </div>
     <a
       href="#settings"
       data-theme-ui
