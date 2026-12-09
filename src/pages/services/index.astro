@@ -4,13 +4,26 @@ import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
+import Placeholder from "@/components/placeholder.astro";
+import Related from "@/components/related.astro";
+import Sheet from "@/components/sheet.astro";
+import { categoryName } from "@/config/categories";
+import { counted, postsAbout, projectItem, projectsFor } from "@/config/links";
+import { stepPath, steps } from "@/config/process";
+import { projects } from "@/config/projects";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
-// The Services page: what can be hired, a row a service, each opening
-// the service's own page, and a way to ask to close. Placeholders until
-// the real services are written.
+// The Services page, for someone deciding what to ask for: what can be
+// hired, a row a service, each opening the service's own page; which one
+// fits which situation; the steps every one of them goes through; a few
+// projects where they've been done; and a way to ask to close.
+// Placeholders until the real services are written.
+
+// One project from each service, the first it names, each once: proof
+// from across the list, not three from one service
+const proof = [...new Set(services.map((service) => projectsFor(service)[0]!))].slice(0, 3);
 
 ---
 
@@ -24,35 +37,109 @@ import { twoDigits } from "@/lib/format";
   >
   </PageHeader>
 
-  {/* A row a service: its number, what it is, what it covers and how
-      it's engaged. The whole row opens the service's own page */}
-  <ol class="divide-y border-t">
+  {/* A service each, the whole of it opening the service's own page. On
+      phones a list: a small image beside the name and its line. From
+      `md` a grid, two across: the image on top, then what it covers */}
+  <ol class="divide-y border-t md:grid md:grid-cols-2 md:gap-px md:divide-y-0 md:bg-border">
     {
       services.map((service, index) => (
-        <li class="relative grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-4 px-inset py-8 hover:bg-card md:grid-cols-[2.5rem_1.2fr_1fr_9rem] md:gap-x-8 md:py-10">
-          <span class="type-label pt-1.5 text-muted-foreground">
-            {twoDigits(index + 1)}
-          </span>
-          <div class="flex flex-col gap-1">
-            <h2 class="type-title">
-              {/* The link's ::after covers the row, so all of it is the link */}
-              <a href={servicePath(service)} class="link-cover">
-                {service.title}
-              </a>
-            </h2>
-            <p class="text-muted-foreground">{service.summary}</p>
+        <li class="group relative grid grid-cols-[5rem_1fr] gap-x-4 bg-background px-inset py-6 hover:bg-card md:flex md:flex-col md:p-0">
+          {/* Where the service's image goes. Hatched until there is one */}
+          <Placeholder class="aspect-square self-start border group-hover:bg-muted md:aspect-video md:self-auto md:border-0 md:border-b" />
+          <div class="flex flex-col gap-3 md:flex-1 md:gap-4 md:px-inset md:py-8">
+            <p class="type-label flex justify-between gap-4 text-muted-foreground">
+              <span>{twoDigits(index + 1)}</span>
+              <span>{categoryName(service.category)}</span>
+            </p>
+            <div class="flex flex-col gap-1">
+              <h2 class="type-title">
+                {/* The link's ::after covers the card, so all of it is the link */}
+                <a href={servicePath(service)} class="link-cover">
+                  {service.title}
+                </a>
+              </h2>
+              <p class="text-pretty text-muted-foreground">{service.summary}</p>
+            </div>
+            {/* What it covers: on the card, not in the list, which stays
+                short enough to scan */}
+            <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-md:hidden">
+              {service.includes.map((line) => <li class="list-dash">{line}</li>)}
+            </ul>
+            {/* What there is to show for it: the projects it was done in
+                and the posts on them. At the card's foot, so they line up
+                across a row */}
+            <p class="type-label flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground md:mt-auto md:pt-2">
+              <span>{counted(projectsFor(service).length, "project")}</span>
+              {postsAbout(service).length > 0 && (
+                <span>{counted(postsAbout(service).length, "post")}</span>
+              )}
+            </p>
           </div>
-          <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-md:col-start-2">
-            {service.includes.map((line) => <li class="list-dash">{line}</li>)}
-          </ul>
-          <p class="type-label flex gap-4 text-muted-foreground max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
-            <span>{service.engagement}</span>
-            <span>{service.duration}</span>
-          </p>
         </li>
       ))
     }
   </ol>
+
+  {/* The other way round: from the situation to the service. A row a
+      service, its first sign of a fit on the left */}
+  <Sheet
+    id="fit"
+    section="services"
+    part="Fit"
+    heading="Which one fits?"
+    split
+    note="Start from the situation you're in, not from the list."
+  >
+    <ul class="divide-y border-y">
+      {
+        services.map((service) => (
+          <li class="relative grid gap-x-8 gap-y-1 py-4 hover:bg-card sm:grid-cols-[1fr_auto] sm:items-baseline">
+            <p class="text-pretty text-muted-foreground">{service.fit[0]}</p>
+            <p class="type-title">
+              <span class="text-muted-foreground" aria-hidden="true">→ </span>
+              <a href={servicePath(service)} class="link-cover">
+                {service.title}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </Sheet>
+
+  {/* Whichever it is, it goes through the same steps. A cell a step,
+      opening its sheet on the Process page */}
+  <Sheet
+    id="steps"
+    section="services"
+    part="Process"
+    measure={`${steps.length} steps`}
+    heading="How every one of them goes"
+    more={{ label: "The full process", href: "/process" }}
+  >
+    <ol class="grid gap-px border-t bg-border sm:grid-cols-5">
+      {
+        steps.map((step, index) => (
+          <li class="relative flex flex-col gap-2 bg-background px-inset py-5 hover:bg-card sm:px-4">
+            <span class="type-label text-muted-foreground">{twoDigits(index + 1)}</span>
+            <h3 class="type-title">
+              <a href={stepPath(step.name)} class="link-cover">
+                {step.name}
+              </a>
+            </h3>
+            <p class="text-sm text-pretty text-muted-foreground">{step.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Sheet>
+
+  <Related
+    section="services"
+    heading="Where they've been done"
+    groups={[{ label: "Projects", items: proof.map(projectItem), images: true }]}
+    more={{ label: `All ${projects.length} projects`, href: "/projects" }}
+  />
 
   <Ask
     section="services"
