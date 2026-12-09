@@ -1,17 +1,33 @@
 ---
 import Page from "@/layouts/page.astro";
 import ButtonLink from "@/components/button-link.astro";
+
+// What every path that isn't a page gets. Laid out like the home page's
+// first screen, so it reads as part of the site and not as an error from
+// the server: a tag saying what happened, a heading, a line on why and
+// what to do, and two ways on.
 ---
 
 {/* One box between the side rails that fills the screen */}
 <Page title="Page not found" indexable={false} fill>
-  <p class="type-label border-b px-inset py-3 text-muted-foreground">
-    404 / Not found
-  </p>
   <div class="flex flex-1 flex-col items-center justify-center gap-6 px-inset py-12 text-center">
+    {/* The status tag from the first screen, with the error's number */}
+    <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
+      <span class="size-1.5 bg-foreground" aria-hidden="true"></span>
+      404
+      <span aria-hidden="true">/</span>
+      <span class="text-foreground">Page not found</span>
+    </p>
     <h1 class="type-display max-w-headline text-balance">
-      This page doesn't exist.
+      There's nothing at this address.
     </h1>
-    <ButtonLink href="/">Back to the start</ButtonLink>
+    <p class="max-w-lead text-pretty text-muted-foreground">
+      The link may be old, or the address mistyped. Nothing is lost: the
+      home page leads to everything on the site.
+    </p>
+    <div class="flex flex-wrap justify-center gap-3 pt-2">
+      <ButtonLink href="/">Back to home</ButtonLink>
+      <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
+    </div>
   </div>
 </Page>

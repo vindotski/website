@@ -7,7 +7,6 @@ import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import Sheet from "@/components/sheet.astro";
-import SocialIcon from "@/components/social-icon.astro";
 import { bio, credentials, facts, jobs, threads } from "@/config/about";
 import { categories, tagsIn } from "@/config/categories";
 import { counted, inCategory, projectsAt, taggedWith } from "@/config/links";
@@ -197,21 +196,12 @@ import { cvPath, email } from "@/config/site";
   <Ask
     section="about"
     heading="Want the long version?"
-    text="Write to me, take the CV, or find the full history on LinkedIn."
+    text="Write to me, or take the CV with you."
   >
     <ButtonLink href={`mailto:${email}`}>
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
-    <ButtonLink href={cvPath} variant="secondary">CV (PDF)</ButtonLink>
-    <ButtonLink
-      href="https://www.linkedin.com/in/vindotski"
-      variant="secondary"
-      newTab
-    >
-      <SocialIcon slot="icon" name="LinkedIn" />
-      LinkedIn
-    </ButtonLink>
-    <ButtonLink href="/projects" variant="secondary">See the projects</ButtonLink>
+    <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
   </Ask>
 </Page>
