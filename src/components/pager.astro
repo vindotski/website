@@ -29,7 +29,8 @@ const cells = [
 ];
 ---
 
-<Sheet as="nav" label={label}>
+{/* Drawn over the phones' contact bar, like the ask above it */}
+<Sheet as="nav" label={label} class="z-1 bg-background">
   <div class="grid gap-px bg-border sm:grid-cols-3">
     {
       cells.map(({ link, align }) =>

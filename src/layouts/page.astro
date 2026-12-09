@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/base.astro";
+import ContactBar from "@/components/contact-bar.astro";
 import SiteFooter from "@/components/site-footer.astro";
 import SiteNav from "@/components/site-nav.astro";
 
@@ -8,6 +9,10 @@ import SiteNav from "@/components/site-nav.astro";
 // slot; each draws its own top line, and the rails are drawn once, here.
 // One background sits under the main area and the footer, so no seam shows
 // between them.
+//
+// On phones a contact bar rides along the bottom of the screen
+// (contact-bar.astro). It lives in a box laid over the sheets that starts
+// one screen down, so the bar can't show before the page is scrolled.
 type Props = {
   // Passed on to the base layout
   title?: string;
@@ -18,11 +23,17 @@ type Props = {
   as?: "div" | "article";
   // For a page with one box that should fill the screen (the 404 page)
   fill?: boolean;
+  // The phones' contact bar. Off where it would repeat the page (Contact)
+  // and on a page that fills the screen
+  contactBar?: boolean;
   // An id on the shell, for a link back to the top
   id?: string;
 };
 
-const { as: Frame = "div", fill = false, id, ...base } = Astro.props;
+const { as: Frame = "div", fill = false, contactBar = !fill, id, ...base } = Astro.props;
+
+// The sheets and the bar's box share one grid cell
+const cell = contactBar && "col-start-1 row-start-1";
 ---
 
 <Base {...base}>
@@ -32,11 +43,20 @@ const { as: Frame = "div", fill = false, id, ...base } = Astro.props;
       class:list={[
         "mx-auto w-full max-w-content flex-1 sm:px-gutter",
         fill && "flex flex-col",
+        contactBar && "grid grid-cols-[minmax(0,1fr)]",
       ]}
     >
-      <Frame class:list={["sm:border-x", fill && "flex flex-1 flex-col"]}>
+      <Frame class:list={["sm:border-x", fill && "flex flex-1 flex-col", cell]}>
         <slot />
       </Frame>
+      {
+        contactBar && (
+          // Lets touches through to the page; the bar takes its own
+          <div class:list={["pointer-events-none mt-[100svh] flex flex-col justify-end md:hidden", cell]}>
+            <ContactBar />
+          </div>
+        )
+      }
     </main>
     <SiteFooter />
   </div>

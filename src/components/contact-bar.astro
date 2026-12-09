@@ -1,0 +1,30 @@
+---
+import MailIcon from "@/components/mail-icon.astro";
+import { buttonVariants } from "@/components/ui/button";
+import { email } from "@/config/site";
+
+// A bar along the bottom of a phone's screen: a short ask and the email
+// button. On phones Contact is inside the Menu drawer, so this keeps a way
+// to write in view while the page is read. From `md` the nav bar's Contact
+// button does that, and this isn't shown (the page layout hides it).
+//
+// It sticks to the bottom of the box the layout puts it in, which starts a
+// screen down the page: so it's absent at the top and comes in with the
+// content. The sheets that close a page (the ask, the pager, the home
+// page's contact section) are drawn over it, so it leaves when they
+// arrive. No script.
+---
+
+{/* Taller by the phone's own bottom inset, where there is one, so the
+    button clears the home indicator */}
+<aside
+  class="pointer-events-auto sticky bottom-0 flex h-[calc(3rem+env(safe-area-inset-bottom))] items-center justify-between gap-4 border-t bg-background/85 px-inset pb-[env(safe-area-inset-bottom)] backdrop-blur"
+  aria-label="Get in touch"
+>
+  <p class="type-label text-muted-foreground">Have a problem?</p>
+  {/* Its text is the address, as on every email button */}
+  <a href={`mailto:${email}`} class={buttonVariants({ size: "sm" })}>
+    <span data-icon="inline-start" class="contents"><MailIcon /></span>
+    {email}
+  </a>
+</aside>
