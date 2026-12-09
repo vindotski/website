@@ -64,7 +64,7 @@ src/
   assets/             The portrait, resized by Astro
   config/site.ts      The site's address and the production check
   lib/utils.ts        cn
-public/               The icons, served as they are
+public/               The icons and the CV, served as they are
 scripts/check.ts      Checks the built pages: no script but the theme switch, no outside requests, no broken links
 astro.config.ts       Site address, fonts, the React and Tailwind plugins
 docs/                 These docs, the roadmap and the decision records
@@ -95,7 +95,7 @@ Every project has a case study at `/projects/<slug>`, built from [`projects/[pro
 
 [`services/index.astro`](../src/pages/services/index.astro) is the Services page: a row for each of the four placeholder services, with what it covers and how it's engaged, and a closing part with the email button. Each row opens the service's own page at `/services/<slug>`, built from [`services/[service].astro`](../src/pages/services/[service].astro): a title sheet with the facts of the engagement, the problem it's for with when it fits and when it doesn't, what it covers and what's outside it, what's handed over, the five steps of the process, what the client has to bring, the projects where it's been done (linking to their case studies), the email button, and links to the previous and next service. Both read [`services.ts`](../src/config/services.ts), as the home page's services do, and a service's whole cell on the home page opens its page.
 
-[`about.astro`](../src/pages/about.astro) is the About page: an introduction beside the portrait with a block of facts, the headline's three threads (trade, work, mindset), the work history with what was done in each job, formal education, a toolbox of skills in four groups, and a closing part with the email and LinkedIn buttons. It reads [`about.ts`](../src/config/about.ts), as the home page's About section does for the history and the education.
+[`about.astro`](../src/pages/about.astro) is the About page: an introduction beside the portrait with a block of facts, the headline's three threads (trade, work, mindset), the work history with what was done in each job, formal education, a toolbox of skills in four groups, and a closing part with the email, CV and LinkedIn buttons. The CV and the email are buttons under the introduction too, the CV first. It's [`public/ivan-vinski-cv.pdf`](../public/ivan-vinski-cv.pdf), a one-page sample with placeholder entries until the real one replaces it under the same name (`cvPath` in [`site.ts`](../src/config/site.ts)); while it's a sample, [`robots.txt.ts`](../src/pages/robots.txt.ts) keeps it out of search results. It reads [`about.ts`](../src/config/about.ts), as the home page's About section does for the history and the education.
 
 [`process.astro`](../src/pages/process.astro) is the Process page: the ring ([`process-ring.astro`](../src/components/process-ring.astro), shared with the home page) and an index of the five steps, a sheet for each step with the question it answers, what gets done and what comes out, four placeholder principles, and a closing part. The steps live in [`process.ts`](../src/config/process.ts), which the home page, the case studies and the service pages read too.
 

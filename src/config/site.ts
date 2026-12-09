@@ -7,3 +7,7 @@ export const isProduction = process.env.SITE_ENV === "production";
 
 // Where enquiries go
 export const email = "ivan@vin.ski";
+
+// The CV, a PDF in public/. A sample with placeholder entries until the
+// real one replaces it under the same name
+export const cvPath = "/ivan-vinski-cv.pdf";
