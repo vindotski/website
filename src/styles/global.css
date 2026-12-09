@@ -8,7 +8,8 @@
 @source not "../../.claude";
 @source not "../../docs";
 
-@custom-variant dark (&:is(.dark *));
+/* dark: follows the system's theme, as the colour tokens do */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 /* The teaser splits into text and portrait from tablets, or earlier on a
    phone held sideways. Block form: the one-line form splits its argument on
@@ -93,6 +94,9 @@
 }
 
 :root {
+  /* Both themes are supported, so the browser's own parts (scrollbars,
+     the first paint) follow the system too */
+  color-scheme: light dark;
   /* Layout: the widest the content gets, and the space kept at its sides */
   --content-width: 1080px;
   --gutter: 16px;
@@ -100,7 +104,9 @@
   --inset: 1rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
+  /* A step off the background, as in the dark theme: a hatched panel and
+     a hovered row have to show against the page */
+  --card: oklch(0.97 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
@@ -108,7 +114,8 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  /* A step past the card, for a hovered panel */
+  --muted: oklch(0.94 0 0);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
@@ -150,7 +157,7 @@
   }
 
   /* One clear focus outline everywhere. The foreground colour, so it turns
-     light by itself on the dark teaser */
+     light by itself in the dark theme */
   :focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 2px;
@@ -199,25 +206,31 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+/* The dark theme, for a visitor whose system asks for one. No class and no
+   switch: the page follows the system, and changes with it. Outside a
+   layer, like the :root block above */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+
+  }
 }
 
 @layer base {
