@@ -62,6 +62,8 @@ The four subjects for the services. Each goes in front of the style clause, unch
 
 The files go in `src/assets/images/services/`. A service with a file there shows it on the Services page; one without keeps its hatched panel.
 
+The four files there now are drawn, not photographed: simple shapes laid out to this recipe. They stand as the services' images until photographs replace them under the same names.
+
 ## The shape, and where the subject sits
 
 Make one master per item and let the site crop it. The same image appears wide on the item's own page, 4:3 on cards and square in lists, so the subject has to survive all three.
