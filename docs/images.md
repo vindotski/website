@@ -49,6 +49,19 @@ One thing that stands for the item. Not a scene, not a collage, not a metaphor t
 
 A project is the exception to "generated or photographed": its image should be a real photograph or a real screenshot of the real thing. A generated picture of work that was actually done misleads. Screenshots follow the same framing: the device centred on the dark background, not the bare screen edge to edge.
 
+## The first set: the services
+
+The four subjects for the services. Each goes in front of the style clause, unchanged.
+
+| Service | File | Subject |
+|---|---|---|
+| Websites | `websites.jpg` | A slim laptop, open at a right angle, its screen dark |
+| Apps | `apps.jpg` | A smartphone standing upright, its screen dark |
+| Products | `products.jpg` | A hand-built cardboard prototype of a small handheld device |
+| Repairs | `repairs.jpg` | A metal desk lamp, switched off, its cable and plug coiled beside it |
+
+The files go in `src/assets/images/services/`. A service with a file there shows it on the Services page; one without keeps its hatched panel.
+
 ## The shape, and where the subject sits
 
 Make one master per item and let the site crop it. The same image appears wide on the item's own page, 4:3 on cards and square in lists, so the subject has to survive all three.
@@ -78,11 +91,10 @@ Check each one before it goes in. If any answer is no, make it again.
 ## Files
 
 - **Format:** the master as PNG or high-quality JPEG. The site makes the smaller sizes and formats itself, as it does for the portrait.
-- **Name:** the item's slug, like `repairs.jpg` or `project-one.jpg`.
+- **Name:** the item's slug, like `repairs.jpg` or `project-one.jpg`, in the folder for its kind: `src/assets/images/services/repairs.jpg`.
 - **Alt text:** say what the object is, in a few words. "A desk lamp with its plug beside it", not "Image for the Repairs service".
 
 ## Not decided yet
 
-- **Where the files live and how a page gets its image.** No component reads them yet; the placeholders are still in place.
-- **A treatment in code:** one image component that sets the shape, forces black and white and draws the frame, so an image that strays from the recipe still fits. It would make the black-and-white rule automatic.
+- **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. Only the Services page uses it so far; projects, posts and the rest still show placeholders.
 - **The light theme.** A dark photograph on a white page reads as a dark panel. That may be what's wanted, as with printed photographs; it hasn't been looked at with real images.

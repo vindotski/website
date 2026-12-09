@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import Placeholder from "@/components/placeholder.astro";
+import { imageFor } from "@/lib/images";
+
+// The picture of an item (a service, a project) in an image slot, or the
+// hatched panel while there's no file for it. The slot's shape and lines
+// come from `class`, as with the placeholder. The picture fills the slot,
+// cropped to it, and is drawn in black and white whatever the file's
+// colours, so every one sits in the same set (docs/images.md).
+type Props = {
+  // The folder under src/assets/images, and the file's name without its
+  // extension
+  kind: string;
+  slug: string;
+  // What the picture shows, in a few words
+  alt: string;
+  // How wide it's shown, for the browser to pick a file size
+  sizes: string;
+  class?: string;
+};
+
+const { kind, slug, alt, sizes, class: className } = Astro.props;
+const image = imageFor(kind, slug);
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={[160, 480, 800, 1200]}
+      sizes={sizes}
+      class:list={["w-full bg-card object-cover grayscale", className]}
+    />
+  ) : (
+    <Placeholder class={className} />
+  )
+}
