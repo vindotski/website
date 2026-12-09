@@ -63,7 +63,7 @@ const next = [
     section="contact"
     measure={`${channels.length} ways in`}
     title="Have a problem worth solving?"
-    titleClass="max-w-[16ch] text-balance"
+    titleClass="max-w-headline text-balance"
     lead="Write to me. There's no form: an email is enough to start."
   >
     <Fragment slot="actions">
@@ -78,7 +78,7 @@ const next = [
     <ul class="grid gap-px border-t bg-border md:grid-cols-3">
       {
         channels.map((channel) => (
-          <li class="relative flex flex-col gap-6 bg-background px-inset py-8 hover:bg-card lg:px-4">
+          <li class="relative flex flex-col gap-6 bg-background px-inset py-8 hover:bg-card">
             <p class="type-label text-muted-foreground">{channel.name}</p>
             <div class="flex flex-col gap-1">
               <h2 class="type-title">
@@ -130,7 +130,7 @@ const next = [
     <ol class="grid gap-px border-t bg-border md:grid-cols-3">
       {
         next.map((step, number) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8 lg:px-4">
+          <li class="flex flex-col gap-10 bg-background px-inset py-8">
             <p class="type-label text-muted-foreground">{twoDigits(number + 1)}</p>
             <div class="flex flex-col gap-2">
               <h3 class="type-title">{step.title}</h3>

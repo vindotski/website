@@ -24,9 +24,9 @@ import { email } from "@/config/site";
       block of facts */}
   <Sheet as="header" first section="about">
     <div class="grid md:grid-cols-[1fr_280px] lg:grid-cols-[1fr_380px]">
-      <div class="flex flex-col gap-6 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+      <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
         <h1 class="type-display">About</h1>
-        <div class="flex max-w-[52ch] flex-col gap-4 text-lg text-pretty text-muted-foreground">
+        <div class="flex max-w-lead flex-col gap-4 type-lead text-muted-foreground">
           {bio.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </div>
@@ -57,7 +57,7 @@ import { email } from "@/config/site";
     <ol class="grid gap-px border-t bg-border md:grid-cols-3">
       {
         threads.map((thread) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8 lg:px-4">
+          <li class="flex flex-col gap-10 bg-background px-inset py-8">
             <p class="type-label text-muted-foreground">{thread.label}</p>
             <div class="flex flex-col gap-2">
               <h3 class="type-title">{thread.title}</h3>

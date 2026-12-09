@@ -27,7 +27,7 @@ const { section, part, measure, title, titleClass, lead } = Astro.props;
         <slot name="lead" />
       ) : (
         lead && (
-          <p class="max-w-[50ch] text-lg text-pretty text-muted-foreground">{lead}</p>
+          <p class="max-w-lead type-lead text-muted-foreground">{lead}</p>
         )
       )
     }

@@ -45,6 +45,11 @@
 @utility type-title {
   @apply text-xl font-medium tracking-tight;
 }
+/* A paragraph a size up from body text: the line under a title, the
+   sentence that opens a sheet */
+@utility type-lead {
+  @apply text-lg text-pretty;
+}
 
 /* Diagonal hatching, as drawings fill a cut surface: marks where an image
    will go */
@@ -160,6 +165,13 @@
   --spacing-gutter: var(--gutter);
   --spacing-inset: var(--inset);
   --container-content: var(--content-width);
+  /* How wide text runs, in its own characters: max-w-headline for a
+     display heading, max-w-note for a line beside a heading, max-w-lead for
+     the line under a title, max-w-text for body text */
+  --container-headline: 18ch;
+  --container-note: 32ch;
+  --container-lead: 50ch;
+  --container-text: 60ch;
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

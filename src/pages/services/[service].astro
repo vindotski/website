@@ -62,7 +62,7 @@ const next = services[(index + 1) % services.length]!;
   </PageHeader>
 
   <Sheet id="problem" section="services" part="Problem" heading="The problem" split>
-    <p class="max-w-[60ch] text-lg text-pretty">{service.problem}</p>
+    <p class="max-w-text type-lead">{service.problem}</p>
     <Fragment slot="after">
       {/* When to ask for it and when not to, side by side */}
       <div class="grid gap-px border-t bg-border sm:grid-cols-2">
@@ -90,7 +90,7 @@ const next = services[(index + 1) % services.length]!;
       </ul>
       <div class="flex flex-col gap-3">
         <h3 class="type-label text-muted-foreground">Outside it</h3>
-        <p class="max-w-[60ch] text-pretty text-muted-foreground">
+        <p class="max-w-text text-pretty text-muted-foreground">
           {service.outside}
         </p>
       </div>
@@ -175,7 +175,7 @@ const next = services[(index + 1) % services.length]!;
             related.map((project) => (
               <li class="group relative flex flex-col bg-background">
                 <Placeholder class="aspect-4/3 border-b group-hover:bg-muted" />
-                <div class="flex flex-col gap-1 px-inset py-5 lg:px-4">
+                <div class="flex flex-col gap-1 px-inset py-5">
                   <p class="type-label text-muted-foreground">{project.kind}</p>
                   <h3 class="type-title">
                     <a href={projectPath(project)} class="link-cover">

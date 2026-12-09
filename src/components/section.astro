@@ -3,7 +3,7 @@ import Sheet from "@/components/sheet.astro";
 import type { SectionId } from "@/config/sections";
 
 // One section of the home page: a sheet with the section's label bar and
-// its heading, a little tighter under the heading than a sheet's own.
+// its heading.
 type Props = {
   id: SectionId;
   heading: string;
@@ -14,9 +14,6 @@ type Props = {
 const { id, heading, measure } = Astro.props;
 ---
 
-<Sheet id={id} section={id} measure={measure} labelled>
-  <h2 id={`${id}-heading`} class="type-heading px-inset pt-12 pb-10 md:pt-16 md:pb-12">
-    {heading}
-  </h2>
+<Sheet id={id} section={id} measure={measure} heading={heading}>
   <slot />
 </Sheet>

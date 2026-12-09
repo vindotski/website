@@ -13,7 +13,9 @@ The site belongs to someone who builds things, digital and physical. It should l
 
 ## Decision
 
-- **Four type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a section's heading and `type-title` for one item's title.
+- **Five type styles,** defined once in `global.css`: `type-label` for annotations, `type-display` for a full-screen headline, `type-heading` for a sheet's heading, `type-title` for one item's title and `type-lead` for a paragraph a size up.
+- **Four text widths,** also defined once: for a display heading, a note beside a heading, the line under a title, and body text.
+- **One spacing rule each** for a heading row, a block of content and a cell's side padding, written down in `docs/development.md`.
 - **A framed page.** From tablet width the page sits between two side rails. The nav, the first screen, every section and the footer are boxes in that frame.
 - **One sheet layout.** Every page is a stack of sheets, each the `Sheet` component: a line across the top with a crosshair on each corner, a label bar and, usually, a heading. A home page section is a sheet. Its label and number come from `src/config/sections.ts`, which the nav reads too.
 - **Ruled cells, not floating cards.** Inside a section, content runs from rail to rail and is divided by hairlines: rows for projects, jobs and credentials, cells for services, posts and the title block.

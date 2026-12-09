@@ -45,7 +45,7 @@ const parts = [
 const newer = index > 0 ? posts[index - 1] : undefined;
 const older = posts[index + 1];
 
-const paragraph = "max-w-[65ch] text-pretty text-muted-foreground";
+const paragraph = "max-w-text text-pretty text-muted-foreground";
 // scroll-mt-16 keeps a heading clear of the nav bar when jumped to
 const heading = "type-heading scroll-mt-16 pt-6";
 const example = `// A block of code, set in the mono face
@@ -60,7 +60,7 @@ const answer = measure(before, after);`;
     part={twoDigits(index + 1)}
     measure={`${index + 1} of ${posts.length}`}
     title={post.title}
-    titleClass="max-w-[20ch] text-balance"
+    titleClass="max-w-headline text-balance"
     lead={post.summary}
   >
     {/* Where the post's image goes. Hatched until there is one */}
@@ -87,7 +87,7 @@ const answer = measure(before, after);`;
                   href={`#${part.id}`}
                   class="flex gap-3 text-muted-foreground hover:text-foreground"
                 >
-                  <span class="font-mono text-xs leading-5">{twoDigits(number + 1)}</span>
+                  <span class="type-label leading-5">{twoDigits(number + 1)}</span>
                   {part.title}
                 </a>
               </li>
@@ -98,7 +98,7 @@ const answer = measure(before, after);`;
     </nav>
 
     <div class="flex min-w-0 flex-col gap-5 px-inset py-12 md:py-16">
-      <p class="max-w-[60ch] text-lg text-pretty">
+      <p class="max-w-text type-lead">
         An opening paragraph that says what the post is about and why
         it was worth writing, before any heading.
       </p>
@@ -117,7 +117,7 @@ const answer = measure(before, after);`;
 
       <h2 id="tried" class={heading}>What I tried</h2>
       <p class={paragraph}>A line that introduces a list of steps:</p>
-      <ol class="max-w-[65ch] divide-y border-y">
+      <ol class="max-w-text divide-y border-y">
         {
           ["The first thing tried", "The second, after the first fell short", "The one that held"].map(
             (line, number) => (
@@ -146,7 +146,7 @@ const answer = measure(before, after);`;
       <p class={paragraph}>
         A paragraph on the result, in numbers where there are any.
       </p>
-      <blockquote class="max-w-[60ch] border-l-2 border-foreground py-1 pl-5 text-lg text-pretty">
+      <blockquote class="max-w-text border-l-2 border-foreground py-1 pl-5 type-lead">
         A sentence worth pulling out, or something someone said.
       </blockquote>
       <p class={paragraph}>
