@@ -12,8 +12,10 @@ import { projectPath, projects } from "@/config/projects";
 import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
-// The Projects page: every project as one row of a list, with its image, in the page's frame.
-// The whole row opens the project's case study. Placeholders until the
+// The Projects page: every project, its picture running to the edges. On
+// phones each is a card with the picture across the top; from `md` a row
+// of a list with the picture at the left edge, as tall as the row. The
+// whole card or row opens the project's case study. Placeholders until the
 // projects are written.
 ---
 
@@ -22,43 +24,54 @@ import { twoDigits } from "@/lib/format";
   <PageHeader section="projects" measure={`${projects.length} projects`} title="Projects" />
   <ol class="divide-y border-t">
     {
-      projects.map((project, index) => (
-        // Number, image, name and what it is, then its category and year
-        // at the far end. On phones the image runs across the top and
-        // the category and year sit under the text
-        <li class="relative grid hover:bg-card grid-cols-[2.5rem_1fr] gap-x-4 gap-y-3 px-inset py-6 md:grid-cols-[2.5rem_10rem_1fr_2fr_9rem] md:items-center md:gap-x-8">
-          <span class="type-label text-muted-foreground max-md:order-1">
-            {twoDigits(index + 1)}
-          </span>
-          {/* Where the project's image goes. Hatched until there is one */}
-          <ItemImage
-            kind="projects"
-            slug={project.slug}
-            alt=""
-            sizes="(min-width: 768px) 160px, 100vw"
-            class="aspect-video border max-md:col-span-2 max-md:mb-3 md:aspect-4/3"
-          />
-          <h2 class="type-title max-md:order-1">
-            {/* The link's ::after covers the row, so all of it is the link */}
-            <a href={projectPath(project)} class="link-cover">
-              {project.title}
-            </a>
-          </h2>
-          <div class="flex flex-col gap-2 max-md:order-1 max-md:col-start-2">
-            <p class="text-muted-foreground">{project.summary}</p>
-            <TagList tags={project.tags} />
-          </div>
-          <p class="type-label flex gap-4 text-muted-foreground max-md:order-1 max-md:col-start-2 md:flex-col md:items-end md:gap-1.5">
-            <span>{categoryName(project.category)}</span>
-            <span>{project.year}</span>
-            {postsFor(project).length > 0 && (
-              <span>
-                {postsFor(project).length} {postsFor(project).length === 1 ? "post" : "posts"}
+      projects.map((project, index) => {
+        const count = postsFor(project).length;
+        const posts = `${count} ${count === 1 ? "post" : "posts"}`;
+        return (
+          // On phones a card: the picture from edge to edge on top, then
+          // its number, category and year, its name, what it is and its
+          // tags. From `md` a row of a list: the picture at the left edge,
+          // as tall as the row, then the same across in columns (the name
+          // over what it is until `lg`, where there's room for both
+          // side by side)
+          <li class="group relative flex flex-col hover:bg-card md:grid md:grid-cols-[15rem_1fr]">
+            {/* Before the link in the markup, so the link's cover sits
+                above it (see project-rows.astro). Hatched until there's a
+                file */}
+            <ItemImage
+              kind="projects"
+              slug={project.slug}
+              alt=""
+              sizes="(min-width: 768px) 240px, 100vw"
+              class="aspect-3/2 border-b group-hover:bg-muted md:h-full md:border-r md:border-b-0"
+            />
+            <div class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 px-inset py-8 md:grid-cols-[2.5rem_1fr_auto] md:items-center md:gap-x-8 md:gap-y-1 md:py-6 lg:grid-cols-[2.5rem_1fr_2fr_9rem]">
+              <span class="type-label text-muted-foreground md:col-start-1 md:row-span-2 md:row-start-1 lg:row-span-1">
+                {twoDigits(index + 1)}
               </span>
-            )}
-          </p>
-        </li>
-      ))
+              <p class="type-label flex gap-4 text-muted-foreground md:col-start-3 md:row-span-2 md:row-start-1 md:flex-col md:items-end md:gap-1.5 lg:col-start-4 lg:row-span-1">
+                <span>{categoryName(project.category)}</span>
+                <span>{project.year}</span>
+                {count > 0 && <span class="max-md:hidden">{posts}</span>}
+              </p>
+              <h2 class="type-title max-md:col-span-2 max-md:mt-3 md:col-start-2 md:row-start-1 md:self-end lg:self-auto">
+                {/* The link's ::after covers the card or row, so all of it
+                    is the link */}
+                <a href={projectPath(project)} class="link-cover">
+                  {project.title}
+                </a>
+              </h2>
+              <div class="flex flex-col gap-2 max-md:col-span-2 max-md:gap-6 md:col-start-2 md:row-start-2 md:self-start lg:col-start-3 lg:row-start-1 lg:self-auto">
+                <p class="text-muted-foreground">{project.summary}</p>
+                <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <TagList tags={project.tags} />
+                  {count > 0 && <p class="type-label text-muted-foreground md:hidden">{posts}</p>}
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })
     }
   </ol>
 
