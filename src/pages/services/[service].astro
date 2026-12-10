@@ -1,4 +1,6 @@
 ---
+import Line from "@/components/lists/line.astro";
+import Rows from "@/components/lists/rows.astro";
 import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -92,9 +94,9 @@ const next = services[(index + 1) % services.length]!;
 
   <Sheet id="scope" section="services" part="Scope" heading="What it covers" split>
     <div class="flex flex-col gap-8">
-      <ul class="divide-y border-y">
-        {service.includes.map((line) => <li class="py-3">{line}</li>)}
-      </ul>
+      <Rows as="ul" ruled="both">
+        {service.includes.map((line) => <Line text={line} />)}
+      </Rows>
       <div class="flex flex-col gap-3">
         <h3 class="type-label text-muted-foreground">Outside it</h3>
         <p class="max-w-text text-pretty text-muted-foreground">
@@ -112,18 +114,9 @@ const next = services[(index + 1) % services.length]!;
     heading="What you get"
     split
   >
-    <ol class="divide-y border-y">
-      {
-        service.deliverables.map((line, item) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
-            <span class="type-label pt-1 text-muted-foreground">
-              {twoDigits(item + 1)}
-            </span>
-            {line}
-          </li>
-        ))
-      }
-    </ol>
+    <Rows ruled="both">
+      {service.deliverables.map((line, item) => <Line number={twoDigits(item + 1)} text={line} />)}
+    </Rows>
   </Sheet>
 
   <Sheet
@@ -134,21 +127,13 @@ const next = services[(index + 1) % services.length]!;
     heading="How it goes"
     split
   >
-    <ol class="divide-y border-y">
+    <Rows ruled="both">
       {
         processSteps.map((step, number) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2.5rem_8rem_1fr]">
-            <span class="type-label pt-1 text-muted-foreground">
-              {twoDigits(number + 1)}
-            </span>
-            <h3 class="type-title">{step}</h3>
-            <p class="text-pretty text-muted-foreground max-sm:col-start-2">
-              {service.process[number]}
-            </p>
-          </li>
+          <Line number={twoDigits(number + 1)} name={step} text={service.process[number]} />
         ))
       }
-    </ol>
+    </Rows>
   </Sheet>
 
   <Sheet
@@ -158,13 +143,9 @@ const next = services[(index + 1) % services.length]!;
     heading="What I need from you"
     split
   >
-    <ul class="divide-y border-y">
-      {
-        service.needs.map((line) => (
-          <li class="py-3 text-muted-foreground">{line}</li>
-        ))
-      }
-    </ul>
+    <Rows as="ul" ruled="both">
+      {service.needs.map((line) => <Line text={line} muted />)}
+    </Rows>
   </Sheet>
 
   <Related

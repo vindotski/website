@@ -1,0 +1,20 @@
+---
+import { cn } from "@/lib/utils";
+
+// A list of rows with a line between them: what row.astro, line.astro,
+// index-row.astro and feature-row.astro sit in. `ruled` says where the
+// list itself draws a line: above it, above and below, or nowhere (the
+// sheet around it already has one).
+type Props = {
+  as?: "ul" | "ol";
+  ruled?: "top" | "both" | "none";
+  class?: string;
+};
+
+const { as: Tag = "ol", ruled = "top", class: className } = Astro.props;
+const lines = { top: "border-t", both: "border-y", none: "" };
+---
+
+<Tag class={cn("divide-y", lines[ruled], className)}>
+  <slot />
+</Tag>

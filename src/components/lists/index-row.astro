@@ -1,0 +1,64 @@
+---
+import ItemImage from "@/components/item-image.astro";
+
+// A row of an index: one of everything of a kind, its picture running to
+// the edges. On phones each is a card with the picture across the top,
+// then its number and details, its title, what it is, and whatever is in
+// the slot (its tags). From `md` a row of a list: the picture at the left
+// edge, as tall as the row, then the same across in columns (the title
+// over the summary until `lg`, where there's room for both side by side).
+// The whole card or row is the link.
+type Props = {
+  // The picture's file (src/lib/images.ts). Hatched until there is one
+  image: { kind: string; slug: string };
+  // The small label at the start: a number
+  lead: string;
+  // The details at the far end, a line each: a category, a year
+  meta: string[];
+  // One more of those, which on phones sits beside the slot instead: a
+  // count of what's behind it
+  note?: string;
+  title: string;
+  summary: string;
+  href: string;
+  // The title's tag, to fit the page's outline
+  heading?: "h2" | "h3";
+};
+
+const { image, lead, meta, note, title, summary, href, heading: Heading = "h2" } = Astro.props;
+---
+
+<li class="group relative flex flex-col hover:bg-card md:grid md:grid-cols-[15rem_1fr]">
+  {/* Before the link in the markup: a picture has a filter on it, which
+      lifts it above anything earlier in the page, and the link that
+      covers the row has to come later to stay on top of it */}
+  <ItemImage
+    kind={image.kind}
+    slug={image.slug}
+    alt=""
+    sizes="(min-width: 768px) 240px, 100vw"
+    class="aspect-3/2 border-b group-hover:bg-muted md:h-full md:border-r md:border-b-0"
+  />
+  <div class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-3 px-inset py-8 md:grid-cols-[2.5rem_1fr_auto] md:items-center md:gap-x-8 md:gap-y-1 md:py-6 lg:grid-cols-[2.5rem_1fr_2fr_9rem]">
+    <span class="type-label text-muted-foreground md:col-start-1 md:row-span-2 md:row-start-1 lg:row-span-1">
+      {lead}
+    </span>
+    <p class="type-label flex gap-4 text-muted-foreground md:col-start-3 md:row-span-2 md:row-start-1 md:flex-col md:items-end md:gap-1.5 lg:col-start-4 lg:row-span-1">
+      {meta.map((line) => <span>{line}</span>)}
+      {note && <span class="max-md:hidden">{note}</span>}
+    </p>
+    <Heading class="type-title max-md:col-span-2 max-md:mt-3 md:col-start-2 md:row-start-1 md:self-end lg:self-auto">
+      {/* The link's ::after covers the card or row, so all of it is the link */}
+      <a href={href} class="link-cover">
+        {title}
+      </a>
+    </Heading>
+    <div class="flex flex-col gap-2 max-md:col-span-2 max-md:gap-6 md:col-start-2 md:row-start-2 md:self-start lg:col-start-3 lg:row-start-1 lg:self-auto">
+      <p class="text-muted-foreground">{summary}</p>
+      <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <slot />
+        {note && <p class="type-label text-muted-foreground md:hidden">{note}</p>}
+      </div>
+    </div>
+  </div>
+</li>

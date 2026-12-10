@@ -1,0 +1,27 @@
+---
+import { cn } from "@/lib/utils";
+
+// The grid the cards (card.astro) sit in, ruled like the cells of a
+// table. The lines between the cards are the gaps: the grid's colour
+// shows through them, and each card paints over it. How many go across,
+// and from which width, comes from `class`.
+//
+// `compact` is for cards that are a short list on phones and only become
+// a grid from that width, two across: give the same value to each card.
+type Props = {
+  as?: "ul" | "ol";
+  compact?: "sm" | "md";
+  class?: string;
+};
+
+const { as: Tag = "ul", compact, class: className } = Astro.props;
+
+const shape = {
+  sm: "divide-y border-t sm:grid sm:grid-cols-2 sm:gap-px sm:divide-y-0 sm:bg-border",
+  md: "divide-y border-t md:grid md:grid-cols-2 md:gap-px md:divide-y-0 md:bg-border",
+};
+---
+
+<Tag class={cn(compact ? shape[compact] : "grid gap-px border-t bg-border", className)}>
+  <slot />
+</Tag>

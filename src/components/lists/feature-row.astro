@@ -1,0 +1,53 @@
+---
+import ItemImage from "@/components/item-image.astro";
+
+// A row for the few things worth the most room: what it is on the left,
+// its picture on the right, each half the width (the picture under the
+// text on phones). The whole row is the link. The slot takes what goes
+// under the summary (its tags).
+type Props = {
+  // The picture's file (src/lib/images.ts). Hatched until there is one
+  image: { kind: string; slug: string };
+  // The label line: `lead` at its start, `end` at its far end
+  lead: string;
+  end: string;
+  title: string;
+  summary: string;
+  href: string;
+  // The title's tag, to fit the page's outline
+  heading?: "h2" | "h3";
+};
+
+const { image, lead, end, title, summary, href, heading: Heading = "h3" } = Astro.props;
+---
+
+<li class="group relative grid hover:bg-card md:grid-cols-2">
+  {/* The picture comes before the text here and is shown after it
+      (order-last): a picture has a filter on it, which lifts it above
+      anything earlier in the page, and the link that covers the row has
+      to come later to stay on top of it. Decoration beside the title, so
+      it has no alt text */}
+  <ItemImage
+    kind={image.kind}
+    slug={image.slug}
+    alt=""
+    sizes="(min-width: 768px) 50vw, 100vw"
+    class="order-last h-full min-h-48 border-t group-hover:bg-muted max-md:aspect-video md:min-h-72 md:border-t-0 md:border-l"
+  />
+  <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
+    <p class="type-label flex justify-between text-muted-foreground">
+      <span>{lead}</span>
+      <span>{end}</span>
+    </p>
+    <div class="flex flex-col gap-2">
+      <Heading class="type-title">
+        {/* The link's ::after covers the row, so all of it is the link */}
+        <a href={href} class="link-cover">
+          {title}
+        </a>
+      </Heading>
+      <p class="text-muted-foreground">{summary}</p>
+      <slot />
+    </div>
+  </div>
+</li>

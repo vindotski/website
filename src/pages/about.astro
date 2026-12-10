@@ -1,4 +1,8 @@
 ---
+import Row from "@/components/lists/row.astro";
+import Rows from "@/components/lists/rows.astro";
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Page from "@/layouts/page.astro";
@@ -66,19 +70,13 @@ import { cvPath, email } from "@/config/site";
     measure={`${threads.length} threads`}
     heading="Three things at once"
   >
-    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+    <CardGrid as="ol" class="md:grid-cols-3">
       {
         threads.map((thread) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8">
-            <p class="type-label text-muted-foreground">{thread.label}</p>
-            <div class="flex flex-col gap-2">
-              <h3 class="type-title">{thread.title}</h3>
-              <p class="text-pretty text-muted-foreground">{thread.text}</p>
-            </div>
-          </li>
+          <Card lead={thread.label} title={thread.title} summary={thread.text} space="loose" />
         ))
       }
-    </ol>
+    </CardGrid>
   </Sheet>
 
   <Sheet
@@ -91,16 +89,17 @@ import { cvPath, email } from "@/config/site";
     {/* The home page's rows, with what was done there added, and the
         projects done in each job. A row has its job's id, so a project
         can link to it */}
-    <ol class="divide-y border-t">
+    <Rows>
       {
         jobs.map((job) => (
-          <li id={job.id} class="grid scroll-mt-12 gap-3 px-inset py-8 target:bg-card md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
-            <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
-            <div>
-              <h3 class="type-title">{job.role}</h3>
-              <p class="text-sm text-muted-foreground">{job.company}</p>
-            </div>
-            <div class="flex flex-col gap-3">
+          <Row
+            id={job.id}
+            lead={job.years}
+            title={job.role}
+            sub={job.company}
+            class="gap-3 py-8"
+          >
+            <div slot="text" class="flex flex-col gap-3">
               <p>{job.summary}</p>
               <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground">
                 {job.highlights.map((line) => <li class="list-dash">{line}</li>)}
@@ -119,10 +118,10 @@ import { cvPath, email } from "@/config/site";
                 </p>
               )}
             </div>
-          </li>
+          </Row>
         ))
       }
-    </ol>
+    </Rows>
   </Sheet>
 
   <Sheet
@@ -132,20 +131,18 @@ import { cvPath, email } from "@/config/site";
     measure={`${credentials.length} entries`}
     heading="Formal education"
   >
-    <ol class="divide-y border-t">
+    <Rows>
       {
         credentials.map((credential) => (
-          <li class="grid grid-cols-[1fr_auto] gap-x-8 gap-y-2 px-inset py-5 md:grid-cols-[10rem_1fr_auto] md:items-baseline">
-            <p class="type-label text-muted-foreground">{credential.year}</p>
-            <div class="col-span-2 row-start-2 md:col-span-1 md:row-start-auto">
-              <h3 class="type-title">{credential.title}</h3>
-              <p class="text-sm text-muted-foreground">{credential.issuer}</p>
-            </div>
-            <p class="type-label text-muted-foreground">{credential.type}</p>
-          </li>
+          <Row
+            lead={credential.year}
+            title={credential.title}
+            sub={credential.issuer}
+            end={credential.type}
+          />
         ))
       }
-    </ol>
+    </Rows>
   </Sheet>
 
   <Sheet

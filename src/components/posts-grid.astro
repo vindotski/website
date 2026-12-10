@@ -1,5 +1,6 @@
 ---
-import ItemImage from "@/components/item-image.astro";
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
 import { latestCount, postPath, posts, shownDate } from "@/config/posts";
@@ -16,39 +17,24 @@ const latest = posts.slice(0, latestCount);
   measure={`${latest.length} of ${posts.length} posts`}
   more={{ label: `All ${posts.length} posts`, href: "/blog" }}
 >
-  {/* The lines between the cards are the gaps: the list's colour shows
-      through them, and each card paints over it */}
-  <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
+  <CardGrid class="sm:grid-cols-2 lg:grid-cols-3">
     {
       latest.map((post) => (
-        <li class="group relative flex flex-col bg-background hover:bg-card">
-          {/* Before the link in the markup, so the link's cover sits above
-              it (see project-rows.astro) */}
-          <ItemImage
-            kind="posts"
-            slug={post.slug}
-            alt=""
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            class="aspect-video border-b group-hover:bg-muted"
-          />
-          <div class="flex min-h-56 flex-1 flex-col gap-6 px-inset py-8">
-            <p class="type-label text-muted-foreground">
-              <time datetime={post.date}>{shownDate(post)}</time>
-            </p>
-            <div class="flex flex-col gap-1">
-              <h3 class="type-title">
-                {/* The link's ::after covers the card, so all of it is the link */}
-                <a href={postPath(post)} class="link-cover">
-                  {post.title}
-                </a>
-              </h3>
-              <p class="text-sm text-muted-foreground">{post.summary}</p>
-            </div>
-            {/* Pushed to the bottom edge, so the tags line up across a row */}
-            <TagList tags={post.tags} class="mt-auto" />
-          </div>
-        </li>
+        <Card
+          title={post.title}
+          summary={post.summary}
+          href={postPath(post)}
+          picture
+          image={{ kind: "posts", slug: post.slug }}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          small
+          bodyClass="min-h-56"
+        >
+          <time slot="lead" datetime={post.date}>{shownDate(post)}</time>
+          {/* Pushed to the bottom edge, so the tags line up across a row */}
+          <TagList slot="foot" tags={post.tags} class="mt-auto" />
+        </Card>
       ))
     }
-  </ul>
+  </CardGrid>
 </Section>

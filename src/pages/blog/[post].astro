@@ -1,4 +1,6 @@
 ---
+import Line from "@/components/lists/line.astro";
+import Rows from "@/components/lists/rows.astro";
 import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -134,20 +136,13 @@ const answer = measure(before, after);`;
 
       <h2 id="tried" class={heading}>What I tried</h2>
       <p class={paragraph}>A line that introduces a list of steps:</p>
-      <ol class="max-w-text divide-y border-y">
+      <Rows ruled="both" class="max-w-text">
         {
           ["The first thing tried", "The second, after the first fell short", "The one that held"].map(
-            (line, number) => (
-              <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
-                <span class="type-label pt-1 text-muted-foreground">
-                  {twoDigits(number + 1)}
-                </span>
-                {line}
-              </li>
-            ),
+            (line, number) => <Line number={twoDigits(number + 1)} text={line} />,
           )
         }
-      </ol>
+      </Rows>
       {/* A figure: a photo, a drawing or a chart, with its caption.
           Hatched until there is one */}
       <figure class="my-3 flex flex-col border">

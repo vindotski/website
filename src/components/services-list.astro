@@ -1,5 +1,6 @@
 ---
-import ItemImage from "@/components/item-image.astro";
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import Section from "@/components/section.astro";
 import { servicePath, services } from "@/config/services";
 import { twoDigits } from "@/lib/format";
@@ -17,46 +18,31 @@ import { twoDigits } from "@/lib/format";
 >
   {/* On phones a list: a small picture beside the name and its line.
       From small tablets a grid two by two: the picture on top, then what
-      it includes. The lines between the cells are the gaps: the list's
-      colour shows through, and each cell paints over it */}
-  <ol class="divide-y border-t sm:grid sm:grid-cols-2 sm:gap-px sm:divide-y-0 sm:bg-border">
+      it includes */}
+  <CardGrid as="ol" compact="sm">
     {
       services.map((service, index) => (
-        <li class="group relative grid grid-cols-[5rem_1fr] gap-x-4 bg-background px-inset py-6 hover:bg-card sm:flex sm:flex-col sm:p-0">
-          {/* The service's picture, or a hatched panel until there is
-              one. Decoration beside the name, so it has no alt text */}
-          <ItemImage
-            kind="services"
-            slug={service.slug}
-            alt=""
-            sizes="(min-width: 640px) 50vw, 80px"
-            class="aspect-square self-start border group-hover:bg-muted sm:aspect-video sm:self-auto sm:border-0 sm:border-b"
-          />
-          <div class="flex flex-col gap-3 sm:gap-4 sm:px-inset sm:py-8">
-            <p class="type-label text-muted-foreground">
-              {twoDigits(index + 1)}
-            </p>
-            <div class="flex flex-col gap-1">
-              <h3 class="type-title">
-                {/* The link's ::after covers the cell, so all of it is the link */}
-                <a href={servicePath(service)} class="link-cover">
-                  {service.title}
-                </a>
-              </h3>
-              <p class="text-muted-foreground">{service.summary}</p>
-            </div>
-            {/* A dash before each line, drawn so it isn't read out. On
-                the grid, not in the list, which stays short */}
-            <ul class="flex flex-col gap-1.5 text-sm text-muted-foreground max-sm:hidden">
-              {service.includes.map((line) => (
-                <li class="list-dash">
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </li>
+        <Card
+          compact="sm"
+          lead={twoDigits(index + 1)}
+          title={service.title}
+          summary={service.summary}
+          href={servicePath(service)}
+          picture
+          image={{ kind: "services", slug: service.slug }}
+          sizes="(min-width: 640px) 50vw, 80px"
+        >
+          {/* A dash before each line, drawn so it isn't read out. On
+              the grid, not in the list, which stays short */}
+          <ul slot="foot" class="flex flex-col gap-1.5 text-sm text-muted-foreground max-sm:hidden">
+            {service.includes.map((line) => (
+              <li class="list-dash">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </Card>
       ))
     }
-  </ol>
+  </CardGrid>
 </Section>

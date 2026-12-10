@@ -56,6 +56,7 @@ src/
     base.astro        html, head, fonts, metadata
     page.astro        The shell of every page: nav, framed main area, footer
   components/
+    lists/            The shared cards and rows every list is drawn with
     ui/               shadcn/ui components (React)
     button-link.astro shadcn's button look on a link
     mail-icon.astro social-icon.astro
@@ -101,7 +102,7 @@ Two labels cut across those pages, both listed once in [`categories.ts`](../src/
 
 [`process.astro`](../src/pages/process.astro) is the Process page: the ring ([`process-ring.astro`](../src/components/process-ring.astro), shared with the home page) and an index of the five steps, a sheet for each step with its picture under its line, the question it answers, what gets done and what comes out, four placeholder principles, and a closing part. The steps live in [`process.ts`](../src/config/process.ts), which the home page, the case studies and the service pages read too.
 
-[`blog/index.astro`](../src/pages/blog/index.astro) is the Blog page: the categories with their post counts, the latest post as a sheet of its own with an image, and the earlier posts as rows grouped by year. It reads the twelve placeholder posts in [`posts.ts`](../src/config/posts.ts), which the home page takes its six latest from. Each post, there and on the home page, opens its own page at `/blog/<slug>`, built from [`blog/[post].astro`](../src/pages/blog/[post].astro): a title sheet with the image and the post's facts, the text in a reading column beside a list of its parts that stays in view, and links to the newer and older post. The text is a placeholder written in the template, showing what a post can hold (headings, paragraphs, a list, a quote, a figure, a block of code), until posts are read from files.
+[`blog/index.astro`](../src/pages/blog/index.astro) is the Blog page: the categories with their post counts, the latest post as a sheet of its own with its picture, and the earlier posts grouped by year as the same rows as the Projects page, each with its picture at the left edge (cards on phones). It reads the twelve placeholder posts in [`posts.ts`](../src/config/posts.ts), which the home page takes its six latest from. Each post, there and on the home page, opens its own page at `/blog/<slug>`, built from [`blog/[post].astro`](../src/pages/blog/[post].astro): a title sheet with the image and the post's facts, the text in a reading column beside a list of its parts that stays in view, and links to the newer and older post. The text is a placeholder written in the template, showing what a post can hold (headings, paragraphs, a list, a quote, a figure, a block of code), until posts are read from files.
 
 [`contact.astro`](../src/pages/contact.astro) is the Contact page: the ask with the email and CV buttons beside the portrait, a cell for each way in (email, LinkedIn, GitHub), a cell for each reason to write (a project, a role, something else) with the two links that serve it, what helps to put in a first message, what happens after it's sent, the same facts as the About page, and a closing sheet back to the projects, the services and the process for whoever isn't ready. There's no form, so every way in is a link; an email link under a reason opens with its subject filled in.
 
@@ -124,6 +125,17 @@ Tailwind CSS v4 and shadcn/ui, set up in [`src/styles/global.css`](../src/styles
 - **Inside a sheet,** content runs from rail to rail and draws its own lines, so it sets its own side padding with `px-inset` (`--inset`: 1rem, or 2.5rem from `md`). Cells in a grid get their lines from the gaps: the grid has `gap-px bg-border` and each cell `bg-background`. A cell keeps `px-inset`, so its text lines up with the heading above, in grids of up to three across; in a grid of four or more it tightens to `px-4` from the breakpoint where the grid reaches that many. Vertically, a heading row has more room over it than under it (`pt-12 pb-10`, and `pt-16 pb-12` from `md`), and a block of content has the same on both sides (`py-12`, `py-16` from `md`).
 - **Layout tokens.** `--content-width`, `--gutter` and `--inset` live on `:root`, and are exposed as `max-w-content`, `px-gutter` and `px-inset`.
 - **Breakpoints.** Tailwind's `sm` (640) and `md` (768), plus `wide` (900, written as `56.25rem`: a px breakpoint can't be sorted against Tailwind's rem ones). One custom variant for the first screen: `short-landscape` (a phone held sideways). Custom variants are emitted after breakpoints, so a value that both a breakpoint and a custom variant set has to use variants that never overlap.
+- **Lists.** Every list of cards or rows is drawn by a layout component in [`src/components/lists/`](../src/components/lists). They know nothing of what they show: a page hands them text, a link and where the picture is. Reach for one of these before writing a list out by hand.
+
+  | Shape | Component | What it is | Where |
+  |---|---|---|---|
+  | Cards | [`card.astro`](../src/components/lists/card.astro) in [`card-grid.astro`](../src/components/lists/card-grid.astro) | A ruled grid of cells: an optional picture on top, a label line, a title, a summary. `compact` makes it a short list on phones | Home posts and services, the Services page, the Related sheet, About's threads, Contact's channels, reasons and next steps, Process's principles |
+  | Feature rows | [`feature-row.astro`](../src/components/lists/feature-row.astro) | Text on one half, the picture on the other | Home projects |
+  | Index rows | [`index-row.astro`](../src/components/lists/index-row.astro) | The picture at the left edge, then number, title, summary and details in columns; a card on phones | The Projects page, the Blog page |
+  | Plain rows | [`row.astro`](../src/components/lists/row.astro) | A label, a title with a line under it, then text (a job) or a detail at the far end (a certificate) | Work history and education, on the home page and About |
+  | Lines | [`line.astro`](../src/components/lists/line.astro) | A line of text, with a number and a name in front if it has them | Steps, deliverables, scope and needs on a service; constraints, steps and lessons in a case study; Contact's message list |
+
+  The rows sit in [`rows.astro`](../src/components/lists/rows.astro), which draws the lines between them. How many cards go across is a class on the grid (`class="md:grid-cols-3"`). Each component has slots for what its fields can't say (tags at a card's foot, a job's highlights). Tables (a case study's parts list) and the two five-across step strips are written where they're used.
 - **Buttons as links** use `buttonVariants()` on the link ([`button-link.astro`](../src/components/button-link.astro)): shadcn's `Button` always sets `role="button"`. The icon goes in the `icon` slot.
 - **The `portrait-mask` utility** is defined in `global.css`.
 

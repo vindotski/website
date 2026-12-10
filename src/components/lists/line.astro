@@ -1,0 +1,69 @@
+---
+import { cn } from "@/lib/utils";
+
+// The lightest row: a line of text, with a number in front if it has
+// one, and a name between the two if it has one. A thing that's covered,
+// a numbered thing that's handed over, a named step with what happens in
+// it. No inset of its own: it sits inside a sheet's column.
+//
+// The text is the `text` field or the default slot. With `href` the name
+// is a link (the name only: the row isn't one). With an `id` the row can
+// be linked to, and is marked when it is.
+type Props = {
+  number?: string;
+  name?: string;
+  href?: string;
+  text?: string;
+  // The text a step back, for a line that isn't the point of its sheet
+  muted?: boolean;
+  // The name's tag, to fit the page's outline
+  heading?: "h3" | "h4";
+  id?: string;
+  class?: string;
+};
+
+const {
+  number,
+  name,
+  href,
+  text,
+  muted = false,
+  heading: Heading = "h3",
+  id,
+  class: className,
+} = Astro.props;
+
+const shape = name
+  ? "grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[2.5rem_8rem_1fr]"
+  : number
+    ? "grid grid-cols-[2.5rem_1fr] gap-x-4 py-3"
+    : "py-3";
+---
+
+<li
+  id={id}
+  class={cn(shape, muted && !name && "text-muted-foreground", id && "scroll-mt-12 target:bg-card", className)}
+>
+  {number && <span class="type-label pt-1 text-muted-foreground">{number}</span>}
+  {
+    name ? (
+      <>
+        <Heading class="type-title">
+          {href ? (
+            <a href={href} class="underline-offset-4 hover:underline">
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </Heading>
+        {/* Under the name on phones, beside it from `sm` */}
+        <p class="text-pretty text-muted-foreground max-sm:col-start-2">
+          <slot>{text}</slot>
+        </p>
+      </>
+    ) : (
+      <slot>{text}</slot>
+    )
+  }
+</li>
