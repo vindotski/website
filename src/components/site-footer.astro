@@ -3,12 +3,11 @@ import { sections } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { business, email } from "@/config/site";
 import { commit, version } from "@/config/version";
-import FactGrid, { type Fact } from "@/components/fact-grid.astro";
 import { linkTarget } from "@/lib/format";
 
 // The foot of every page: a sitemap in columns (who, the site's pages, the
-// services, the places elsewhere), then a title block, the ruled panel in
-// the corner of a drawing that says what it is and who drew it. Its top
+// services, the places elsewhere), then one closing line: whose it is and
+// the version. Its top
 // line closes the page's frame, so the box above it leaves its bottom edge
 // open.
 //
@@ -44,18 +43,17 @@ const columns: { name: string; links: Link[]; wide?: boolean }[] = [
 
 const repository = "https://github.com/vindotski/website";
 
-const block: Fact[] = [
-  { label: "Made by", value: "Ivan Vinski" },
-  // The version is the commit the site was built from, shown short and
-  // linked by its full hash. A build that couldn't tell its commit has
-  // nothing to link to
+// The closing line: whose it is and the version, which leads to the
+// source.
+// The version is the commit the site was built from, shown short and
+// linked by its full hash. A build that couldn't tell its commit has
+// nothing to link to
+const closing: { text: string; href?: string }[] = [
+  { text: `© ${year} Ivan Vinski` },
   {
-    label: "Version",
-    value: version,
+    text: `Version ${version}`,
     href: commit === "unknown" ? undefined : `${repository}/commit/${commit}`,
   },
-  { label: "Source", value: "vindotski/website", href: repository },
-  { label: "Copyright", value: `© ${year}` },
 ];
 
 ---
@@ -133,7 +131,26 @@ const block: Fact[] = [
         ))
       }
     </div>
-    <FactGrid facts={block} />
+    {/* One line, a dot between its parts. The dots are drawn, not read
+        out */}
+    <ul class="type-label flex flex-wrap gap-x-3 gap-y-1 border-t px-inset py-4 text-muted-foreground">
+      {
+        closing.map((part, index) => (
+          <li class="flex gap-x-3">
+            {part.href ? (
+              <a href={part.href} class="hover:text-foreground" {...linkTarget(part.href)}>
+                {part.text}
+              </a>
+            ) : (
+              part.text
+            )}
+            {/* After, not before: a line that wraps then ends on a dot and
+                doesn't start with one */}
+            {index < closing.length - 1 && <span aria-hidden="true">•</span>}
+          </li>
+        ))
+      }
+    </ul>
   </div>
   </div>
 </footer>
