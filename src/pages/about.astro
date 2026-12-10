@@ -1,4 +1,6 @@
 ---
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Page from "@/layouts/page.astro";
@@ -66,19 +68,13 @@ import { cvPath, email } from "@/config/site";
     measure={`${threads.length} threads`}
     heading="Three things at once"
   >
-    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+    <CardGrid as="ol" class="md:grid-cols-3">
       {
         threads.map((thread) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8">
-            <p class="type-label text-muted-foreground">{thread.label}</p>
-            <div class="flex flex-col gap-2">
-              <h3 class="type-title">{thread.title}</h3>
-              <p class="text-pretty text-muted-foreground">{thread.text}</p>
-            </div>
-          </li>
+          <Card lead={thread.label} title={thread.title} summary={thread.text} space="loose" />
         ))
       }
-    </ol>
+    </CardGrid>
   </Sheet>
 
   <Sheet

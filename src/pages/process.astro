@@ -1,4 +1,6 @@
 ---
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -148,19 +150,18 @@ const link = "underline underline-offset-4 hover:text-muted-foreground";
     measure={`${principles.length} rules`}
     heading="What it's held to"
   >
-    <ol class="grid gap-px border-t bg-border sm:grid-cols-2">
+    <CardGrid as="ol" class="sm:grid-cols-2">
       {
         principles.map((principle, index) => (
-          <li class="flex flex-col gap-4 bg-background px-inset py-8">
-            <p class="type-label text-muted-foreground">{twoDigits(index + 1)}</p>
-            <div class="flex flex-col gap-1">
-              <h3 class="type-title">{principle.title}</h3>
-              <p class="text-pretty text-muted-foreground">{principle.text}</p>
-            </div>
-          </li>
+          <Card
+            lead={twoDigits(index + 1)}
+            title={principle.title}
+            summary={principle.text}
+            bodyClass="gap-4"
+          />
         ))
       }
-    </ol>
+    </CardGrid>
   </Sheet>
 
   <Ask

@@ -1,0 +1,154 @@
+---
+import ItemImage from "@/components/item-image.astro";
+import Placeholder from "@/components/placeholder.astro";
+import { linkTarget } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+// One card in a grid of them (card-grid.astro): an optional picture
+// across the top, a small label line, a title and a line under it. With
+// `href` the whole card is the link. It knows nothing of what it shows:
+// a post, a service, a reason to write.
+//
+// Three slots take what the fields can't say:
+//   lead     the label line's first part, in place of the `lead` text
+//            (a <time>, say)
+//   default  more that belongs with the text, under the summary
+//   foot     what sits at the card's foot, after the text
+type Props = {
+  // The label line: `lead` at its start, `end` at its far end
+  lead?: string;
+  end?: string;
+  title: string;
+  summary?: string;
+  href?: string;
+  // The title's tag, to fit the page's outline
+  heading?: "h2" | "h3" | "h4" | "p";
+  // A picture across the top: the file for `image` where there is one, a
+  // hatched panel otherwise. `sizes` says how wide it's shown
+  picture?: boolean;
+  image?: { kind: string; slug: string };
+  sizes?: string;
+  // The picture's shape
+  shape?: string;
+  // How much room the text gets: `tight` for a cell that points somewhere
+  // else, `loose` for one that's read on its own
+  space?: "tight" | "normal" | "loose";
+  // The summary a size down
+  small?: boolean;
+  // A short list on phones, a small picture beside the text, and a card
+  // only from this width (see card-grid.astro)
+  compact?: "sm" | "md";
+  class?: string;
+  // For the part that holds the text: a last resort
+  bodyClass?: string;
+};
+
+const {
+  lead,
+  end,
+  title,
+  summary,
+  href,
+  heading: Heading = "h3",
+  picture = false,
+  image,
+  sizes = "100vw",
+  shape = "aspect-video",
+  space = "normal",
+  small = false,
+  compact,
+  class: className,
+  bodyClass,
+} = Astro.props;
+
+const hasLead = lead !== undefined || Astro.slots.has("lead");
+
+const spaces = {
+  tight: { body: "gap-1 py-5", text: "gap-1" },
+  normal: { body: "gap-6 py-8", text: "gap-1" },
+  loose: { body: "gap-10 py-8", text: "gap-2" },
+};
+
+// The compact card, written out per width so Tailwind finds the classes
+const compacts = {
+  sm: {
+    item: "grid grid-cols-[5rem_1fr] gap-x-4 px-inset py-6 sm:flex sm:flex-col sm:p-0",
+    image: "aspect-square self-start border sm:aspect-video sm:self-auto sm:border-0 sm:border-b",
+    body: "flex flex-col gap-3 sm:flex-1 sm:gap-4 sm:px-inset sm:py-8",
+  },
+  md: {
+    item: "grid grid-cols-[5rem_1fr] gap-x-4 px-inset py-6 md:flex md:flex-col md:p-0",
+    image: "aspect-square self-start border md:aspect-video md:self-auto md:border-0 md:border-b",
+    body: "flex flex-col gap-3 md:flex-1 md:gap-4 md:px-inset md:py-8",
+  },
+};
+
+const item = compact ? compacts[compact].item : "flex flex-col";
+const frame = cn(
+  compact ? compacts[compact].image : cn(shape, "border-b"),
+  "group-hover:bg-muted",
+);
+const body = compact
+  ? compacts[compact].body
+  : cn("flex flex-1 flex-col px-inset", spaces[space].body);
+const text = compact ? "gap-1" : spaces[space].text;
+---
+
+<li class={cn("bg-background", item, href && "group relative hover:bg-card", className)}>
+  {/* Before the link in the markup: a picture has a filter on it, which
+      lifts it above anything earlier in the page, and the link that
+      covers the card has to come later to stay on top of it. Decoration
+      beside the title, so it has no alt text */}
+  {
+    picture &&
+      (image ? (
+        <ItemImage kind={image.kind} slug={image.slug} alt="" sizes={sizes} class={frame} />
+      ) : (
+        <Placeholder class={frame} />
+      ))
+  }
+  <div class={cn(body, bodyClass)}>
+    {
+      hasLead && (
+        <p
+          class:list={[
+            "type-label text-muted-foreground",
+            end !== undefined && "flex justify-between gap-4",
+          ]}
+        >
+          {end !== undefined ? (
+            <>
+              <span><slot name="lead">{lead}</slot></span>
+              <span>{end}</span>
+            </>
+          ) : (
+            <slot name="lead">{lead}</slot>
+          )}
+        </p>
+      )
+    }
+    {/* What's in the default slot can push itself to the foot (mt-auto),
+        so this part takes the spare height when there's any */}
+    <div class:list={["flex flex-col", text, Astro.slots.has("default") && "flex-1"]}>
+      <Heading class="type-title">
+        {/* The link's ::after covers the card, so all of it is the link */}
+        {
+          href ? (
+            <a href={href} class="link-cover" {...linkTarget(href)}>
+              {title}
+            </a>
+          ) : (
+            title
+          )
+        }
+      </Heading>
+      {
+        summary && (
+          <p class:list={["text-pretty text-muted-foreground", small && "text-sm"]}>{summary}</p>
+        )
+      }
+      <slot />
+    </div>
+    <slot name="foot" />
+  </div>
+</li>

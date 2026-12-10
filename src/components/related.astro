@@ -1,6 +1,6 @@
 ---
-import ItemImage from "@/components/item-image.astro";
-import Placeholder from "@/components/placeholder.astro";
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import Sheet from "@/components/sheet.astro";
 import type { RelatedItem } from "@/config/links";
 import type { SectionId } from "@/config/sections";
@@ -58,33 +58,21 @@ const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
               <p>{group.items.length}</p>
             </div>
           )}
-          <ul class:list={["grid gap-px border-t bg-border sm:grid-cols-3", group.images && "grid-cols-2"]}>
+          <CardGrid class={group.images ? "grid-cols-2 sm:grid-cols-3" : "sm:grid-cols-3"}>
             {group.items.map((item) => (
-              <li class="group relative flex flex-col bg-background hover:bg-card">
-                {/* The item's picture where it has one, a hatched panel
-                    where it doesn't. Beside its title, so no alt text */}
-                {group.images &&
-                  (item.image ? (
-                    <ItemImage
-                      kind={item.image.kind}
-                      slug={item.image.slug}
-                      alt=""
-                      sizes="(min-width: 640px) 33vw, 50vw"
-                      class="aspect-4/3 border-b group-hover:bg-muted"
-                    />
-                  ) : (
-                    <Placeholder class="aspect-4/3 border-b group-hover:bg-muted" />
-                  ))}
-                <div class="flex flex-col gap-1 px-inset py-5">
-                  <p class="type-label text-muted-foreground">{item.kind}</p>
-                  <p class="type-title">
-                    <a href={item.href} class="link-cover">
-                      {item.title}
-                    </a>
-                  </p>
-                  <p class="text-sm text-muted-foreground">{item.summary}</p>
-                </div>
-              </li>
+              <Card
+                lead={item.kind}
+                title={item.title}
+                summary={item.summary}
+                href={item.href}
+                heading="p"
+                picture={group.images}
+                image={item.image}
+                sizes="(min-width: 640px) 33vw, 50vw"
+                shape="aspect-4/3"
+                space="tight"
+                small
+              />
             ))}
             {Array.from({ length: fill(group.items) }, () => (
               <li class="bg-background max-sm:hidden" aria-hidden="true" />
@@ -93,7 +81,7 @@ const fill = (items: RelatedItem[]) => (3 - (items.length % 3)) % 3;
             {group.images && group.items.length % 2 === 1 && (
               <li class="bg-background sm:hidden" aria-hidden="true" />
             )}
-          </ul>
+          </CardGrid>
         </>
       ))}
     </Sheet>

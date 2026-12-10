@@ -1,4 +1,6 @@
 ---
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
 import { Image } from "astro:assets";
 import portrait from "@/assets/portrait-teaser.png";
 import Page from "@/layouts/page.astro";
@@ -11,7 +13,7 @@ import { facts } from "@/config/about";
 import { projects } from "@/config/projects";
 import { sectionLabel } from "@/config/sections";
 import { cvPath, email } from "@/config/site";
-import { linkTarget, twoDigits } from "@/lib/format";
+import { twoDigits } from "@/lib/format";
 
 // The Contact page, where every other page leads: the ask and the address
 // beside the portrait, the places to reach me, a way in for each reason
@@ -156,27 +158,19 @@ const onward = [
       </div>
     </div>
     {/* A cell a channel, the whole of it the link */}
-    <ul class="grid gap-px border-t bg-border md:grid-cols-3">
+    <CardGrid class="md:grid-cols-3">
       {
         channels.map((channel) => (
-          <li class="relative flex flex-col gap-6 bg-background px-inset py-8 hover:bg-card">
-            <p class="type-label text-muted-foreground">{channel.name}</p>
-            <div class="flex flex-col gap-1">
-              <h2 class="type-title">
-                <a
-                  href={channel.href}
-                  class="link-cover"
-                  {...linkTarget(channel.href)}
-                >
-                  {channel.value}
-                </a>
-              </h2>
-              <p class="text-pretty text-muted-foreground">{channel.use}</p>
-            </div>
-          </li>
+          <Card
+            lead={channel.name}
+            title={channel.value}
+            summary={channel.use}
+            href={channel.href}
+            heading="h2"
+          />
         ))
       }
-    </ul>
+    </CardGrid>
   </Sheet>
 
   {/* A way in for each reason to write */}
@@ -187,31 +181,31 @@ const onward = [
     measure={`${reasons.length} reasons`}
     heading="What brings you here?"
   >
-    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+    <CardGrid as="ol" class="md:grid-cols-3">
       {
         reasons.map((reason, number) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8">
-            <p class="type-label text-muted-foreground">{twoDigits(number + 1)}</p>
-            <div class="flex flex-1 flex-col gap-2">
-              <h3 class="type-title">{reason.title}</h3>
-              <p class="text-pretty text-muted-foreground">{reason.text}</p>
-              <ul class="mt-auto flex flex-col items-start gap-1.5 pt-4 text-sm">
-                {reason.links.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      class="underline underline-offset-4 hover:text-muted-foreground"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
+          <Card
+            lead={twoDigits(number + 1)}
+            title={reason.title}
+            summary={reason.text}
+            space="loose"
+          >
+            <ul class="mt-auto flex flex-col items-start gap-1.5 pt-4 text-sm">
+              {reason.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="underline underline-offset-4 hover:text-muted-foreground"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Card>
         ))
       }
-    </ol>
+    </CardGrid>
   </Sheet>
 
   <Sheet
@@ -244,19 +238,18 @@ const onward = [
     heading="What happens next"
     more={{ label: "The full process", href: "/process" }}
   >
-    <ol class="grid gap-px border-t bg-border md:grid-cols-3">
+    <CardGrid as="ol" class="md:grid-cols-3">
       {
         next.map((step, number) => (
-          <li class="flex flex-col gap-10 bg-background px-inset py-8">
-            <p class="type-label text-muted-foreground">{twoDigits(number + 1)}</p>
-            <div class="flex flex-col gap-2">
-              <h3 class="type-title">{step.title}</h3>
-              <p class="text-pretty text-muted-foreground">{step.text}</p>
-            </div>
-          </li>
+          <Card
+            lead={twoDigits(number + 1)}
+            title={step.title}
+            summary={step.text}
+            space="loose"
+          />
         ))
       }
-    </ol>
+    </CardGrid>
   </Sheet>
 
   {/* The same facts as the About page: where, how and when */}
