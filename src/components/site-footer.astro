@@ -1,7 +1,7 @@
 ---
 import { sections } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
-import { email } from "@/config/site";
+import { business, email } from "@/config/site";
 import { commit, version } from "@/config/version";
 import FactGrid, { type Fact } from "@/components/fact-grid.astro";
 import { linkTarget } from "@/lib/format";
@@ -79,6 +79,23 @@ const block: Fact[] = [
         <p class="text-sm">
           <a href={`mailto:${email}`} class="underline-offset-4 hover:underline">{email}</a>
         </p>
+        {/* Who runs the site, as a business: its registered name, seat
+            and numbers. Placeholders for now (src/config/site.ts) */}
+        <div class="flex flex-col gap-1 pt-2 text-xs text-muted-foreground">
+          <p>{business.name}</p>
+          <p>{business.address}</p>
+          <dl class="flex flex-wrap gap-x-4">
+            {
+              business.details.map((detail) => (
+                <div class="flex gap-1.5">
+                  <dt>{detail.label}</dt>
+                  <dd class="font-mono">{detail.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p>{business.vat}</p>
+        </div>
       </div>
       {
         columns.map((column) => (
