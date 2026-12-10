@@ -123,6 +123,18 @@ const stacked = "invisible col-start-1 row-start-1 flex flex-col gap-1";
       {/* The strip fades out at its right edge, to say there's more, and
           ends in a gap that wide so the last name scrolls clear of it */}
       <ol class="flex overflow-x-auto border-b [scrollbar-width:none] max-lg:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] max-lg:pr-12 lg:h-full lg:flex-col lg:border-b-0">
+        {/* The way back to no step: first, and picked to begin with */}
+        <li class={item}>
+          <label class:list={[button, "lg:py-4 lg:text-muted-foreground lg:has-checked:text-foreground"]}>
+            <input type="radio" name="process-step" value="all" checked class="sr-only" />
+            <span class={number} aria-hidden="true">00</span>
+            <span class="type-label">All<span class="max-lg:sr-only"> steps</span></span>
+            <span class={mark} aria-hidden="true" />
+          </label>
+          <div class={opened}>
+            <p class="line-clamp-3 text-muted-foreground">{intro}</p>
+          </div>
+        </li>
         {
           pickable.map((step, index) => (
             <li class={item}>
@@ -141,20 +153,6 @@ const stacked = "invisible col-start-1 row-start-1 flex flex-col gap-1";
             </li>
           ))
         }
-        {/* The way back to no step: picked to begin with. Last in the
-            column, pushed to its bottom edge since the rows above change
-            height; first in the strip */}
-        <li class:list={[item, "max-lg:order-first lg:mt-auto"]}>
-          <label class:list={[button, "lg:py-4 lg:text-muted-foreground lg:has-checked:text-foreground"]}>
-            <input type="radio" name="process-step" value="all" checked class="sr-only" />
-            <span class={number} aria-hidden="true">00</span>
-            <span class="type-label">All<span class="max-lg:sr-only"> steps</span></span>
-            <span class={mark} aria-hidden="true" />
-          </label>
-          <div class={opened}>
-            <p class="line-clamp-3 text-muted-foreground">{intro}</p>
-          </div>
-        </li>
       </ol>
       {/* Under the strip, the text of whatever is picked */}
       <div class="grid px-inset py-6 lg:hidden">
