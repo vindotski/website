@@ -4,7 +4,7 @@ import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
-import Placeholder from "@/components/placeholder.astro";
+import ItemImage from "@/components/item-image.astro";
 import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
 import { categoryName } from "@/config/categories";
@@ -44,8 +44,15 @@ const proof = [...new Set(services.map((service) => projectsFor(service)[0]!))].
     {
       services.map((service, index) => (
         <li class="group relative grid grid-cols-[5rem_1fr] gap-x-4 bg-background px-inset py-6 hover:bg-card md:flex md:flex-col md:p-0">
-          {/* Where the service's image goes. Hatched until there is one */}
-          <Placeholder class="aspect-square self-start border group-hover:bg-muted md:aspect-video md:self-auto md:border-0 md:border-b" />
+          {/* The service's picture, or a hatched panel until there is
+              one. Decoration beside the name, so it has no alt text */}
+          <ItemImage
+            kind="services"
+            slug={service.slug}
+            alt=""
+            sizes="(min-width: 768px) 50vw, 80px"
+            class="aspect-square self-start border group-hover:bg-muted md:aspect-video md:self-auto md:border-0 md:border-b"
+          />
           <div class="flex flex-col gap-3 md:flex-1 md:gap-4 md:px-inset md:py-8">
             <p class="type-label flex justify-between gap-4 text-muted-foreground">
               <span>{twoDigits(index + 1)}</span>

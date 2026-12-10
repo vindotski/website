@@ -1,11 +1,12 @@
 ---
+import ItemImage from "@/components/item-image.astro";
 import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
 import { latestCount, postPath, posts, shownDate } from "@/config/posts";
 
-// The latest posts as an even grid of text cards, all one size, ruled
-// like cells in a table. The whole card opens the post's page, and the
-// Blog page lists every post. Placeholders until the posts are written.
+// The latest posts as an even grid of cards, all one size, ruled like
+// cells in a table: the post's picture on top, the text under it. The
+// whole card opens the post's page, and the Blog page lists every post. Placeholders until the posts are written.
 const latest = posts.slice(0, latestCount);
 ---
 
@@ -20,21 +21,32 @@ const latest = posts.slice(0, latestCount);
   <ul class="grid gap-px border-t bg-border sm:grid-cols-2 lg:grid-cols-3">
     {
       latest.map((post) => (
-        <li class="relative flex min-h-56 flex-col gap-6 bg-background px-inset py-8 hover:bg-card">
-          <p class="type-label text-muted-foreground">
-            <time datetime={post.date}>{shownDate(post)}</time>
-          </p>
-          <div class="flex flex-col gap-1">
-            <h3 class="type-title">
-              {/* The link's ::after covers the card, so all of it is the link */}
-              <a href={postPath(post)} class="link-cover">
-                {post.title}
-              </a>
-            </h3>
-            <p class="text-sm text-muted-foreground">{post.summary}</p>
+        <li class="group relative flex flex-col bg-background hover:bg-card">
+          {/* Before the link in the markup, so the link's cover sits above
+              it (see project-rows.astro) */}
+          <ItemImage
+            kind="posts"
+            slug={post.slug}
+            alt=""
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            class="aspect-video border-b group-hover:bg-muted"
+          />
+          <div class="flex min-h-56 flex-1 flex-col gap-6 px-inset py-8">
+            <p class="type-label text-muted-foreground">
+              <time datetime={post.date}>{shownDate(post)}</time>
+            </p>
+            <div class="flex flex-col gap-1">
+              <h3 class="type-title">
+                {/* The link's ::after covers the card, so all of it is the link */}
+                <a href={postPath(post)} class="link-cover">
+                  {post.title}
+                </a>
+              </h3>
+              <p class="text-sm text-muted-foreground">{post.summary}</p>
+            </div>
+            {/* Pushed to the bottom edge, so the tags line up across a row */}
+            <TagList tags={post.tags} class="mt-auto" />
           </div>
-          {/* Pushed to the bottom edge, so the tags line up across a row */}
-          <TagList tags={post.tags} class="mt-auto" />
         </li>
       ))
     }

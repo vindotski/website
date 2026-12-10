@@ -4,7 +4,7 @@ import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
-import Placeholder from "@/components/placeholder.astro";
+import ItemImage from "@/components/item-image.astro";
 import TagList from "@/components/tag-list.astro";
 import { categoryName } from "@/config/categories";
 import { postsFor } from "@/config/links";
@@ -31,7 +31,13 @@ import { twoDigits } from "@/lib/format";
             {twoDigits(index + 1)}
           </span>
           {/* Where the project's image goes. Hatched until there is one */}
-          <Placeholder class="aspect-video border max-md:col-span-2 max-md:mb-3 md:aspect-4/3" />
+          <ItemImage
+            kind="projects"
+            slug={project.slug}
+            alt=""
+            sizes="(min-width: 768px) 160px, 100vw"
+            class="aspect-video border max-md:col-span-2 max-md:mb-3 md:aspect-4/3"
+          />
           <h2 class="type-title max-md:order-1">
             {/* The link's ::after covers the row, so all of it is the link */}
             <a href={projectPath(project)} class="link-cover">

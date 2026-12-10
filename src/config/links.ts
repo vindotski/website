@@ -142,6 +142,9 @@ export interface RelatedItem {
   title: string;
   summary: string;
   href: string;
+  // Where its picture is, for a group shown with images: the folder under
+  // src/assets/images and the file's name (src/lib/images.ts)
+  image?: { kind: string; slug: string };
 }
 
 export const projectItem = (project: Project): RelatedItem => ({
@@ -149,6 +152,7 @@ export const projectItem = (project: Project): RelatedItem => ({
   title: project.title,
   summary: project.summary,
   href: projectPath(project),
+  image: { kind: "projects", slug: project.slug },
 });
 
 export const serviceItem = (service: Service): RelatedItem => ({
@@ -156,6 +160,7 @@ export const serviceItem = (service: Service): RelatedItem => ({
   title: service.title,
   summary: service.summary,
   href: servicePath(service),
+  image: { kind: "services", slug: service.slug },
 });
 
 export const postItem = (post: Post): RelatedItem => ({

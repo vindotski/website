@@ -3,6 +3,7 @@ import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
+import ItemImage from "@/components/item-image.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
@@ -64,7 +65,7 @@ const facts = [
 // Where the page points on to: the services this was done under, the
 // posts written about it and the job it was done in
 const related = [
-  { label: "Services", items: servicesFor(project).map(serviceItem) },
+  { label: "Services", items: servicesFor(project).map(serviceItem), images: true },
   { label: "Posts", items: postsFor(project).map(postItem) },
   { label: "Work history", items: job ? [jobItem(job)] : [] },
 ];
@@ -89,8 +90,15 @@ const [mainFigure, ...otherFigures] = study.figures;
   >
     {/* The tools and techniques it used */}
     <TagList slot="actions" tags={project.tags} />
-    {/* Where the project's main image goes. Hatched until there is one */}
-    <Placeholder class="aspect-video border-t md:aspect-21/9" />
+    {/* The project's picture, or a hatched panel until there is one.
+        Decoration under the title, so it has no alt text */}
+    <ItemImage
+      kind="projects"
+      slug={project.slug}
+      alt=""
+      sizes="(min-width: 1280px) 1200px, 100vw"
+      class="aspect-video border-t md:aspect-21/9"
+    />
     <FactGrid facts={facts} columns={6} />
   </PageHeader>
 

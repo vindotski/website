@@ -1,0 +1,64 @@
+---
+import { Image } from "astro:assets";
+import Placeholder from "@/components/placeholder.astro";
+import { imageFor, lightImageFor } from "@/lib/images";
+
+// The picture of an item (a service, a project) in an image slot, or the
+// hatched panel while there's no file for it. The slot's shape and lines
+// come from `class`, as with the placeholder. The picture fills the slot,
+// cropped to it, and is drawn in black and white whatever the file's
+// colours, so every one sits in the same set (docs/images.md).
+//
+// A picture comes as a pair: the file on a dark backdrop, and beside it
+// one on a light backdrop for the light theme. Both are in the page and
+// the theme hides one; a browser doesn't fetch a hidden picture that's
+// loaded lazily, as these are. With no light file, the dark one shows in
+// both themes.
+//
+// Inside a card that's one link (a `group`), the picture shifts a step
+// when the card is hovered, as the hatched panel does (brighter on dark,
+// darker on light): a background colour set on hover wouldn't show
+// through a picture.
+type Props = {
+  // The folder under src/assets/images, and the file's name without its
+  // extension
+  kind: string;
+  slug: string;
+  // What the picture shows, in a few words
+  alt: string;
+  // How wide it's shown, for the browser to pick a file size
+  sizes: string;
+  class?: string;
+};
+
+const { kind, slug, alt, sizes, class: className } = Astro.props;
+const image = imageFor(kind, slug);
+const light = image && lightImageFor(kind, slug);
+const look =
+  "w-full bg-card object-cover grayscale transition-[filter] duration-150 motion-reduce:transition-none";
+---
+
+{
+  image ? (
+    <>
+      <Image
+        src={image}
+        alt={alt}
+        widths={[160, 480, 800, 1200]}
+        sizes={sizes}
+        class:list={[look, "group-hover:brightness-125", light && "light:hidden", className]}
+      />
+      {light && (
+        <Image
+          src={light}
+          alt={alt}
+          widths={[160, 480, 800, 1200]}
+          sizes={sizes}
+          class:list={[look, "group-hover:brightness-95 dark:hidden", className]}
+        />
+      )}
+    </>
+  ) : (
+    <Placeholder class={className} />
+  )
+}

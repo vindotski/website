@@ -3,6 +3,7 @@ import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
+import ItemImage from "@/components/item-image.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import PageHeader from "@/components/page-header.astro";
 import Pager from "@/components/pager.astro";
@@ -55,6 +56,15 @@ const next = services[(index + 1) % services.length]!;
     titleClass="text-balance"
     lead={service.summary}
   >
+    {/* The service's picture, or a hatched panel until there is one.
+        Decoration under the title, so it has no alt text */}
+    <ItemImage
+      kind="services"
+      slug={service.slug}
+      alt=""
+      sizes="(min-width: 1280px) 1200px, 100vw"
+      class="aspect-video border-t md:aspect-21/9"
+    />
     <FactGrid facts={facts} />
   </PageHeader>
 

@@ -1,5 +1,5 @@
 ---
-import Placeholder from "@/components/placeholder.astro";
+import ItemImage from "@/components/item-image.astro";
 import TagList from "@/components/tag-list.astro";
 import Section from "@/components/section.astro";
 import { categoryName } from "@/config/categories";
@@ -22,7 +22,20 @@ const featured = projects.slice(0, featuredCount);
   <ol class="divide-y border-t">
     {
       featured.map((project, index) => (
-        <li class="group relative grid md:grid-cols-2">
+        <li class="group relative grid hover:bg-card md:grid-cols-2">
+          {/* The project's picture, or a hatched panel until there is one.
+              Decoration beside the name, so it has no alt text. It comes
+              before the text here and is shown after it (order-last): a
+              picture has a filter on it, which lifts it above anything
+              earlier in the page, and the link that covers the row has to
+              come later to stay on top of it */}
+          <ItemImage
+            kind="projects"
+            slug={project.slug}
+            alt=""
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="order-last h-full min-h-48 border-t group-hover:bg-muted max-md:aspect-video md:min-h-72 md:border-t-0 md:border-l"
+          />
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between text-muted-foreground">
               <span>{twoDigits(index + 1)}</span>
@@ -39,8 +52,6 @@ const featured = projects.slice(0, featuredCount);
               <TagList tags={project.tags} class="pt-2" />
             </div>
           </div>
-          {/* Where the project's image goes. Hatched until there is one */}
-          <Placeholder class="min-h-48 border-t group-hover:bg-muted md:min-h-72 md:border-t-0 md:border-l" />
         </li>
       ))
     }
