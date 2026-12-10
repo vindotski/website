@@ -2,6 +2,7 @@
 import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
+import ItemImage from "@/components/item-image.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import ProcessRing from "@/components/process-ring.astro";
 import Sheet from "@/components/sheet.astro";
@@ -13,8 +14,8 @@ import { email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
 
 // The Process page: how the work goes. The ring and an index of the steps
-// at the top, then a sheet for each step (the question it answers, what
-// gets done, what comes out of it), the principles the work is held to,
+// at the top, then a sheet for each step (its picture, the question it
+// answers, what gets done, what comes out of it), the principles the work is held to,
 // and a way to ask. Placeholders, apart from the steps' names and lines.
 const anchor = stepAnchor;
 
@@ -75,6 +76,15 @@ const link = "underline underline-offset-4 hover:text-muted-foreground";
         split
         note={step.description}
       >
+        {/* The step's tool, under its line. Decoration, so no alt text */}
+        <ItemImage
+          slot="aside"
+          kind="process"
+          slug={anchor(step.name)}
+          alt=""
+          sizes="(min-width: 1280px) 22rem, (min-width: 768px) 30vw, 100vw"
+          class="mt-5 aspect-4/3 border"
+        />
         <div class="flex flex-col gap-8">
           <div class="flex flex-col gap-3">
             <h3 class="type-label text-muted-foreground">

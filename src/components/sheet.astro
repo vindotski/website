@@ -9,8 +9,9 @@ import type { SectionId } from "@/config/sections";
 // (px-inset) and draws its own lines.
 //
 // With `heading`, the sheet draws its heading too: above the content, with
-// a little less room under it than over it, or beside it with `split`, where `note` adds a line under the heading and
-// the "after" slot takes what runs full width below.
+// a little less room under it than over it, or beside it with `split`, where `note` adds a line under the heading,
+// the "aside" slot takes what goes under that (a picture), and the
+// "after" slot takes what runs full width below.
 type Props = {
   as?: "section" | "header" | "nav" | "div";
   // The label bar: the section it belongs to, its part and what it holds.
@@ -75,6 +76,7 @@ const headingId = id ? `${id}-heading` : undefined;
             {note && (
               <p class="max-w-note text-pretty text-muted-foreground">{note}</p>
             )}
+            <slot name="aside" />
           </div>
           <slot />
         </div>
