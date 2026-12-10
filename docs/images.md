@@ -47,6 +47,8 @@ One thing that stands for the item. Not a scene, not a collage, not a metaphor t
 | Post | A close detail of what the post is about | The head of a screwdriver in a terminal screw |
 | Process step | The tool of that step | Measure: a multimeter |
 
+The first six posts have a drawn picture too (`src/assets/images/posts/<slug>.jpg`), a whole object for now rather than a close detail, since the posts aren't written: a potted plant, a code editor, a multimeter, a soldering iron, a clipboard and a stack of servers. The home page shows each above its post's card.
+
 The first four projects are mock-ups, one per service, and their pictures are drawn like the services' (`src/assets/images/projects/<slug>.jpg`). A real project is the exception to "generated or photographed": its image should be a real photograph or a real screenshot of the real thing. A generated picture of work that was actually done misleads. Screenshots follow the same framing: the device centred on the dark background, not the bare screen edge to edge.
 
 ## The first set: the services
@@ -123,4 +125,4 @@ Check each one before it goes in. If any answer is no, make it again.
 
 ## Not decided yet
 
-- **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. The services use it everywhere they're shown. A project's cell in a Related sheet looks for `projects/<slug>` too, and a project's picture shows on the home page's rows, the Projects page and the top of its case study. The four mocked projects have one; the other six, the photos and drawings inside a case study, and the posts still show placeholders.
+- **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. The services use it everywhere they're shown. A project's cell in a Related sheet looks for `projects/<slug>` too, and a project's picture shows on the home page's rows, the Projects page and the top of its case study. The four mocked projects and the first six posts have one. A post's picture shows on the home page only: the Blog page and the post's own page don't use it yet. The other six projects, the other posts, and the photos and drawings inside a case study still show placeholders.
