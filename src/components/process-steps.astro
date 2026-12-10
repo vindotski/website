@@ -1,11 +1,87 @@
 ---
+import ItemImage from "@/components/item-image.astro";
 import ProcessRing from "@/components/process-ring.astro";
 import Section from "@/components/section.astro";
-import { steps } from "@/config/process";
+import { stepAnchor, steps } from "@/config/process";
 import { twoDigits } from "@/lib/format";
 
-// How the work goes, in short: the ring beside the five steps, each with
-// a line. The Process page says more.
+// How the work goes, in short: a panel and the five steps' names.
+// Picking a name shows that step's picture in the panel and its text (the
+// question it answers and its line); until one is picked, and again on
+// "All steps", the panel shows the ring. The Process page says more.
+//
+// Two layouts of the same buttons. From `lg` the names are a column
+// beside the panel and a step's text opens under its name. Below that
+// they're a strip under the panel, scrolling sideways where they don't
+// fit, with one text area under the strip: the picture, the buttons and
+// the text stay on a phone's screen together, and nothing below them
+// moves on a pick.
+//
+// There's no script. The names are radio buttons, so one is picked at a
+// time and the keyboard's arrows move between them, and the styles read
+// which one is checked: a row's own look through the row, the picture
+// and the text area through the whole picker.
+
+// What shows a step's picture and its text in the text area: the picker
+// holding that step's button, checked. Written out in full, one per
+// step, because the styles are collected from the source as text and a
+// name put together here wouldn't be found.
+const shows: Record<string, { picture: string; text: string }> = {
+  discover: {
+    picture: "group-has-[[value=discover]:checked]/picker:opacity-100",
+    text: "group-has-[[value=discover]:checked]/picker:visible",
+  },
+  define: {
+    picture: "group-has-[[value=define]:checked]/picker:opacity-100",
+    text: "group-has-[[value=define]:checked]/picker:visible",
+  },
+  build: {
+    picture: "group-has-[[value=build]:checked]/picker:opacity-100",
+    text: "group-has-[[value=build]:checked]/picker:visible",
+  },
+  measure: {
+    picture: "group-has-[[value=measure]:checked]/picker:opacity-100",
+    text: "group-has-[[value=measure]:checked]/picker:visible",
+  },
+  learn: {
+    picture: "group-has-[[value=learn]:checked]/picker:opacity-100",
+    text: "group-has-[[value=learn]:checked]/picker:visible",
+  },
+};
+const showsIntro = "group-has-[[value=all]:checked]/picker:visible";
+
+const pickable = steps.map((step) => {
+  const id = stepAnchor(step.name);
+  const show = shows[id];
+  if (!show) throw new Error(`process-steps.astro has no rules for the step "${step.name}"`);
+  return { ...step, id, show };
+});
+
+// A name in the strip or the column. In the strip it's a cell that turns
+// to ink when picked; in the column a row that tints, with a mark at its
+// end. Lined on its right in the strip and above in the column.
+const item =
+  "group/step shrink-0 border-r lg:border-t lg:border-r-0 lg:first:border-t-0 lg:hover:bg-card lg:has-checked:bg-card";
+// The whole of it picks, and it's outlined when the keyboard is on it,
+// since the radio button itself isn't drawn. `relative` keeps that hidden
+// button inside its name: left to the section, the ones scrolled off the
+// strip's edge would sit past the screen's and widen the page
+const button =
+  "relative flex cursor-pointer items-baseline gap-2 px-4 py-3.5 whitespace-nowrap outline-offset-[-2px] outline-ring has-focus-visible:outline-2 max-lg:has-checked:bg-foreground max-lg:has-checked:text-background lg:grid lg:grid-cols-[2.5rem_1fr_auto] lg:gap-x-4 lg:px-inset";
+const number = "type-label opacity-60 lg:text-muted-foreground lg:opacity-100";
+// The mark at a row's end in the column: filled on the one that's picked
+const mark =
+  "size-2 self-center border border-foreground/40 group-has-checked/step:bg-foreground max-lg:hidden";
+// The text that opens under the picked name in the column. Three lines
+// tall whatever it holds, and "All steps" opens one too, so the column,
+// and with it the panel and its picture, is one size whichever is picked
+const opened =
+  "hidden h-24 flex-col px-inset pb-6 pl-[calc(var(--spacing-inset)+3.5rem)] lg:group-has-checked/step:flex";
+// What's said while no step is picked
+const intro = "Five steps on a loop. Pick one to see what it's for.";
+// A step's text in the text area: all of them lie in the one cell, so
+// it's as tall as the longest and holds its height
+const stacked = "invisible col-start-1 row-start-1 flex flex-col gap-1";
 ---
 
 <Section
@@ -14,27 +90,84 @@ import { twoDigits } from "@/lib/format";
   measure={`${steps.length} steps`}
   more={{ label: "The full process", href: "/process" }}
 >
-  {/* The ring in a cell beside the list from `lg`, above it below that: on
-      a tablet the list beside the ring is too narrow to read */}
-  <div class="grid divide-y border-t lg:grid-cols-[minmax(0,26rem)_1fr] lg:divide-x lg:divide-y-0">
-    {/* Decoration: the list beside it says the same in words */}
-    <div class="flex items-center px-inset py-8">
+  {/* The panel in a cell beside the list from `lg`, above it below that:
+      on a tablet the list beside the panel is too narrow to read */}
+  <div class="group/picker grid divide-y border-t lg:grid-cols-[minmax(0,26rem)_1fr] lg:divide-x lg:divide-y-0">
+    {/* Decoration: the list beside it says the same in words. The ring
+        gives the panel its size; each step's picture lies over it, clear
+        until its step is picked. Clear, not hidden, so the pictures are
+        fetched as the section comes into view and a pick doesn't wait */}
+    <div class="relative flex items-center px-inset py-8" aria-hidden="true">
       <ProcessRing class="mx-auto w-full max-w-sm" />
-    </div>
-    <ol class="divide-y">
       {
-        steps.map((step, index) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 px-inset py-5 md:grid-cols-[2.5rem_7rem_1fr] md:items-baseline">
-            <p class="type-label text-muted-foreground">
-              {twoDigits(index + 1)}
-            </p>
-            <h3 class="type-title">{step.name}</h3>
-            <p class="col-start-2 text-muted-foreground md:col-start-auto">
-              {step.description}
-            </p>
-          </li>
+        pickable.map((step) => (
+          <div
+            class:list={[
+              "absolute inset-0 opacity-0 transition-opacity duration-200 motion-reduce:transition-none",
+              step.show.picture,
+            ]}
+          >
+            <ItemImage
+              kind="process"
+              slug={step.id}
+              alt=""
+              sizes="(min-width: 1024px) 26rem, 100vw"
+              class="h-full"
+            />
+          </div>
         ))
       }
-    </ol>
+    </div>
+    <fieldset class="flex min-w-0 flex-col">
+      <legend class="sr-only">Pick a step to read what it's for</legend>
+      {/* The strip fades out at its right edge, to say there's more, and
+          ends in a gap that wide so the last name scrolls clear of it */}
+      <ol class="flex overflow-x-auto border-b [scrollbar-width:none] max-lg:[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] max-lg:pr-12 lg:h-full lg:flex-col lg:border-b-0">
+        {/* The way back to no step: first, and picked to begin with */}
+        <li class={item}>
+          <label class:list={[button, "lg:py-4 lg:text-muted-foreground lg:has-checked:text-foreground"]}>
+            <input type="radio" name="process-step" value="all" checked class="sr-only" />
+            <span class={number} aria-hidden="true">00</span>
+            <span class="type-label">All<span class="max-lg:sr-only"> steps</span></span>
+            <span class={mark} aria-hidden="true" />
+          </label>
+          <div class={opened}>
+            <p class="line-clamp-3 text-muted-foreground">{intro}</p>
+          </div>
+        </li>
+        {
+          pickable.map((step, index) => (
+            <li class={item}>
+              <label class:list={[button, "lg:py-5"]}>
+                <input type="radio" name="process-step" value={step.id} class="sr-only" />
+                <span class={number}>{twoDigits(index + 1)}</span>
+                <span class="max-lg:type-label lg:type-title">{step.name}</span>
+                <span class={mark} aria-hidden="true" />
+              </label>
+              {/* In the column, the text opens here. Three lines at most:
+                  the question on one, the line on two */}
+              <div class={opened}>
+                <p class="line-clamp-1">{step.question}</p>
+                <p class="line-clamp-2 text-muted-foreground">{step.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      {/* Under the strip, the text of whatever is picked */}
+      <div class="grid px-inset py-6 lg:hidden">
+        <p class:list={[stacked, "text-muted-foreground", showsIntro]}>
+          {intro}
+        </p>
+        {
+          pickable.map((step) => (
+            <div class:list={[stacked, step.show.text]}>
+              <p>{step.question}</p>
+              <p class="text-muted-foreground">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </fieldset>
   </div>
 </Section>
