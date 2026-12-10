@@ -1,4 +1,6 @@
 ---
+import Line from "@/components/lists/line.astro";
+import Rows from "@/components/lists/rows.astro";
 import Card from "@/components/lists/card.astro";
 import CardGrid from "@/components/lists/card-grid.astro";
 import { Image } from "astro:assets";
@@ -216,18 +218,9 @@ const onward = [
     split
     note="None of it is required. It just gets to a useful answer sooner."
   >
-    <ol class="divide-y border-y">
-      {
-        include.map((line, number) => (
-          <li class="grid grid-cols-[2.5rem_1fr] gap-x-4 py-3">
-            <span class="type-label pt-1 text-muted-foreground">
-              {twoDigits(number + 1)}
-            </span>
-            {line}
-          </li>
-        ))
-      }
-    </ol>
+    <Rows ruled="both">
+      {include.map((line, number) => <Line number={twoDigits(number + 1)} text={line} />)}
+    </Rows>
   </Sheet>
 
   <Sheet

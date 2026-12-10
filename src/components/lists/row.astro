@@ -1,0 +1,45 @@
+---
+import { cn } from "@/lib/utils";
+
+// A plain row: a label at the start (a year, a date), a title with a
+// line under it, and then one of two things.
+//
+// With text (the `text` field or slot) it's a row to read: label, title
+// and text in three columns from `md`, stacked on phones. A job in the
+// work history.
+//
+// With `end` and no text it's an entry: the label and `end` sit on one
+// line above the title on phones, and either side of it from `md`. A
+// certificate with its type.
+//
+// With an `id` the row can be linked to, and is marked when it is.
+type Props = {
+  lead: string;
+  title: string;
+  // The line under the title
+  sub?: string;
+  text?: string;
+  end?: string;
+  // The title's tag, to fit the page's outline
+  heading?: "h2" | "h3" | "h4";
+  id?: string;
+  class?: string;
+};
+
+const { lead, title, sub, text, end, heading: Heading = "h3", id, class: className } = Astro.props;
+const read = text !== undefined || Astro.slots.has("text");
+
+const shape = read
+  ? "grid gap-2 px-inset py-5 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8"
+  : "grid grid-cols-[1fr_auto] gap-x-8 gap-y-2 px-inset py-5 md:grid-cols-[10rem_1fr_auto] md:items-baseline";
+---
+
+<li id={id} class={cn(shape, id && "scroll-mt-12 target:bg-card", className)}>
+  <p class:list={["type-label text-muted-foreground", read && "md:pt-1.5"]}>{lead}</p>
+  <div class:list={[!read && "col-span-2 row-start-2 md:col-span-1 md:row-start-auto"]}>
+    <Heading class="type-title">{title}</Heading>
+    {sub && <p class="text-sm text-muted-foreground">{sub}</p>}
+  </div>
+  {read && <slot name="text"><p class="text-muted-foreground">{text}</p></slot>}
+  {!read && end !== undefined && <p class="type-label text-muted-foreground">{end}</p>}
+</li>

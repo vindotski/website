@@ -1,4 +1,6 @@
 ---
+import Row from "@/components/lists/row.astro";
+import Rows from "@/components/lists/rows.astro";
 import Section from "@/components/section.astro";
 import { credentials, jobs } from "@/config/about";
 
@@ -23,20 +25,13 @@ const partBar =
   </div>
   {/* Rows with a line between them. From `md` each row is three columns:
       years, role and company, summary */}
-  <ol class="divide-y border-t">
+  <Rows>
     {
       jobs.map((job) => (
-        <li class="grid gap-2 px-inset py-5 md:grid-cols-[10rem_1fr_1.5fr] md:gap-8">
-          <p class="type-label text-muted-foreground md:pt-1.5">{job.years}</p>
-          <div>
-            <h4 class="type-title">{job.role}</h4>
-            <p class="text-sm text-muted-foreground">{job.company}</p>
-          </div>
-          <p class="text-muted-foreground">{job.summary}</p>
-        </li>
+        <Row lead={job.years} title={job.role} sub={job.company} text={job.summary} heading="h4" />
       ))
     }
-  </ol>
+  </Rows>
 
   <div class={partBar}>
     <h3 class="text-foreground">Formal education</h3>
@@ -44,18 +39,17 @@ const partBar =
   </div>
   {/* The year and the type sit on one line above the title on phones, and
       either side of it from `md` */}
-  <ol class="divide-y border-t">
+  <Rows>
     {
       credentials.map((credential) => (
-        <li class="grid grid-cols-[1fr_auto] gap-x-8 gap-y-2 px-inset py-5 md:grid-cols-[10rem_1fr_auto] md:items-baseline">
-          <p class="type-label text-muted-foreground">{credential.year}</p>
-          <div class="col-span-2 row-start-2 md:col-span-1 md:row-start-auto">
-            <h4 class="type-title">{credential.title}</h4>
-            <p class="text-sm text-muted-foreground">{credential.issuer}</p>
-          </div>
-          <p class="type-label text-muted-foreground">{credential.type}</p>
-        </li>
+        <Row
+          lead={credential.year}
+          title={credential.title}
+          sub={credential.issuer}
+          end={credential.type}
+          heading="h4"
+        />
       ))
     }
-  </ol>
+  </Rows>
 </Section>

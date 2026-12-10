@@ -1,4 +1,6 @@
 ---
+import Line from "@/components/lists/line.astro";
+import Rows from "@/components/lists/rows.astro";
 import Page from "@/layouts/page.astro";
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -115,13 +117,9 @@ const [mainFigure, ...otherFigures] = study.figures;
       <p class="max-w-text type-lead">{study.brief}</p>
       <div class="flex flex-col gap-3">
         <h3 class="type-label text-muted-foreground">Constraints</h3>
-        <ul class="divide-y border-y">
-          {
-            study.constraints.map((constraint) => (
-              <li class="py-3 text-muted-foreground">{constraint}</li>
-            ))
-          }
-        </ul>
+        <Rows as="ul" ruled="both">
+          {study.constraints.map((constraint) => <Line text={constraint} muted />)}
+        </Rows>
       </div>
     </div>
     <Fragment slot="after">
@@ -184,30 +182,21 @@ const [mainFigure, ...otherFigures] = study.figures;
     heading="How it went"
     split
   >
-    <ol class="divide-y border-y">
+    <Rows ruled="both">
       {
         processSteps.map((step, number) => (
           // A row has its step's id, so the Process page can link to it,
           // and its name leads back to the step there
-          <li
+          <Line
             id={`step-${stepAnchor(step)}`}
-            class="grid scroll-mt-12 grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 py-5 target:bg-card sm:grid-cols-[2.5rem_8rem_1fr]"
-          >
-            <span class="type-label pt-1 text-muted-foreground">
-              {twoDigits(number + 1)}
-            </span>
-            <h3 class="type-title">
-              <a href={stepPath(step)} class="underline-offset-4 hover:underline">
-                {step}
-              </a>
-            </h3>
-            <p class="text-pretty text-muted-foreground max-sm:col-start-2">
-              {study.process[number]}
-            </p>
-          </li>
+            number={twoDigits(number + 1)}
+            name={step}
+            href={stepPath(step)}
+            text={study.process[number]}
+          />
         ))
       }
-    </ol>
+    </Rows>
   </Sheet>
 
   <Sheet
@@ -283,13 +272,9 @@ const [mainFigure, ...otherFigures] = study.figures;
       <p class="max-w-text type-lead">{study.outcome}</p>
       <div class="flex flex-col gap-3">
         <h3 class="type-label text-muted-foreground">Lessons</h3>
-        <ul class="divide-y border-y">
-          {
-            study.lessons.map((lesson) => (
-              <li class="py-3 text-muted-foreground">{lesson}</li>
-            ))
-          }
-        </ul>
+        <Rows as="ul" ruled="both">
+          {study.lessons.map((lesson) => <Line text={lesson} muted />)}
+        </Rows>
       </div>
     </div>
   </Sheet>
