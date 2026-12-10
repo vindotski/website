@@ -11,7 +11,7 @@ The site shows hatched panels where images will go ([`placeholder.astro`](../src
 
 ## The look in one line
 
-One object, centred, on a plain dark background, lit softly from one side, in black and white.
+One object, centred, on a plain dark background, lit softly from one side, in black and white. In the light theme, the same object on a plain pale background.
 
 It's the look of a part photographed for a catalogue or a manual, which suits a site laid out as a set of drawings (decision 11), and it matches the portrait.
 
@@ -74,7 +74,19 @@ The first screen has a cover behind its text: the three things the headline name
 | `src/assets/images/home/hero-tall.jpg` | 2:3 | The screen is taller than it's wide |
 
 - The objects stay in the bottom fifth, and in the tall one within the middle 60% of the width, since a phone crops the sides.
-- The page keeps the image's bottom edge, fades it out upwards so the text sits on the plain background, and in the light theme inverts it to dark on light.
+- The page keeps the image's bottom edge and fades it out upwards so the text sits on the plain background.
+- Each shape has its light twin, `hero-wide.light.jpg` and `hero-tall.light.jpg`.
+
+## A pair for each: dark and light
+
+Every picture comes as two files: the one this recipe describes, on the dark background, and a twin on a light one, shown in the light theme. A dark picture on a white page reads as a dark panel; the twin sits on the page the way the dark one does on black.
+
+- **Same object, same framing, same light.** Only the background changes: a seamless matte pale grey, close to white, and a fainter shadow. Think of the same photograph retaken on white card.
+- **The prompt:** the style clause with "dark grey background" swapped for "very pale grey background".
+- **The name:** the dark file's name with `.light` before the extension: `repairs.jpg` and `repairs.light.jpg`.
+- **With no light file,** the dark one shows in both themes.
+
+The page holds both and the theme hides one. They load lazily, and a browser doesn't fetch a lazy picture that's hidden, so a visitor downloads one of the two.
 
 ## The shape, and where the subject sits
 
@@ -82,7 +94,7 @@ Make one master per item and let the site crop it. The same image appears wide o
 
 - **Master:** 3:2, at least 2400 by 1600 pixels.
 - **Safe area:** keep the whole subject inside a centred box 60% of the width and 60% of the height. Everything outside it may be cut off.
-- **Background:** the same dark grey to every edge, so a crop never shows a seam.
+- **Background:** the same grey to every edge (dark in the dark file, pale in the light one), so a crop never shows a seam.
 
 | Where it shows | Shape | What's cut from the master |
 |---|---|---|
@@ -99,16 +111,16 @@ Check each one before it goes in. If any answer is no, make it again.
 - Is the subject inside the safe area?
 - Can you tell what it is at thumbnail size, about 80 pixels across?
 - Is the background plain and the same tone as the other images?
+- Do the dark and the light file show the same object in the same place?
 - Is there no text, logo, face or hand in it?
 - Next to two images already on the site, does it look like the same set?
 
 ## Files
 
 - **Format:** the master as PNG or high-quality JPEG. The site makes the smaller sizes and formats itself, as it does for the portrait.
-- **Name:** the item's slug, like `repairs.jpg` or `kettle-repair.jpg`, in the folder for its kind: `src/assets/images/services/repairs.jpg`.
+- **Name:** the item's slug, like `repairs.jpg` or `kettle-repair.jpg`, in the folder for its kind: `src/assets/images/services/repairs.jpg`. Its light twin sits beside it as `repairs.light.jpg`.
 - **Alt text:** say what the object is, in a few words. "A desk lamp with its plug beside it", not "Image for the Repairs service".
 
 ## Not decided yet
 
 - **Images for anything but the services.** Files live in `src/assets/images/<kind>/<slug>.<ext>` and [`item-image.astro`](../src/components/item-image.astro) shows one where it exists, in the slot's shape and in black and white whatever the file's colours. The services use it everywhere they're shown. A project's cell in a Related sheet looks for `projects/<slug>` too, and a project's picture shows on the home page's rows, the Projects page and the top of its case study. The four mocked projects have one; the other six, the photos and drawings inside a case study, and the posts still show placeholders.
-- **The light theme.** A dark photograph on a white page reads as a dark panel. That may be what's wanted, as with printed photographs; it hasn't been looked at with real images.

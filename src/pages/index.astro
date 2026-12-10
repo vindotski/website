@@ -1,7 +1,10 @@
 ---
+import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 import heroTall from "@/assets/images/home/hero-tall.jpg";
+import heroTallLight from "@/assets/images/home/hero-tall.light.jpg";
 import heroWide from "@/assets/images/home/hero-wide.jpg";
+import heroWideLight from "@/assets/images/home/hero-wide.light.jpg";
 import Page from "@/layouts/page.astro";
 import AboutSection from "@/components/about-section.astro";
 import ButtonLink from "@/components/button-link.astro";
@@ -18,9 +21,16 @@ import ServicesList from "@/components/services-list.astro";
 // The cover behind the first screen: the three things the headline names,
 // stood along the bottom edge. Two drawings of it, one for a screen
 // that's taller than it's wide and one for the rest, so the three sit
-// under the text on a phone and on a wide screen alike
-const tall = await getImage({ src: heroTall, widths: [640, 960, 1280], format: "webp" });
-const wide = await getImage({ src: heroWide, widths: [1200, 1800, 2400], format: "webp" });
+// under the text on a phone and on a wide screen alike. Each has a twin
+// on a light backdrop for the light theme
+const cover = async (tall: ImageMetadata, wide: ImageMetadata) => ({
+  tall: await getImage({ src: tall, widths: [640, 960, 1280], format: "webp" }),
+  wide: await getImage({ src: wide, widths: [1200, 1800, 2400], format: "webp" }),
+});
+const covers = [
+  { ...(await cover(heroTall, heroWide)), show: "light:hidden", look: "opacity-70" },
+  { ...(await cover(heroTallLight, heroWideLight)), show: "dark:hidden", look: "opacity-60" },
+];
 ---
 
 <Page id="top">
@@ -33,21 +43,30 @@ const wide = await getImage({ src: heroWide, widths: [1200, 1800, 2400], format:
   >
     {/* The cover, behind the text. Decoration, so it has no alt text. It
         fades out upwards, leaving the text on the plain background, and
-        keeps its bottom edge when cropped. The drawings are light on
-        dark: in the light theme they're inverted, to dark on light, and
-        fainter, since grey on white is louder than grey on black */}
-    <picture class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_top,black_20%,transparent_70%)]">
-      <source media="(min-aspect-ratio: 1/1)" srcset={wide.srcSet.attribute} sizes="100vw" />
-      <img
-        src={tall.src}
-        srcset={tall.srcSet.attribute}
-        sizes="100vw"
-        alt=""
-        width={tall.attributes.width}
-        height={tall.attributes.height}
-        class="size-full object-cover object-bottom opacity-40 grayscale invert dark:opacity-70 dark:invert-0"
-      />
-    </picture>
+        keeps its bottom edge when cropped. One for each theme; the theme
+        hides the other, and a hidden picture loaded lazily isn't fetched */}
+    {
+      covers.map(({ tall, wide, show, look }) => (
+        <picture
+          class:list={[
+            "pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_top,black_20%,transparent_70%)]",
+            show,
+          ]}
+        >
+          <source media="(min-aspect-ratio: 1/1)" srcset={wide.srcSet.attribute} sizes="100vw" />
+          <img
+            src={tall.src}
+            srcset={tall.srcSet.attribute}
+            sizes="100vw"
+            alt=""
+            loading="lazy"
+            width={tall.attributes.width}
+            height={tall.attributes.height}
+            class:list={["size-full object-cover object-bottom grayscale", look]}
+          />
+        </picture>
+      ))
+    }
     {/* A status tag, as on a part: a mark, the name and the role */}
     <p class="type-label inline-flex items-center gap-2 border px-3 py-1.5 text-muted-foreground">
       <span class="size-1.5 bg-foreground" aria-hidden="true"></span>
