@@ -5,12 +5,16 @@ import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
 import Related from "@/components/related.astro";
 import PageHeader from "@/components/page-header.astro";
-import Placeholder from "@/components/placeholder.astro";
+import ItemImage from "@/components/item-image.astro";
+import IndexRow from "@/components/lists/index-row.astro";
+import Rows from "@/components/lists/rows.astro";
+import TagList from "@/components/tag-list.astro";
 import Sheet from "@/components/sheet.astro";
 import { categories, categoryName } from "@/config/categories";
 import { counted, inCategory, projectItem, projectsOf, writtenAbout } from "@/config/links";
 import { postPath, posts, shownDate, yearOf, type Post } from "@/config/posts";
 import { email } from "@/config/site";
+import { twoDigits } from "@/lib/format";
 
 // The Blog page: every post, newest first. The latest gets a sheet of its
 // own with an image; the rest are rows, grouped by the year they were
@@ -66,6 +70,16 @@ const counts = categories.map((category) => ({
     latest && (
       <Sheet id="latest" section="blog" part="Latest" labelled>
         <article class="group relative grid md:grid-cols-2">
+          {/* The post's picture, hatched until there is one. Before the
+              text here and shown after it, so the link's cover stays on
+              top of it (see feature-row.astro) */}
+          <ItemImage
+            kind="posts"
+            slug={latest.slug}
+            alt=""
+            sizes="(min-width: 768px) 50vw, 100vw"
+            class="order-last h-full min-h-48 border-t group-hover:bg-muted max-md:aspect-video md:min-h-80 md:border-t-0 md:border-l"
+          />
           <div class="flex flex-col justify-between gap-10 px-inset py-8 md:py-10">
             <p class="type-label flex justify-between gap-4 text-muted-foreground">
               <time datetime={latest.date}>{shownDate(latest)}</time>
@@ -86,8 +100,6 @@ const counts = categories.map((category) => ({
               </p>
             </div>
           </div>
-          {/* Where the post's image goes. Hatched until there is one */}
-          <Placeholder class="min-h-48 border-t group-hover:bg-muted md:min-h-80 md:border-t-0 md:border-l" />
         </article>
       </Sheet>
     )
@@ -106,38 +118,37 @@ const counts = categories.map((category) => ({
         <h2 id={`year-${year}-heading`} class="sr-only">
           Posts from {year}
         </h2>
-        {/* Date, title and summary, then the category and the reading
-            time at the far end. On phones those sit under the text */}
-        <ol class="divide-y">
+        {/* The same rows as the Projects page: the post's picture at the
+            left edge, then its number, title and summary, with the date,
+            the category and the reading time at the far end. Cards on
+            phones */}
+        <Rows ruled="none">
           {
             list.map((post) => (
-              <li class="relative grid gap-x-8 gap-y-2 px-inset py-6 hover:bg-card md:grid-cols-[8rem_1fr_9rem] md:items-baseline">
-                <p class="type-label text-muted-foreground">
-                  <time datetime={post.date}>{shownDate(post)}</time>
-                </p>
-                <div class="flex flex-col gap-1">
-                  <h3 class="type-title">
-                    <a href={postPath(post)} class="link-cover">
-                      {post.title}
-                    </a>
-                  </h3>
-                  <p class="text-pretty text-muted-foreground">{post.summary}</p>
+              <IndexRow
+                image={{ kind: "posts", slug: post.slug }}
+                lead={twoDigits(posts.indexOf(post) + 1)}
+                meta={[shownDate(post), categoryName(post.category)]}
+                note={`${post.minutes} min read`}
+                title={post.title}
+                summary={post.summary}
+                href={postPath(post)}
+                heading="h3"
+              >
+                <div class="flex flex-col gap-2">
+                  <TagList tags={post.tags} />
                   {/* The projects it's about, by name: the row is one
                       link, so these aren't links themselves */}
                   {projectsOf(post).length > 0 && (
-                    <p class="type-label pt-1 text-muted-foreground">
+                    <p class="type-label text-muted-foreground">
                       On {projectsOf(post).map((project) => project.title).join(", ")}
                     </p>
                   )}
                 </div>
-                <p class="type-label flex gap-4 text-muted-foreground md:flex-col md:items-end md:gap-1.5">
-                  <span>{categoryName(post.category)}</span>
-                  <span>{post.minutes} min read</span>
-                </p>
-              </li>
+              </IndexRow>
             ))
           }
-        </ol>
+        </Rows>
       </Sheet>
     ))
   }
