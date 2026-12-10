@@ -87,9 +87,11 @@ const block: Fact[] = [
           <dl class="flex flex-wrap gap-x-4">
             {
               business.details.map((detail) => (
-                <div class="flex gap-1.5">
+                // A number never breaks: where it doesn't fit beside its
+                // label, the whole of it drops under
+                <div class="flex flex-wrap gap-x-1.5">
                   <dt>{detail.label}</dt>
-                  <dd class="font-mono">{detail.value}</dd>
+                  <dd class="whitespace-nowrap tabular-nums">{detail.value}</dd>
                 </div>
               ))
             }
