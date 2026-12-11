@@ -2,13 +2,13 @@
 import ItemImage from "@/components/item-image.astro";
 import ProcessRing from "@/components/process-ring.astro";
 import Section from "@/components/section.astro";
-import { stepAnchor, steps } from "@/config/process";
+import { processPath, stepAnchor, steps } from "@/config/process";
 import { twoDigits } from "@/lib/format";
 
 // How the work goes, in short: a panel and the five steps' names.
 // Picking a name shows that step's picture in the panel and its text (the
 // question it answers and its line); until one is picked, and again on
-// "All steps", the panel shows the ring. The Process page says more.
+// "All steps", the panel shows the ring. The About page says more.
 //
 // Two layouts of the same buttons. From `lg` the names are a column
 // beside the panel and a step's text opens under its name. Below that
@@ -88,7 +88,7 @@ const stacked = "invisible col-start-1 row-start-1 flex flex-col gap-1";
   id="process"
   heading="How I work"
   measure={`${steps.length} steps`}
-  more={{ label: "The full process", href: "/process" }}
+  more={{ label: "The full process", href: processPath }}
 >
   {/* The panel in a cell beside the list from `lg`, above it below that:
       on a tablet the list beside the panel is too narrow to read */}

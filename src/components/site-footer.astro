@@ -1,5 +1,5 @@
 ---
-import { sections } from "@/config/sections";
+import { pages } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { business, email } from "@/config/site";
 import { commit, version } from "@/config/version";
@@ -31,7 +31,7 @@ const elsewhere: Link[] = [
 const columns: { name: string; links: Link[]; wide?: boolean }[] = [
   {
     name: "Site",
-    links: sections.map((section) => ({ label: section.name, href: `/${section.id}` })),
+    links: pages.map((section) => ({ label: section.name, href: `/${section.id}` })),
   },
   {
     name: "Services",

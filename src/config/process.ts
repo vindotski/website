@@ -1,7 +1,7 @@
 // How the work goes: five steps on a loop. The step names are fixed; the
 // rest is kept general, so it holds for a digital product and a physical
-// one alike. The home page shows each step's line; the Process page
-// (/process) shows all of it, and case studies and service pages walk
+// one alike. The home page shows each step's line; the About page
+// (processPath) shows all of it, and case studies and service pages walk
 // through the same steps.
 export interface Step {
   name: string;
@@ -71,12 +71,16 @@ export const steps: Step[] = [
 /** The steps' names, in order. */
 export const processSteps = steps.map((step) => step.name);
 
-/** A step's id: on the Process page its sheet, and with "step-" before it
+/** A step's id: on the About page its sheet, and with "step-" before it
  * its row in a case study. */
 export const stepAnchor = (name: string) => name.toLowerCase();
 
-/** Where a step is explained: its sheet on the Process page. */
-export const stepPath = (name: string) => `/process#${stepAnchor(name)}`;
+/** Where a step is explained: its sheet on the About page. */
+export const stepPath = (name: string) => `/about#${stepAnchor(name)}`;
+
+/** Where the process is told in full: its run of sheets on the About
+ * page. It has no page of its own. */
+export const processPath = "/about#process";
 
 const text = "A sentence on what this rule means in practice and what it rules out.";
 
