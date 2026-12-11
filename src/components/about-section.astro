@@ -2,54 +2,51 @@
 import Row from "@/components/lists/row.astro";
 import Rows from "@/components/lists/rows.astro";
 import Section from "@/components/section.astro";
-import { credentials, jobs } from "@/config/about";
+import { jobs } from "@/config/about";
 
-// The background in short, as one section in two parts: the work history
-// (a summary of the CV, one row per job) and formal education (schooling,
-// trade qualifications and certificates, lighter rows with no summary).
-// Both newest first. The About page says more.
-// The bar that heads each part: its name, and what it holds
-const partBar =
-  "type-label flex items-center justify-between gap-4 border-t bg-card px-inset py-3 text-muted-foreground";
+// The background in short: the work history, a summary of the CV with one
+// row per job, newest first. It stops at the five most recent jobs; the
+// About page has every one, with formal education and the rest. The
+// list's last line leads there.
+const recent = jobs.slice(0, 5);
+// "5 of 8 roles" once there are more than fit here
+const roles =
+  recent.length < jobs.length
+    ? `${recent.length} of ${jobs.length} roles`
+    : `${jobs.length} roles`;
 ---
 
 <Section
   id="about"
-  heading="Experience and education"
-  measure={`${jobs.length} roles, ${credentials.length} entries`}
+  heading="Work experience"
+  measure={roles}
   more={{ label: "More about me", href: "/about" }}
 >
-  <div class={partBar}>
-    <h3 class="text-foreground">Work history</h3>
-    <p>{jobs.length} roles</p>
-  </div>
   {/* Rows with a line between them. From `md` each row is three columns:
       years, role and company, summary */}
   <Rows>
     {
-      jobs.map((job) => (
-        <Row lead={job.years} title={job.role} sub={job.company} text={job.summary} heading="h4" />
+      recent.map((job) => (
+        <Row lead={job.years} title={job.role} sub={job.company} text={job.summary} heading="h3" />
       ))
     }
   </Rows>
-
-  <div class={partBar}>
-    <h3 class="text-foreground">Formal education</h3>
-    <p>{credentials.length} entries</p>
-  </div>
-  {/* The year and the type sit on one line above the title on phones, and
-      either side of it from `md` */}
-  <Rows>
-    {
-      credentials.map((credential) => (
-        <Row
-          lead={credential.year}
-          title={credential.title}
-          sub={credential.issuer}
-          end={credential.type}
-          heading="h4"
-        />
-      ))
-    }
-  </Rows>
+  {/* The list's last line, laid out like a job's row but a link, all of
+      it: the way to the rest. The arrow steps aside when it's hovered */}
+  <a
+    href="/about#history"
+    class="group grid gap-2 border-t px-inset py-5 hover:bg-card md:grid-cols-[10rem_1fr_1.5fr] md:gap-8"
+  >
+    <span class="type-label text-muted-foreground md:pt-1.5">More</span>
+    <span class="type-title">View the full history</span>
+    <span class="flex items-baseline justify-between gap-4 text-muted-foreground">
+      What I did in each job, and my education.
+      <span
+        class="text-foreground transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none"
+        aria-hidden="true"
+      >
+        →
+      </span>
+    </span>
+  </a>
 </Section>

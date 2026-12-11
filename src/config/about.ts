@@ -1,6 +1,6 @@
 // The background: who, the work history and formal education. The home
-// page's About section shows the history and the education in short; the
-// About page (/about) shows all of it, and adds the toolbox, which is the
+// page's About section shows the recent history in short; the About page
+// (/about) shows all of it, and adds the toolbox, which is the
 // list of categories and tags (src/config/categories.ts).
 // Placeholders until the real ones are written.
 
