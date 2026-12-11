@@ -5,8 +5,8 @@ import { twoDigits } from "@/lib/format";
 // its label and its sheet number from here, so they can't drift apart.
 export const sections = [
   { id: "projects", name: "Projects" },
-  { id: "services", name: "Services" },
   { id: "about", name: "About" },
+  { id: "services", name: "Services" },
   { id: "process", name: "Process" },
   { id: "blog", name: "Blog" },
   { id: "contact", name: "Contact" },
