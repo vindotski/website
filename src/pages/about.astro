@@ -10,6 +10,7 @@ import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import FactGrid from "@/components/fact-grid.astro";
 import MailIcon from "@/components/mail-icon.astro";
+import ProcessSheets from "@/components/process-sheets.astro";
 import Sheet from "@/components/sheet.astro";
 import { bio, credentials, facts, jobs, threads } from "@/config/about";
 import { categories, tagsIn } from "@/config/categories";
@@ -19,7 +20,8 @@ import { cvPath, email } from "@/config/site";
 
 // The About page: who, in a few paragraphs beside the portrait; the three
 // threads of the headline (trade, work, mindset); the work history in
-// full; formal education; the toolbox; and a way to get in touch.
+// full; formal education; the toolbox; the process, a sheet a step
+// (process-sheets.astro); and a way to get in touch.
 // Placeholders until the real text is written.
 
 ---
@@ -189,6 +191,9 @@ import { cvPath, email } from "@/config/site";
       }
     </div>
   </Sheet>
+
+  {/* How the work goes: the process in full */}
+  <ProcessSheets />
 
   <Ask
     section="about"

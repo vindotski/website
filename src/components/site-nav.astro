@@ -1,6 +1,6 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
-import { sections } from "@/config/sections";
+import { pages } from "@/config/sections";
 import { twoDigits } from "@/lib/format";
 
 // The bar along the top: the name, which goes home (to the top, when
@@ -22,7 +22,7 @@ const current = (id: string) =>
 
 // From `md` Contact is the button, so the row of links leaves it out. The
 // phone's drawer lists every section
-const links = sections.filter((section) => section.id !== "contact");
+const links = pages.filter((section) => section.id !== "contact");
 
 // The themes, as the settings drawer lists them. The values are the ones
 // the theme script knows (src/config/theme-script.ts)
@@ -173,7 +173,7 @@ const themes = [
     </div>
     <ul class="flex flex-col divide-y overflow-y-auto border-y">
       {
-        sections.map((section, index) => (
+        pages.map((section, index) => (
           <li>
             <a
               href={`/${section.id}`}

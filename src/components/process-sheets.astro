@@ -1,0 +1,159 @@
+---
+import Card from "@/components/lists/card.astro";
+import CardGrid from "@/components/lists/card-grid.astro";
+import ItemImage from "@/components/item-image.astro";
+import ProcessRing from "@/components/process-ring.astro";
+import Sheet from "@/components/sheet.astro";
+import { postsOn } from "@/config/links";
+import { postPath } from "@/config/posts";
+import { principles, stepAnchor, steps } from "@/config/process";
+import { projectPath, projects } from "@/config/projects";
+import { twoDigits } from "@/lib/format";
+
+// How the work goes, in full, as a run of sheets on the About page: the
+// ring and an index of the steps, then a sheet for each step (its
+// picture, the question it answers, what gets done, what comes out of
+// it) and the principles the work is held to. The home page's Process
+// section is the short form (process-steps.astro). Placeholders, apart
+// from the steps' names and lines.
+const anchor = stepAnchor;
+
+// Every case study walks through all five steps, so any of them shows a
+// step in use. The first three stand for the rest
+const studies = projects.slice(0, 3);
+
+const link = "underline underline-offset-4 hover:text-muted-foreground";
+---
+
+{/* The opening sheet: what it is beside the ring, then the steps as
+    an index that jumps to each sheet below: a row a step on
+    phones, five across from `sm` */}
+<Sheet id="process" section="about" part="Process" measure={`${steps.length} steps`} labelled>
+  <div class="grid divide-y md:grid-cols-[1fr_minmax(0,24rem)] md:divide-x md:divide-y-0">
+    <div class="flex flex-col gap-4 px-inset pt-12 pb-10 md:pt-16 md:pb-12">
+      <h2 id="process-heading" class="type-display">How I work</h2>
+      <p class="max-w-lead type-lead text-muted-foreground">
+        Five steps on a loop, the same for a digital product and a
+        physical one. The last step starts the first again.
+      </p>
+    </div>
+    {/* Decoration: the index below says the same in words */}
+    <div class="flex items-center px-inset py-8">
+      <ProcessRing class="mx-auto w-full max-w-sm" />
+    </div>
+  </div>
+  <ol class="grid gap-px border-t bg-border sm:grid-cols-5">
+    {
+      steps.map((step, index) => (
+        <li class="bg-background">
+          <a
+            href={`#${anchor(step.name)}`}
+            class="flex h-full items-baseline gap-4 px-inset py-4 hover:bg-card sm:flex-col sm:gap-2 sm:px-4 sm:py-5"
+          >
+            <span class="type-label text-muted-foreground">
+              {twoDigits(index + 1)}
+            </span>
+            <span class="type-title">{step.name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Sheet>
+
+{
+  steps.map((step, index) => (
+    <Sheet
+      id={anchor(step.name)}
+      section="about"
+      part={`Process / ${twoDigits(index + 1)}`}
+      measure={`${index + 1} of ${steps.length}`}
+      heading={step.name}
+      split
+      note={step.description}
+    >
+      {/* The step's tool, under its line. Decoration, so no alt text */}
+      <ItemImage
+        slot="aside"
+        kind="process"
+        slug={anchor(step.name)}
+        alt=""
+        sizes="(min-width: 1280px) 22rem, (min-width: 768px) 30vw, 100vw"
+        class="mt-5 aspect-4/3 border"
+      />
+      <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-3">
+          <h3 class="type-label text-muted-foreground">
+            The question it answers
+          </h3>
+          <p class="type-title text-pretty">{step.question}</p>
+        </div>
+        <div class="grid gap-8 sm:grid-cols-2">
+          <div class="flex flex-col gap-3">
+            <h3 class="type-label text-muted-foreground">What gets done</h3>
+            <ul class="flex flex-col gap-1.5">
+              {step.activities.map((line) => <li class="list-dash">{line}</li>)}
+            </ul>
+          </div>
+          <div class="flex flex-col gap-3">
+            <h3 class="type-label text-muted-foreground">What comes out</h3>
+            <ul class="flex flex-col gap-1.5">
+              {step.outputs.map((line) => <li class="list-dash">{line}</li>)}
+            </ul>
+          </div>
+        </div>
+        {/* The step in use: its row in a few case studies, and the posts
+            written about it */}
+        <div class="grid gap-8 border-t pt-8 sm:grid-cols-2">
+          <div class="flex flex-col gap-3">
+            <h3 class="type-label text-muted-foreground">See it in a case study</h3>
+            <ul class="flex flex-col gap-1.5">
+              {studies.map((project) => (
+                <li>
+                  <a href={`${projectPath(project)}#step-${anchor(step.name)}`} class={link}>
+                    {project.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {postsOn(step).length > 0 && (
+            <div class="flex flex-col gap-3">
+              <h3 class="type-label text-muted-foreground">Written about it</h3>
+              <ul class="flex flex-col gap-1.5">
+                {postsOn(step).map((post) => (
+                  <li>
+                    <a href={postPath(post)} class={link}>
+                      {post.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </Sheet>
+  ))
+}
+
+<Sheet
+  id="principles"
+  section="about"
+  part="Process / Principles"
+  measure={`${principles.length} rules`}
+  heading="What it's held to"
+>
+  <CardGrid as="ol" class="sm:grid-cols-2">
+    {
+      principles.map((principle, index) => (
+        <Card
+          lead={twoDigits(index + 1)}
+          title={principle.title}
+          summary={principle.text}
+          bodyClass="gap-4"
+        />
+      ))
+    }
+  </CardGrid>
+</Sheet>

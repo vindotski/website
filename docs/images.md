@@ -47,7 +47,7 @@ One thing that stands for the item. Not a scene, not a collage, not a metaphor t
 | Post | A close detail of what the post is about | The head of a screwdriver in a terminal screw |
 | Process step | The tool of that step | Measure: a multimeter |
 
-The five process steps each have a drawn picture of their tool (`src/assets/images/process/<step>.jpg`, the step's name in lower case): a magnifying glass for Discover, a pencil on a ruler for Define, a screwdriver for Build, a multimeter for Measure and an open notebook for Learn. The home page's process section shows one when its step is picked; its panel is close to square on wide screens, so these lose their sides. The Process page shows each in its step's sheet, under the step's line.
+The five process steps each have a drawn picture of their tool (`src/assets/images/process/<step>.jpg`, the step's name in lower case): a magnifying glass for Discover, a pencil on a ruler for Define, a screwdriver for Build, a multimeter for Measure and an open notebook for Learn. The home page's process section shows one when its step is picked; its panel is close to square on wide screens, so these lose their sides. The About page shows each in its step's sheet, under the step's line.
 
 The first six posts have a drawn picture too (`src/assets/images/posts/<slug>.jpg`), a whole object for now rather than a close detail, since the posts aren't written: a potted plant, a code editor, a multimeter, a soldering iron, a clipboard and a stack of servers. The home page shows each above its post's card, and the Blog page beside its row.
 

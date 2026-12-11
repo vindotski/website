@@ -10,7 +10,7 @@ import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
 import { categoryName } from "@/config/categories";
 import { counted, postsAbout, projectItem, projectsFor } from "@/config/links";
-import { stepPath, steps } from "@/config/process";
+import { processPath, stepPath, steps } from "@/config/process";
 import { projects } from "@/config/projects";
 import { servicePath, services } from "@/config/services";
 import { email } from "@/config/site";
@@ -105,14 +105,14 @@ const proof = [...new Set(services.map((service) => projectsFor(service)[0]!))].
   </Sheet>
 
   {/* Whichever it is, it goes through the same steps. A cell a step,
-      opening its sheet on the Process page */}
+      opening its sheet on the About page */}
   <Sheet
     id="steps"
     section="services"
     part="Process"
     measure={`${steps.length} steps`}
     heading="How every one of them goes"
-    more={{ label: "The full process", href: "/process" }}
+    more={{ label: "The full process", href: processPath }}
   >
     {/* Five across, so tighter than a card (card.astro) */}
     <CardGrid as="ol" class="sm:grid-cols-5">
@@ -148,7 +148,7 @@ const proof = [...new Set(services.map((service) => projectsFor(service)[0]!))].
       <MailIcon slot="icon" />
       {email}
     </ButtonLink>
-    <ButtonLink href="/process" variant="secondary">
+    <ButtonLink href={processPath} variant="secondary">
       See how I work
     </ButtonLink>
   </Ask>

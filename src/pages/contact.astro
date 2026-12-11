@@ -13,6 +13,7 @@ import Related from "@/components/related.astro";
 import Sheet from "@/components/sheet.astro";
 import { facts } from "@/config/about";
 import { projects } from "@/config/projects";
+import { processPath } from "@/config/process";
 import { sectionLabel } from "@/config/sections";
 import { cvPath, email } from "@/config/site";
 import { twoDigits } from "@/lib/format";
@@ -116,7 +117,7 @@ const onward = [
     kind: sectionLabel("process"),
     title: "See how it goes",
     summary: "The five steps every piece of work walks through.",
-    href: "/process",
+    href: processPath,
   },
 ];
 ---
@@ -229,7 +230,7 @@ const onward = [
     part="After"
     measure={`${next.length} steps`}
     heading="What happens next"
-    more={{ label: "The full process", href: "/process" }}
+    more={{ label: "The full process", href: processPath }}
   >
     <CardGrid as="ol" class="md:grid-cols-3">
       {
