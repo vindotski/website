@@ -2,12 +2,12 @@
 import { pages } from "@/config/sections";
 import { servicePath, services } from "@/config/services";
 import { business, email } from "@/config/site";
-import { commit, version } from "@/config/version";
+import { build, commit, release } from "@/config/version";
 import { linkTarget } from "@/lib/format";
 
 // The foot of every page: a sitemap in columns (who, the site's pages, the
-// services, the places elsewhere), then one closing line: whose it is and
-// the version. Its top
+// services, the places elsewhere), then one closing line: whose it is, the
+// release and the build. Its top
 // line closes the page's frame, so the box above it leaves its bottom edge
 // open.
 //
@@ -43,15 +43,15 @@ const columns: { name: string; links: Link[]; wide?: boolean }[] = [
 
 const repository = "https://github.com/vindotski/website";
 
-// The closing line: whose it is and the version, which leads to the
-// source.
-// The version is the commit the site was built from, shown short and
-// linked by its full hash. A build that couldn't tell its commit has
+// The closing line's far end: the release and the build.
+// The release is the version in package.json, linked to the repository's
+// releases. The build is the commit the site was built from, shown short
+// and linked by its full hash; one that couldn't tell its commit has
 // nothing to link to
 const closing: { text: string; href?: string }[] = [
-  { text: `© ${year} Ivan Vinski` },
+  { text: release, href: `${repository}/releases` },
   {
-    text: `Version ${version}`,
+    text: `Build ${build}`,
     href: commit === "unknown" ? undefined : `${repository}/commit/${commit}`,
   },
 ];
@@ -131,26 +131,29 @@ const closing: { text: string; href?: string }[] = [
         ))
       }
     </div>
-    {/* One line, a dot between its parts. The dots are drawn, not read
-        out */}
-    <ul class="type-label flex flex-wrap gap-x-3 gap-y-1 border-t px-inset py-4 text-muted-foreground">
-      {
-        closing.map((part, index) => (
-          <li class="flex gap-x-3">
-            {part.href ? (
-              <a href={part.href} class="hover:text-foreground" {...linkTarget(part.href)}>
-                {part.text}
-              </a>
-            ) : (
-              part.text
-            )}
-            {/* After, not before: a line that wraps then ends on a dot and
-                doesn't start with one */}
-            {index < closing.length - 1 && <span aria-hidden="true">•</span>}
-          </li>
-        ))
-      }
-    </ul>
+    {/* The closing line: whose it is at one end, the release and the
+        build at the other, a dot between those two (drawn, not read
+        out). On a phone the ends don't fit side by side, so the second
+        drops under the first, each whole */}
+    <div class="type-label flex flex-wrap justify-between gap-x-6 gap-y-1 border-t px-inset py-4 text-muted-foreground">
+      <p>© {year} Ivan Vinski</p>
+      <ul class="flex gap-x-3 whitespace-nowrap">
+        {
+          closing.map((part, index) => (
+            <li class="flex gap-x-3">
+              {part.href ? (
+                <a href={part.href} class="hover:text-foreground" {...linkTarget(part.href)}>
+                  {part.text}
+                </a>
+              ) : (
+                part.text
+              )}
+              {index < closing.length - 1 && <span aria-hidden="true">•</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
   </div>
 </footer>
