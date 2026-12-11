@@ -2,12 +2,13 @@
 import Ask from "@/components/ask.astro";
 import ButtonLink from "@/components/button-link.astro";
 import MailIcon from "@/components/mail-icon.astro";
-import { cvPath, email } from "@/config/site";
+import { email } from "@/config/site";
 
 // The end of the home page: the same closing sheet as every other page
 // (ask.astro), as the Contact section. The heading asks, the line under it
-// offers, and the buttons answer: one opens an email, the other is the CV
-// to take away. No form: nothing to send to and nothing to store.
+// offers, and the buttons answer: one opens an email, the other goes to
+// the About page, which has the rest and the CV to take away. No form:
+// nothing to send to and nothing to store.
 //
 // The portrait is here, not on the first screen: the page opens on the
 // words and closes on the person to write to.
@@ -25,5 +26,5 @@ import { cvPath, email } from "@/config/site";
     <MailIcon slot="icon" />
     {email}
   </ButtonLink>
-  <ButtonLink href={cvPath} variant="secondary">Download CV (PDF)</ButtonLink>
+  <ButtonLink href="/about" variant="secondary">More about me</ButtonLink>
 </Ask>
