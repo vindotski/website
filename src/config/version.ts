@@ -1,11 +1,13 @@
 import { execSync } from "node:child_process";
+import pkg from "../../package.json";
 
-// The commit the site was built from: the version shown in the footer.
-// Read once, when the site is built.
+// What the footer says the site is: its release, which is the version in
+// package.json, and its build, which is the commit it was built from.
+// Both read once, when the site is built.
 //
 // A host whose build has no git history can pass the commit as
 // SITE_VERSION, as the full hash. Otherwise git is asked, and if that
-// fails too the version is "unknown" rather than the build failing over a
+// fails too the build is "unknown" rather than the build failing over a
 // label.
 function read(): string {
   const given = process.env.SITE_VERSION?.trim();
@@ -25,4 +27,7 @@ function read(): string {
 export const commit = read();
 
 /** The hash as it's shown: its first seven characters. */
-export const version = commit.slice(0, 7);
+export const build = commit.slice(0, 7);
+
+/** The release as it's shown: "v0.0.0". */
+export const release = `v${pkg.version}`;
